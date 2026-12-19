@@ -1,0 +1,15 @@
+{
+  "name": "studycompass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page de studycompass.cl: becas y grants internacionales para postular desde Chile.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && node scripts/serve.mjs",
+    "test": "node --test"
+  }
+}
