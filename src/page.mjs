@@ -1,7 +1,9 @@
 // Page templates. All dynamic values go through the auto-escaping html`` tag.
 
 import { html, raw, jsonForScript } from './lib/html.mjs';
+import { inline, plain } from './lib/rich.mjs';
 import { fill, locales, localize } from './i18n/index.mjs';
+import { guideFor, guideIds, guidesFor, guidesPublished, guidesUpdated, programSets, resolveLink } from './guides/index.mjs';
 import { site } from './site.mjs';
 
 /**
@@ -28,10 +30,16 @@ export function monthRanges(months, t = locales[0], style = 1) {
 
 // --- Catalogue ------------------------------------------------------------
 
+/** When a programme takes applications, in words: its own caption or one made from its months. */
+function windowCaption(program, t) {
+  const count = new Set(program.months).size;
+  const auto = count === 12 ? t.openAllYear : count ? `${t.usuallyOpens}: ${monthRanges(program.months, t).join(' · ')}` : '';
+  return program.window ?? auto;
+}
+
 function monthStrip(program, t) {
   const on = new Set(program.months);
-  const auto =
-    on.size === 12 ? t.openAllYear : on.size ? `${t.usuallyOpens}: ${monthRanges(program.months, t).join(' · ')}` : '';
+  const auto = windowCaption({ months: program.months }, t);
   const label = on.size === 12 || !on.size ? program.window ?? auto : `${t.usuallyOpens}: ${monthRanges(program.months, t, 2).join(', ')}`;
   return html`<div class="window">
     <div class="months" role="img" aria-label="${label}">
@@ -122,6 +130,19 @@ const catalogue = (data, t) => html`<section class="section" id="becas" aria-lab
   ${listing(data, t, false)}
 </section>`;
 
+/** Cards that link to the guides; `except` leaves out the guide being read. */
+const guideCards = (t, except) => html`<ul class="grid grid--3 guides">
+  ${guidesFor(t)
+    .filter((g) => g.id !== except)
+    .map((g) => html`<li><h3><a href="${g.path}">${g.label}</a></h3><p>${g.teaser}</p></li>`)}
+</ul>`;
+
+const guidesSection = (t) => html`<section class="section" id="guias" aria-labelledby="guias-title">
+  <h2 id="guias-title">${t.guidesTitle}</h2>
+  <p class="section__intro">${t.guidesIntro}</p>
+  ${guideCards(t)}
+</section>`;
+
 const how = (t) => html`<section class="section" id="como-funciona" aria-labelledby="how-title">
   <h2 id="how-title">${t.howTitle}</h2>
   <ol class="grid grid--3 steps">
@@ -137,30 +158,91 @@ const prep = (t) => html`<section class="section" id="preparacion" aria-labelled
   </ul>
 </section>`;
 
+const faqList = (faq, text = (p) => p) => html`<div class="faq">
+  ${faq.map(
+    ({ q, a }) => html`<details>
+      <summary>${q}</summary>
+      ${a.map((p) => html`<p>${text(p)}</p>`)}
+    </details>`,
+  )}
+</div>`;
+
 const faqSection = (t) => html`<section class="section" id="preguntas" aria-labelledby="faq-title">
   <h2 id="faq-title">${t.faqTitle}</h2>
-  <div class="faq">
-    ${t.faq.map(
-      ({ q, a }) => html`<details>
-        <summary>${q}</summary>
-        ${a.map((p) => html`<p>${p}</p>`)}
-      </details>`,
-    )}
-  </div>
+  ${faqList(t.faq)}
   <p class="section__intro">${t.contact} <a href="mailto:${site.email}">${site.email}</a>.</p>
 </section>`;
 
 const footer = (year, t) => html`<footer class="site-footer small">
+  <nav aria-label="${t.footerLabel}">
+    <ul class="footer-links">
+      <li><a href="${t.home}#becas">${t.catalogueTitle}</a></li>
+      <li><a href="${t.open}">${t.openNow}</a></li>
+      ${guidesFor(t).map((g) => html`<li><a href="${g.path}">${g.label}</a></li>`)}
+    </ul>
+  </nav>
   <p>${t.legal}</p>
   ${site.googleTag ? html`<p>${t.analyticsNote}</p>` : ''}
   <p>© ${year} ${site.name} · <a href="mailto:${site.email}">${site.email}</a></p>
 </footer>`;
 
+// --- Pages and their addresses ----------------------------------------------
+
+const pathsOf = (pick) => locales.map((l) => ({ code: l.code, path: pick(l) }));
+const HOME = pathsOf((l) => l.home);
+const OPEN = pathsOf((l) => l.open);
+const guidePaths = (id) => pathsOf((l) => guideFor(l, id).path);
+const pathIn = (paths, t) => paths.find((p) => p.code === t.code).path;
+
+/**
+ * Every indexable page: its address in each language and the date it last changed.
+ * The sitemap is written from this list, so it always matches the hreflang links in the pages.
+ */
+export function pageGroups(data) {
+  const later = (a, b) => (a > b ? a : b);
+  return [
+    { key: 'home', paths: HOME, lastmod: later(data.reviewed.iso, guidesUpdated) },
+    { key: 'open', paths: OPEN, lastmod: data.reviewed.iso },
+    ...guideIds.map((id) => ({ key: `guide:${id}`, paths: guidePaths(id), lastmod: guidesUpdated })),
+  ];
+}
+
+// --- Structured data --------------------------------------------------------
+
+const publisher = () => ({
+  '@type': 'Organization',
+  name: site.name,
+  url: site.url,
+  logo: { '@type': 'ImageObject', url: `${site.url}/icon-512.png`, width: 512, height: 512 },
+});
+
+/** `trail` is [[name, path], …] from the home page down to the current page. */
+const breadcrumbList = (trail) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site.url}${path}` })),
+});
+
+const faqPage = (faq) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a.map(plain).join(' ') },
+  })),
+});
+
 // --- Documents ------------------------------------------------------------
 
-/** `kind` is 'home' or 'open': the path of that page in every language, for hreflang and the switcher. */
-function head({ t, kind, title, description, assets, noindex = false, jsonLd = [] }) {
-  const canonical = `${site.url}${t[kind]}`;
+/** `paths` is the address of this page in every language, for the canonical link and hreflang. */
+function head({ t, paths, title, description, assets, noindex = false, jsonLd = [], type = 'website', modified = '', script = true }) {
+  const canonical = `${site.url}${pathIn(paths, t)}`;
+  const verification = [
+    ['google-site-verification', site.verification?.google],
+    ['yandex-verification', site.verification?.yandex],
+    ['msvalidate.01', site.verification?.bing],
+  ].filter(([, code]) => code);
   return html`<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
@@ -168,8 +250,9 @@ function head({ t, kind, title, description, assets, noindex = false, jsonLd = [
   ${noindex
     ? raw('<meta name="robots" content="noindex">')
     : html`<link rel="canonical" href="${canonical}">
-  ${locales.map((l) => html`<link rel="alternate" hreflang="${l.code}" href="${site.url}${l[kind]}">`)}
-  <link rel="alternate" hreflang="x-default" href="${site.url}${locales[0][kind]}">`}
+  ${paths.map((p) => html`<link rel="alternate" hreflang="${p.code}" href="${site.url}${p.path}">`)}
+  <link rel="alternate" hreflang="x-default" href="${site.url}${paths[0].path}">
+  ${verification.map(([name, code]) => html`<meta name="${name}" content="${code}">`)}`}
   <meta name="theme-color" content="${site.themeColor}">
   <meta name="color-scheme" content="light">
   <link rel="stylesheet" href="${assets.css}">
@@ -177,9 +260,10 @@ function head({ t, kind, title, description, assets, noindex = false, jsonLd = [
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${type}">
   <meta property="og:site_name" content="${site.name}">
   <meta property="og:locale" content="${t.ogLocale}">
+  ${locales.filter((l) => l !== t).map((l) => html`<meta property="og:locale:alternate" content="${l.ogLocale}">`)}
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
@@ -187,30 +271,33 @@ function head({ t, kind, title, description, assets, noindex = false, jsonLd = [
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${t.ogAlt}">
+  ${modified ? html`<meta property="article:modified_time" content="${modified}">` : ''}
   <meta name="twitter:card" content="summary_large_image">
   ${jsonLd.map((block) => html`<script type="application/ld+json">${jsonForScript(block)}</script>`)}
-  <script src="${assets.js}" defer></script>
+  ${script ? html`<script src="${assets.js}" defer></script>` : ''}
   ${site.googleTag ? html`<script src="${assets.analytics}" data-google-tag="${site.googleTag}" defer></script>` : ''}`;
 }
 
 const NAV = [
   ['becas', 'becas'],
+  ['guias', 'guides'],
   ['como-funciona', 'how'],
   ['preparacion', 'prep'],
   ['preguntas', 'faq'],
 ];
 
-const header = (t, kind) => html`<header class="site-header">
+/** `paths` is this page in every language, for the language switcher. */
+const header = (t, paths, isOpen = false) => html`<header class="site-header">
   <a class="brand" href="${t.home}">${site.name}</a>
   <nav aria-label="${t.navLabel}">
     <ul>
       ${NAV.map(([id, key]) => html`<li><a href="${t.home}#${id}">${t.nav[key]}</a></li>`)}
     </ul>
   </nav>
-  <a class="open-now" href="${t.open}"${kind === 'open' ? raw(' aria-current="page"') : ''}>${t.openNow}<span data-open-count></span></a>
+  <a class="open-now" href="${t.open}"${isOpen ? raw(' aria-current="page"') : ''}>${t.openNow}<span data-open-count></span></a>
   <ul class="langs" aria-label="${t.langLabel}">
     ${locales.map(
-      (l) => html`<li><a href="${l[kind]}" lang="${l.code}" hreflang="${l.code}"${l === t ? raw(' aria-current="true"') : ''}>${l.code.toUpperCase()}</a></li>`,
+      (l) => html`<li><a href="${pathIn(paths, l)}" lang="${l.code}" hreflang="${l.code}"${l === t ? raw(' aria-current="true"') : ''}>${l.code.toUpperCase()}</a></li>`,
     )}
   </ul>
 </header>`;
@@ -229,6 +316,7 @@ ${html`<html lang="${t.htmlLang}">
 
 export function indexPage(data, assets, t = locales[0]) {
   const programs = data.programs.map((p) => localize(p, t));
+  const rich = (text) => inline(text, (target) => resolveLink(target, t), t.newTab);
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -237,6 +325,7 @@ export function indexPage(data, assets, t = locales[0]) {
       url: `${site.url}${t.home}`,
       inLanguage: t.htmlLang,
       description: t.description,
+      publisher: publisher(),
     },
     {
       '@context': 'https://schema.org',
@@ -245,26 +334,20 @@ export function indexPage(data, assets, t = locales[0]) {
       numberOfItems: programs.length,
       itemListElement: programs.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: p.url })),
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: t.faq.map(({ q, a }) => ({
-        '@type': 'Question',
-        name: q,
-        acceptedAnswer: { '@type': 'Answer', text: a.join(' ') },
-      })),
-    },
+    faqPage(t.faq),
   ];
   return document_(
     t,
-    head({ t, kind: 'home', title: t.title, description: t.description, assets, jsonLd }),
-    html`${header(t, 'home')}
+    head({ t, paths: HOME, title: t.title, description: t.description, assets, jsonLd }),
+    html`${header(t, HOME)}
   <main id="contenido">
     <div class="intro">
       <h1>${t.h1}</h1>
       <p>${t.intro}</p>
+      <p>${rich(t.start)}</p>
     </div>
     ${catalogue(data, t)}
+    ${guidesSection(t)}
     ${how(t)}
     ${prep(t)}
     ${faqSection(t)}
@@ -275,10 +358,11 @@ export function indexPage(data, assets, t = locales[0]) {
 
 /** Programmes whose call is usually open in the visitor's current month (filtered in the browser). */
 export function openPage(data, assets, t = locales[0]) {
+  const jsonLd = [breadcrumbList([[t.crumbHome, t.home], [t.openNow, t.open]])];
   return document_(
     t,
-    head({ t, kind: 'open', title: t.openTitle, description: t.openDescription, assets }),
-    html`${header(t, 'open')}
+    head({ t, paths: OPEN, title: t.openTitle, description: t.openDescription, assets, jsonLd }),
+    html`${header(t, OPEN, true)}
   <main id="contenido">
     <div class="intro">
       <h1>${t.openH1}</h1>
@@ -294,11 +378,160 @@ export function openPage(data, assets, t = locales[0]) {
   );
 }
 
+// --- Guides -----------------------------------------------------------------
+
+/** Month and year of an ISO date in the language of the page, e.g. "diciembre de 2026". */
+const monthYear = (iso, t) =>
+  new Intl.DateTimeFormat(t.htmlLang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+
+/** A run-in heading for a list item: "Term." */
+const term = (text) => (/[.!?:…]$/.test(text) ? text : `${text}.`);
+
+/** Compact list of the catalogue programmes in one of the `programSets`, with a link to the filtered catalogue. */
+function programList(setId, data, t) {
+  const set = programSets[setId];
+  const programs = data.programs.filter(set.filter).map((p) => localize(p, t));
+  return html`<ul class="plist">
+    ${programs.map(
+      (p) => html`<li data-card data-id="${p.id}" data-country="${p.dest}">
+        <a class="card__link" href="${p.url}" target="_blank" rel="noopener noreferrer">${p.name}<span class="visually-hidden">${t.newTab}</span></a>
+        <span>${t.countries[p.dest]} · ${p.levels.map((id) => t.levels[id]).join(' · ')} · ${t.coverage.toLowerCase()}: ${t.fundings[p.funding].toLowerCase()}</span>
+        <span>${windowCaption(p, t)}</span>
+      </li>`,
+    )}
+  </ul>
+  <p><a href="${t.home}?${set.query}#becas">${fill(t.seeInCatalogue, { n: programs.length })}</a></p>`;
+}
+
+function guideBlock(block, data, t, rich) {
+  if (typeof block === 'string') return html`<p>${rich(block)}</p>`;
+  if (block.list) {
+    return html`<ul>
+      ${block.list.map((item) =>
+        Array.isArray(item) ? html`<li><strong>${term(item[0])}</strong> ${rich(item[1])}</li>` : html`<li>${rich(item)}</li>`,
+      )}
+    </ul>`;
+  }
+  if (block.steps) {
+    return html`<ol class="steps">
+      ${block.steps.map(([title, text]) => html`<li><h3>${title}</h3><p>${rich(text)}</p></li>`)}
+    </ol>`;
+  }
+  if (block.table) {
+    const { head: columns, rows } = block.table;
+    return html`<div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>${columns.map((column) => html`<th scope="col">${column}</th>`)}</tr>
+        </thead>
+        <tbody>
+          ${rows.map(
+            (row) => html`<tr>
+              ${row.map((cell, i) =>
+                i === 0 ? html`<th scope="row">${rich(cell)}</th>` : html`<td data-label="${columns[i]}">${rich(cell)}</td>`,
+              )}
+            </tr>`,
+          )}
+        </tbody>
+      </table>
+    </div>`;
+  }
+  if (block.programs) return programList(block.programs, data, t);
+  throw new Error(`unknown block ${JSON.stringify(block)}`);
+}
+
+/** One guide: a landing page for a search topic, see src/guides/. */
+export function guidePage(data, assets, t, id) {
+  const guide = guideFor(t, id);
+  const paths = guidePaths(id);
+  const canonical = `${site.url}${guide.path}`;
+  const title = `${guide.title} — ${site.name}`;
+  const rich = (text) => {
+    try {
+      return inline(text, (target) => resolveLink(target, t), t.newTab);
+    } catch (error) {
+      throw new Error(`${t.code} guide "${id}": ${error.message}`);
+    }
+  };
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: guide.h1,
+      description: guide.description,
+      inLanguage: t.htmlLang,
+      mainEntityOfPage: canonical,
+      image: `${site.url}/og.jpg`,
+      datePublished: guidesPublished,
+      dateModified: guidesUpdated,
+      author: publisher(),
+      publisher: publisher(),
+    },
+    breadcrumbList([[t.crumbHome, t.home], [guide.label, guide.path]]),
+    faqPage(guide.faq),
+  ];
+  return document_(
+    t,
+    head({ t, paths, title, description: guide.description, assets, jsonLd, type: 'article', modified: guidesUpdated, script: false }),
+    html`${header(t, paths)}
+  <main id="contenido">
+    <nav class="crumbs" aria-label="${t.crumbsLabel}">
+      <ol>
+        <li><a href="${t.home}">${t.crumbHome}</a></li>
+        <li><a href="${t.home}#guias">${t.guidesTitle}</a></li>
+        <li aria-current="page">${guide.label}</li>
+      </ol>
+    </nav>
+    <article>
+      <div class="intro intro--guide">
+        <h1>${guide.h1}</h1>
+        ${guide.lead.map((text) => html`<p class="lead">${rich(text)}</p>`)}
+        <p class="small">${t.updated} <time datetime="${guidesUpdated}">${monthYear(guidesUpdated, t)}</time></p>
+      </div>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">${t.tocTitle}</h2>
+        <ol>
+          ${guide.sections.map((section) => html`<li><a href="#${section.id}">${section.title}</a></li>`)}
+          <li><a href="#faq">${t.guideFaqTitle}</a></li>
+        </ol>
+      </nav>
+      ${guide.sections.map(
+        (section) => html`<section class="section prose" id="${section.id}" aria-labelledby="${section.id}-title">
+        <h2 id="${section.id}-title">${section.title}</h2>
+        ${section.body.map((block) => guideBlock(block, data, t, rich))}
+      </section>`,
+      )}
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">${t.guideFaqTitle}</h2>
+        ${faqList(guide.faq, rich)}
+      </section>
+      ${guide.sources?.length
+        ? html`<section class="section prose" id="fuentes" aria-labelledby="sources-title">
+        <h2 id="sources-title">${t.sourcesTitle}</h2>
+        <p>${t.sourcesIntro}</p>
+        <ul>
+          ${guide.sources.map(
+            ([label, url]) => html`<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label}<span class="visually-hidden">${t.newTab}</span></a></li>`,
+          )}
+        </ul>
+      </section>`
+        : ''}
+    </article>
+    <section class="section" aria-labelledby="more-title">
+      <h2 id="more-title">${t.moreGuides}</h2>
+      ${guideCards(t, id)}
+      <p class="section__intro"><a href="${t.home}#becas">${t.allPrograms}</a></p>
+    </section>
+  </main>
+  ${footer(data.year, t)}`,
+  );
+}
+
 export function notFoundPage(data, assets, t = locales[0]) {
   return document_(
     t,
-    head({ t, kind: 'home', title: t.notFoundTitle, description: t.notFoundText, assets, noindex: true }),
-    html`${header(t, 'home')}
+    head({ t, paths: HOME, title: t.notFoundTitle, description: t.notFoundText, assets, noindex: true }),
+    html`${header(t, HOME)}
   <main class="intro" id="contenido">
     <h1>${t.notFoundH1}</h1>
     <p>${t.notFoundText}</p>

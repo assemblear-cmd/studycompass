@@ -14,18 +14,23 @@ export default {
   ],
   allYear: 'todo el año',
 
-  title: 'StudyCompass — Becas y grants internacionales para postular desde Chile',
+  // Search titles put the topic first and the site name last; keep them under 65 characters.
+  title: 'Becas para estudiar en el extranjero desde Chile — StudyCompass',
   description:
-    'Guía independiente de becas y grants internacionales a los que puedes postular desde Chile: quién financia, qué cubre, en qué meses suele abrir la convocatoria y dónde postular oficialmente.',
+    'Becas y guías para estudiar en el extranjero desde Chile: quién financia, qué cubre, cuándo abre cada convocatoria y cómo postular a la universidad y a la beca.',
   ogAlt: 'StudyCompass: becas y grants internacionales para postular desde Chile',
   skip: 'Saltar al contenido',
   navLabel: 'Principal',
   langLabel: 'Idioma',
-  nav: { becas: 'Becas', how: 'Cómo funciona', prep: 'Antes de postular', faq: 'Preguntas' },
+  nav: { becas: 'Becas', guides: 'Guías', how: 'Cómo funciona', prep: 'Antes de postular', faq: 'Preguntas' },
+  footerLabel: 'Secciones del sitio',
   openNow: 'Postulaciones abiertas',
 
-  h1: 'Becas y grants internacionales para postular desde Chile',
+  h1: 'Becas y grants para estudiar en el extranjero desde Chile',
   intro: 'Quién financia, qué cubre, en qué meses suele abrir la convocatoria y dónde postular oficialmente.',
+  // Accepts [text](target) links, see src/guides/index.mjs.
+  start:
+    '¿Recién empiezas? Lee cómo [estudiar en el extranjero](guide:study-abroad), cómo [postular a una universidad](guide:admission) y cómo [conseguir una beca](guide:how-to-scholarship).',
 
   catalogueTitle: 'Becas',
   catalogueIntro:
@@ -68,14 +73,29 @@ export default {
   official: 'Sitio oficial',
   officialSr: ' de {name} (se abre en una pestaña nueva)',
 
-  openTitle: 'Postulaciones abiertas — StudyCompass',
+  openTitle: 'Becas con postulaciones abiertas este mes — StudyCompass',
   openDescription: 'Becas y grants internacionales que suelen recibir postulaciones este mes, con filtros por nivel, país, cobertura e idioma de enseñanza.',
-  openH1: 'Postulaciones abiertas',
+  openH1: 'Becas con postulaciones abiertas este mes',
   openIntro:
     'Programas que suelen recibir postulaciones este mes. Las fechas exactas cambian cada año: confírmalas en el sitio oficial antes de postular.',
   openNoscript: 'Sin JavaScript se muestran todos los programas; la franja de meses indica cuándo suele abrir cada uno.',
   openEmpty: 'Ningún programa abierto este mes coincide con esos filtros.',
   allPrograms: 'Ver todos los programas',
+
+  // Guides (src/guides/)
+  guidesTitle: 'Guías',
+  guidesIntro:
+    'Lo que conviene saber antes de elegir una beca: cómo estudiar en el extranjero, cómo postular a una universidad, dónde se estudia gratis y cómo conseguir financiamiento.',
+  crumbsLabel: 'Ruta de navegación',
+  crumbHome: 'Inicio',
+  tocTitle: 'En esta guía',
+  updated: 'Actualizada:',
+  guideFaqTitle: 'Preguntas frecuentes',
+  sourcesTitle: 'Fuentes oficiales',
+  sourcesIntro: 'Las cifras y fechas de esta guía se revisaron en estas páginas. Cambian cada año: confírmalas antes de decidir.',
+  moreGuides: 'Más guías',
+  seeInCatalogue: 'Ver estos {n} programas en el catálogo, con filtros',
+  newTab: ' (se abre en una pestaña nueva)',
 
   howTitle: 'Cómo funciona',
   steps: [
