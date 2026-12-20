@@ -57,6 +57,9 @@ function validate() {
       for (const id of list) if (!t[group]?.[id]) errors.push(`${t.code}: no label for ${group}.${id}`);
     }
   }
+  if (site.ga4 && !/^G-[A-Z0-9]{4,20}$/.test(site.ga4)) {
+    errors.push(`site.ga4 "${site.ga4}" is not a GA4 Measurement ID (expected "G-XXXXXXXXXX")`);
+  }
   if (errors.length) {
     throw new Error(`Invalid catalogue data:\n  - ${errors.join('\n  - ')}`);
   }
@@ -82,6 +85,7 @@ async function build() {
   const assets = {
     css: await hashed('styles.css', 'styles', 'css'),
     js: await hashed('app.js', 'app', 'js'),
+    analytics: site.ga4 ? await hashed('analytics.js', 'analytics', 'js') : '',
   };
 
   const data = { programs, levels, fundings, languages, destinations, reviewed, year: reviewed.iso.slice(0, 4) };

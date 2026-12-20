@@ -46,7 +46,7 @@ function monthStrip(program, t) {
 function card(source, t) {
   const program = localize(source, t);
   const levels = program.levels.map((id) => t.levels[id]);
-  return html`<li class="card" data-card data-level="${program.levels.join(' ')}" data-country="${program.dest}" data-funding="${program.funding}" data-language="${program.lang.join(' ')}" data-months="${program.months.join(',')}">
+  return html`<li class="card" data-card data-id="${program.id}" data-level="${program.levels.join(' ')}" data-country="${program.dest}" data-funding="${program.funding}" data-language="${program.lang.join(' ')}" data-months="${program.months.join(',')}">
     <article>
       <p class="card__meta">${t.countries[program.dest]} · ${levels.join(' · ')}</p>
       <h3>${program.name}</h3>
@@ -152,6 +152,7 @@ const faqSection = (t) => html`<section class="section" id="preguntas" aria-labe
 
 const footer = (year, t) => html`<footer class="site-footer small">
   <p>${t.legal}</p>
+  ${site.ga4 ? html`<p>${t.analyticsNote}</p>` : ''}
   <p>© ${year} ${site.name} · <a href="mailto:${site.email}">${site.email}</a></p>
 </footer>`;
 
@@ -188,7 +189,8 @@ function head({ t, kind, title, description, assets, noindex = false, jsonLd = [
   <meta property="og:image:alt" content="${t.ogAlt}">
   <meta name="twitter:card" content="summary_large_image">
   ${jsonLd.map((block) => html`<script type="application/ld+json">${jsonForScript(block)}</script>`)}
-  <script src="${assets.js}" defer></script>`;
+  <script src="${assets.js}" defer></script>
+  ${site.ga4 ? html`<script src="${assets.analytics}" data-ga4="${site.ga4}" defer></script>` : ''}`;
 }
 
 const NAV = [

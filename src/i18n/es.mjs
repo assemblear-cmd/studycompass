@@ -175,6 +175,8 @@ export default {
     },
   ],
   contact: '¿Falta una beca o encontraste un dato desactualizado? Escríbenos a',
+  analyticsNote:
+    'Este sitio usa Google Analytics para contar visitas de forma agregada, con cookies propias y sin publicidad. No se mide a quienes activan Global Privacy Control o «No rastrear» en su navegador.',
   legal:
     'StudyCompass no otorga becas ni gestiona postulaciones, y no está afiliada a los gobiernos, universidades ni fundaciones mencionadas. Los nombres de los programas pertenecen a sus respectivos titulares. La información es referencial: verifica requisitos y plazos en la fuente oficial.',
   itemListName: 'Becas y grants internacionales para postular desde Chile',

@@ -6,4 +6,7 @@ export const site = {
   // Requires Cloudflare Email Routing (free) to forward to a real inbox. See README.
   email: 'hola@studycompass.cl',
   themeColor: '#ffffff',
+  // Google Analytics 4 Measurement ID ("G-XXXXXXXXXX": GA4 → Admin → Data streams → your web stream).
+  // Leave empty to build the site without analytics.
+  ga4: '',
 };

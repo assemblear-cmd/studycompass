@@ -173,6 +173,8 @@ export default {
     },
   ],
   contact: 'Is a scholarship missing, or did you find outdated information? Write to us at',
+  analyticsNote:
+    'This site uses Google Analytics to count visits in aggregate, with first-party cookies and no advertising. Visitors who turn on Global Privacy Control or “Do Not Track” in their browser are not measured.',
   legal:
     'StudyCompass does not award scholarships or process applications, and is not affiliated with the governments, universities or foundations mentioned. Programme names belong to their respective owners. The information is for reference only: check requirements and deadlines at the official source.',
   itemListName: 'International scholarships and grants you can apply for from Chile',
