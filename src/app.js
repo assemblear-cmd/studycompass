@@ -7,16 +7,16 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-  const MONTH_NAMES = [
-    'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-    'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
-  ];
-
-  // --- Catalogue: current month, ordering and filters ----------------------
+  const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''));
 
   const list = $('[data-cards]');
-  let cards = $$('[data-card]');
+  if (!list) return;
+
+  let cards = $$('[data-card]', list);
   const month = new Date().getMonth() + 1;
+  const text = { count: list.dataset.tCount, more: list.dataset.tMore, now: list.dataset.tNow };
+  // On the "applications open" page the list only keeps what is open this month.
+  const openOnly = 'openOnly' in list.dataset;
 
   function monthsOf(card) {
     return card.dataset.months ? card.dataset.months.split(',').map(Number) : [];
@@ -29,20 +29,29 @@
     return Math.min(...months.map((m) => (m - month + 12) % 12));
   }
 
-  function markCurrentMonth() {
-    $$(`.months__cell[data-month="${month}"]`).forEach((cell) => cell.classList.add('is-now'));
-    cards.forEach((card) => {
-      const months = monthsOf(card);
-      if (months.length === 12 || !months.includes(month)) return;
-      const note = document.createElement('p');
-      note.className = 'window__now';
-      note.textContent = `Suele estar abierta en ${MONTH_NAMES[month - 1]}`;
-      $('.window', card)?.append(note);
-    });
+  const isOpen = (card) => monthsOf(card).includes(month);
+
+  // --- Current month --------------------------------------------------------
+
+  const openCount = $('[data-open-count]');
+  if (openCount) openCount.textContent = ` · ${cards.filter(isOpen).length}`;
+
+  if (openOnly) {
+    cards.filter((card) => !isOpen(card)).forEach((card) => card.remove());
+    cards = cards.filter(isOpen);
   }
 
-  function sortByNextWindow() {
-    if (!list) return;
+  $$(`.months__cell[data-month="${month}"]`).forEach((cell) => cell.classList.add('is-now'));
+
+  if (!openOnly) {
+    cards.forEach((card) => {
+      if (!isOpen(card) || monthsOf(card).length === 12) return;
+      const note = document.createElement('p');
+      note.className = 'window__now';
+      note.textContent = text.now;
+      $('.window', card)?.append(note);
+    });
+    // Programmes whose window opens soonest come first.
     cards = cards
       .map((card, index) => ({ card, index, wait: monthsUntilOpen(card) }))
       .sort((a, b) => a.wait - b.wait || a.index - b.index)
@@ -50,101 +59,83 @@
     list.append(...cards);
   }
 
+  // --- Filters --------------------------------------------------------------
+
   const filters = $('[data-filters]');
-  const groups = $$('[data-filter]');
+  const selects = $$('[data-filter]');
   const count = $('[data-count]');
   const empty = $('[data-empty]');
   const more = $('[data-more]');
   const moreButton = $('[data-more-button]');
-  const state = { level: '', region: '' };
-  // The unfiltered list starts short so the rest of the page stays within reach.
-  const limit = 9;
+  const state = Object.fromEntries(selects.map((select) => [select.dataset.filter, '']));
+  // The unfiltered home list starts short so the rest of the page stays within reach.
+  const limit = openOnly ? Infinity : 9;
   let expanded = false;
 
   const allowed = Object.fromEntries(
-    groups.map((group) => [group.dataset.filter, $$('.chip', group).map((chip) => chip.dataset.value)]),
+    selects.map((select) => [select.dataset.filter, $$('option', select).map((option) => option.value)]),
   );
 
-  function applyFilters() {
-    const filtered = Boolean(state.level || state.region);
-    const showAll = expanded || filtered;
+  function apply() {
+    const active = Object.entries(state).filter(([, value]) => value);
+    const showAll = expanded || active.length > 0;
     let matched = 0;
     cards.forEach((card) => {
-      const matchesLevel = !state.level || card.dataset.levels.split(' ').includes(state.level);
-      const matchesRegion = !state.region || card.dataset.region === state.region;
-      const matches = matchesLevel && matchesRegion;
+      const matches = active.every(([name, value]) => (card.dataset[name] ?? '').split(' ').includes(value));
       if (matches) matched += 1;
       card.hidden = !(matches && (showAll || matched <= limit));
     });
-
-    groups.forEach((group) => {
-      const value = state[group.dataset.filter];
-      $$('.chip', group).forEach((chip) => {
-        const active = chip.dataset.value === value;
-        chip.classList.toggle('is-active', active);
-        chip.setAttribute('aria-pressed', String(active));
-      });
+    selects.forEach((select) => {
+      select.value = state[select.dataset.filter];
     });
-
     const total = cards.length;
-    if (count) {
-      count.textContent = filtered
-        ? `${matched} de ${total} programas`
-        : `${total} ${total === 1 ? 'programa' : 'programas'}`;
-    }
+    if (count) count.textContent = fill(text.count, { n: matched, total });
     if (more) {
       more.hidden = showAll || matched <= limit;
-      moreButton.textContent = `Ver los ${total} programas`;
+      moreButton.textContent = fill(text.more, { total });
     }
     if (empty) empty.hidden = matched !== 0;
   }
 
   function writeUrl() {
     const params = new URLSearchParams();
-    if (state.level) params.set('nivel', state.level);
-    if (state.region) params.set('destino', state.region);
+    Object.entries(state).forEach(([name, value]) => value && params.set(name, value));
     const query = params.toString();
     history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
   }
 
   function readUrl() {
     const params = new URLSearchParams(location.search);
-    const level = params.get('nivel') ?? '';
-    const region = params.get('destino') ?? '';
-    if (allowed.level?.includes(level)) state.level = level;
-    if (allowed.region?.includes(region)) state.region = region;
+    Object.keys(state).forEach((name) => {
+      const value = params.get(name) ?? '';
+      if (allowed[name].includes(value)) state[name] = value;
+    });
   }
 
-  function setFilter(name, value) {
-    if (!(name in state) || !allowed[name]?.includes(value)) return;
-    state[name] = value;
-    applyFilters();
-    writeUrl();
-  }
-
-  if (filters && cards.length) {
+  if (filters) {
     filters.hidden = false;
-    filters.addEventListener('click', (event) => {
-      const chip = event.target.closest('.chip');
-      if (!chip) return;
-      setFilter(chip.closest('[data-filter]').dataset.filter, chip.dataset.value);
+    filters.addEventListener('change', (event) => {
+      const select = event.target.closest('[data-filter]');
+      if (!select || !allowed[select.dataset.filter].includes(select.value)) return;
+      state[select.dataset.filter] = select.value;
+      apply();
+      writeUrl();
     });
     $('[data-reset]')?.addEventListener('click', () => {
-      state.level = '';
-      state.region = '';
-      applyFilters();
+      Object.keys(state).forEach((name) => {
+        state[name] = '';
+      });
+      apply();
       writeUrl();
-      $('.chip', filters)?.focus();
+      selects[0]?.focus();
     });
     moreButton?.addEventListener('click', () => {
       const firstNew = cards.find((card) => card.hidden);
       expanded = true;
-      applyFilters();
+      apply();
       firstNew?.querySelector('a')?.focus({ preventScroll: true });
     });
-    markCurrentMonth();
-    sortByNextWindow();
     readUrl();
-    applyFilters();
   }
+  apply();
 })();

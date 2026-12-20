@@ -116,6 +116,9 @@ button {
   font-weight: 700;
   text-decoration: none;
 }
+.site-header nav {
+  margin-right: auto;
+}
 .site-header ul {
   display: flex;
   flex-wrap: wrap;
@@ -125,6 +128,27 @@ button {
   display: inline-block;
   padding-block: 0.4rem;
 }
+.open-now {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid #000;
+  font-weight: 600;
+  text-decoration: none;
+}
+.open-now:hover,
+.open-now[aria-current] {
+  background: #000;
+  color: #fff;
+}
+.site-header .langs {
+  gap: 0 0.75rem;
+}
+.langs a {
+  text-decoration: none;
+}
+.langs a[aria-current] {
+  font-weight: 700;
+  text-decoration: underline;
+}
 
 .intro {
   padding-block: 3rem;
@@ -132,6 +156,12 @@ button {
 .intro p {
   max-width: 40em;
   margin-top: 1rem;
+}
+.section--list {
+  padding-top: 1rem;
+}
+.section--list .filters {
+  margin-top: 0;
 }
 
 .section {
@@ -148,29 +178,35 @@ button {
 
 .filters {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem 1rem;
+  max-width: 56rem;
   margin-top: 1.5rem;
 }
-.filters__legend {
-  margin-bottom: 0.35rem;
+.filters__group {
+  display: grid;
+  gap: 0.35rem;
   font-size: 0.875rem;
   font-weight: 600;
 }
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.chip,
+select,
 .btn {
   min-height: 2.5rem;
-  padding: 0.35rem 0.85rem;
+  padding: 0.35rem 0.6rem;
   border: 1px solid #000;
   border-radius: 0;
   background: #fff;
+  color: #000;
+  font: inherit;
+  font-weight: 400;
+}
+select {
+  width: 100%;
+}
+.btn {
+  padding-inline: 0.85rem;
   cursor: pointer;
 }
-.chip.is-active,
 .btn:hover {
   background: #000;
   color: #fff;
@@ -339,6 +375,7 @@ button {
 @media print {
   .filters,
   .site-header nav,
+  .langs,
   .more {
     display: none !important;
   }
