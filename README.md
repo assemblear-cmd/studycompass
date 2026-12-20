@@ -13,6 +13,7 @@
 | `src/site.mjs` | Название, домен, контактный e-mail. |
 | `src/page.mjs` | HTML-шаблоны: главная, «Идёт приём заявок» и 404. |
 | `src/styles.css`, `src/app.js` | Стили (чёрно-белые, системный шрифт) и клиентский скрипт (фильтры, текущий месяц). |
+| `src/analytics.js` | Google Analytics 4; подключается, только если задан `googleTag` в `src/site.mjs`. |
 | `src/static/` | Копируется в сборку как есть: иконки, `_headers`, `og.jpg`. |
 | `scripts/build.mjs` | Сборка `src/` → `dist/`. |
 | `scripts/serve.mjs` | Локальный предпросмотр `dist/`. |
@@ -130,11 +131,33 @@ Worker → **Settings** → **Build** → **Branch control**.
 
 Не хотите почту — поменяйте `email` в `src/site.mjs` или уберите блоки контактов в `src/page.mjs`.
 
-### 6. Аналитика (по желанию)
+### 6. Аналитика
 
-**Web Analytics** → **Add a site** → `studycompass.cl`. Cloudflare выдаст сниппет с токеном;
-его нужно вставить перед `</body>` в `src/page.mjs`. Политика безопасности (`src/static/_headers`)
-уже разрешает `static.cloudflareinsights.com`. Аналитика без cookies, баннер согласия не нужен.
+**Google Analytics 4.** ID тега Google задаётся в `googleTag` в `src/site.mjs`. Подходит и контейнер
+Tag Manager (`GTM-XXXXXXX` — тогда тег GA4 и его настройки живут в контейнере), и Measurement ID
+веб-потока (`G-XXXXXXXXXX`). Если поле пустое, сайт собирается без аналитики. Что делает `src/analytics.js`:
+
+- подключает тег Google без inline-скриптов, так что CSP остаётся строгим (нужные хосты Google уже разрешены в `src/static/_headers`);
+- рекламные функции выключены: Consent Mode с `ad_storage`, `ad_user_data`, `ad_personalization` = `denied`, Google Signals отключены;
+- не загружается совсем, если браузер посетителя шлёт Global Privacy Control или Do Not Track;
+- кроме стандартных событий шлёт свои: `filter_use` (`filter_name`, `filter_value`), `program_click`
+  (`program_id`, `program_country`, `link_domain`) и `show_all_programs`.
+
+Чтобы параметры своих событий появились в отчётах, зарегистрируйте их в GA4:
+**Admin** → **Custom definitions** → **Create custom dimension** (область Event) для `filter_name`,
+`filter_value`, `program_id`, `program_country`. `program_click` стоит отметить как ключевое событие
+(**Admin** → **Events** → звёздочка). В настройках потока в **Enhanced measurement** → **Page views**
+снимите галочку «Page changes based on browser history events»: фильтры меняют адрес страницы,
+и иначе каждый выбор фильтра считался бы просмотром.
+
+Из-за строгого CSP в контейнере Tag Manager не будут работать теги Custom HTML и режим Preview
+(Tag Assistant); проверяйте данные в GA4 → **Reports** → **Realtime**.
+
+В футере при включённой аналитике появляется строка о Google Analytics и cookies (`analyticsNote` в `src/i18n/`).
+
+**Cloudflare Web Analytics** (альтернатива без cookies). **Web Analytics** → **Add a site** → `studycompass.cl`.
+Cloudflare выдаст сниппет с токеном; его нужно вставить перед `</body>` в `src/page.mjs`.
+Политика безопасности уже разрешает `static.cloudflareinsights.com`.
 
 ### Альтернатива: Cloudflare Pages
 
@@ -144,7 +167,8 @@ Worker → **Settings** → **Build** → **Branch control**.
 
 ## Безопасность и приватность
 
-- Нет форм, cookies, трекеров и внешних запросов; шрифт — системный.
+- Нет форм; шрифт — системный. Без `googleTag` в `src/site.mjs` нет и cookies, трекеров и внешних запросов;
+  с ним — только Google Analytics 4 без рекламных функций (см. «Аналитика»).
 - Строгий Content-Security-Policy без `unsafe-inline` (`src/static/_headers`), HSTS,
   `X-Content-Type-Options`, `frame-ancestors 'none'`.
 - Шаблоны экранируют все данные по умолчанию (`src/lib/html.mjs`).
