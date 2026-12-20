@@ -23,22 +23,22 @@ export const regions = [
   { id: 'varios', label: 'Varios destinos' },
 ];
 
-// Reference city per destination: used for the compass bearing and distance from Santiago.
+// Country and region per destination.
 export const destinations = {
-  us: { country: 'Estados Unidos', city: 'Washington D. C.', lat: 38.9072, lon: -77.0369, region: 'norteamerica' },
-  ca: { country: 'Canadá', city: 'Ottawa', lat: 45.4215, lon: -75.6972, region: 'norteamerica' },
-  uk: { country: 'Reino Unido', city: 'Londres', lat: 51.5074, lon: -0.1278, region: 'europa' },
-  de: { country: 'Alemania', city: 'Berlín', lat: 52.52, lon: 13.405, region: 'europa' },
-  fr: { country: 'Francia', city: 'París', lat: 48.8566, lon: 2.3522, region: 'europa' },
-  es: { country: 'España', city: 'Madrid', lat: 40.4168, lon: -3.7038, region: 'europa' },
-  ch: { country: 'Suiza', city: 'Berna', lat: 46.948, lon: 7.4474, region: 'europa' },
-  hu: { country: 'Hungría', city: 'Budapest', lat: 47.4979, lon: 19.0402, region: 'europa' },
-  eu: { country: 'Unión Europea', city: 'Bruselas', lat: 50.8503, lon: 4.3517, region: 'europa' },
-  tr: { country: 'Turquía', city: 'Ankara', lat: 39.9334, lon: 32.8597, region: 'asia' },
-  jp: { country: 'Japón', city: 'Tokio', lat: 35.6762, lon: 139.6503, region: 'asia' },
-  kr: { country: 'Corea del Sur', city: 'Seúl', lat: 37.5665, lon: 126.978, region: 'asia' },
-  cn: { country: 'China', city: 'Pekín', lat: 39.9042, lon: 116.4074, region: 'asia' },
-  au: { country: 'Australia', city: 'Canberra', lat: -35.2809, lon: 149.13, region: 'oceania' },
+  us: { country: 'Estados Unidos', region: 'norteamerica' },
+  ca: { country: 'Canadá', region: 'norteamerica' },
+  uk: { country: 'Reino Unido', region: 'europa' },
+  de: { country: 'Alemania', region: 'europa' },
+  fr: { country: 'Francia', region: 'europa' },
+  es: { country: 'España', region: 'europa' },
+  ch: { country: 'Suiza', region: 'europa' },
+  hu: { country: 'Hungría', region: 'europa' },
+  eu: { country: 'Unión Europea', region: 'europa' },
+  tr: { country: 'Turquía', region: 'asia' },
+  jp: { country: 'Japón', region: 'asia' },
+  kr: { country: 'Corea del Sur', region: 'asia' },
+  cn: { country: 'China', region: 'asia' },
+  au: { country: 'Australia', region: 'oceania' },
   varios: { country: 'Varios destinos', region: 'varios' },
 };
 

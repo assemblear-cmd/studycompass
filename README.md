@@ -11,9 +11,8 @@
 | `src/data/programs.mjs` | Каталог: программы, направления, FAQ. **Основное место для правок контента.** |
 | `src/site.mjs` | Название, домен, контактный e-mail, SEO-описание. |
 | `src/page.mjs` | HTML-шаблоны страницы и 404. |
-| `src/compass.mjs` | SVG-компас и звёздное небо (рисуются при сборке). |
-| `src/styles.css`, `src/app.js` | Стили и клиентский скрипт (фильтры, компас, текущий месяц). |
-| `src/static/` | Копируется в сборку как есть: шрифты, иконки, `_headers`, `og.jpg`. |
+| `src/styles.css`, `src/app.js` | Стили (чёрно-белые, системный шрифт) и клиентский скрипт (фильтры, текущий месяц). |
+| `src/static/` | Копируется в сборку как есть: иконки, `_headers`, `og.jpg`. |
 | `scripts/build.mjs` | Сборка `src/` → `dist/`. |
 | `scripts/serve.mjs` | Локальный предпросмотр `dist/`. |
 | `scripts/make-images.mjs` | Перегенерация `og.jpg` и PNG-иконок (нужен Playwright, только для разработки). |
@@ -43,7 +42,7 @@ Content-Security-Policy, что и в продакшене.
 
 1. Откройте `src/data/programs.mjs` и добавьте объект в массив `programs`
    (поля описаны в начале файла; `months` — месяцы, когда обычно открыт приём заявок).
-2. Если страны ещё нет — добавьте её в `destinations` (город и координаты нужны для компаса).
+2. Если страны ещё нет — добавьте её в `destinations` (страна и регион).
 3. Обновите `reviewed` (дата последней проверки) — она показывается на сайте.
 4. `npm test && npm run build`.
 
@@ -105,7 +104,7 @@ Worker → **Settings** → **Build** → **Branch control**.
 
 ### 5. Почта `hola@studycompass.cl`
 
-Адрес указан на сайте (подвал и блок вопросов). Чтобы письма приходили на вашу обычную почту:
+Адрес указан на сайте (блок вопросов и подвал). Чтобы письма приходили на вашу обычную почту:
 
 1. **Compute** → **Email Service** → **Email Routing** → **Onboard Domain** → `studycompass.cl`.
 2. **Destination Addresses** → добавить свой адрес и подтвердить его по ссылке из письма.
@@ -128,13 +127,8 @@ Worker → **Settings** → **Build** → **Branch control**.
 
 ## Безопасность и приватность
 
-- Нет форм, cookies, трекеров и внешних запросов: шрифты лежат локально.
+- Нет форм, cookies, трекеров и внешних запросов; шрифт — системный.
 - Строгий Content-Security-Policy без `unsafe-inline` (`src/static/_headers`), HSTS,
   `X-Content-Type-Options`, `frame-ancestors 'none'`.
 - Шаблоны экранируют все данные по умолчанию (`src/lib/html.mjs`).
 - Внешние ссылки — только `https`, с `rel="noopener noreferrer"`.
-
-## Лицензии
-
-Шрифты Fraunces, Instrument Sans и JetBrains Mono — SIL Open Font License 1.1
-(`src/static/fonts/OFL.txt`).

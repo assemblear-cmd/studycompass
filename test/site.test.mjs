@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { destinations, levels, programs, regions } from '../src/data/programs.mjs';
-import { bearing, compassPoint, distanceKm } from '../src/lib/geo.mjs';
 import { esc, html, jsonForScript, raw } from '../src/lib/html.mjs';
 import { monthRanges } from '../src/page.mjs';
 
@@ -32,16 +31,6 @@ test('monthRanges describes windows, including ones that wrap the year', () => {
   assert.deepEqual(monthRanges([8]), ['ago']);
   assert.deepEqual(monthRanges([]), []);
   assert.deepEqual(monthRanges([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]), ['todo el año']);
-});
-
-test('bearings and distances from Santiago are plausible', () => {
-  const london = { lat: 51.5074, lon: -0.1278 };
-  assert.ok(Math.abs(bearing(london) - 37.4) < 0.5);
-  assert.ok(Math.abs(distanceKm(london) - 11673) < 30);
-  assert.equal(compassPoint(37.4), 'NE');
-  assert.equal(compassPoint(355), 'N');
-  assert.equal(compassPoint(283.7), 'ONO');
-  assert.equal(compassPoint(212), 'SSO');
 });
 
 test('catalogue entries are complete and consistent', () => {
