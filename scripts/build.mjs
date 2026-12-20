@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Static site generator for studycompass.cl. Zero dependencies.
 //   node scripts/build.mjs            → writes ./dist
-//   node scripts/build.mjs --check    → also validates the catalogue data
+// The catalogue data, the guides and the site settings are validated first; a mistake stops the build.
 
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -9,8 +9,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { destinations, fundings, languages, levels, programs, reviewed } from '../src/data/programs.mjs';
+import { guideErrors, guideIds, guidesFor } from '../src/guides/index.mjs';
 import { locales } from '../src/i18n/index.mjs';
-import { indexPage, notFoundPage, openPage } from '../src/page.mjs';
+import { guidePage, indexPage, notFoundPage, openPage, pageGroups } from '../src/page.mjs';
 import { site } from '../src/site.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -60,10 +61,56 @@ function validate() {
   if (site.googleTag && !/^(G|GTM)-[A-Z0-9]{4,20}$/.test(site.googleTag)) {
     errors.push(`site.googleTag "${site.googleTag}" is not a Google tag ID (expected "GTM-XXXXXXX" or "G-XXXXXXXXXX")`);
   }
+  for (const [engine, code] of Object.entries(site.verification ?? {})) {
+    if (code && !/^[A-Za-z0-9_-]{8,100}$/.test(code)) {
+      errors.push(`site.verification.${engine} must be the code alone (letters, digits, "-" and "_"), not the whole <meta> tag`);
+    }
+  }
+  // A guide lives at /<slug>/ next to these paths, so it must not take their names.
+  const reserved = ['assets', ...locales.flatMap((t) => [t.home, t.open].flatMap((path) => path.split('/')))].filter(Boolean);
+  errors.push(...guideErrors(locales, reserved));
   if (errors.length) {
-    throw new Error(`Invalid catalogue data:\n  - ${errors.join('\n  - ')}`);
+    throw new Error(`Invalid site data:\n  - ${errors.join('\n  - ')}`);
   }
 }
+
+// --- Search engine files ---------------------------------------------------
+
+// Every page is listed with its translations, so a search engine can offer each reader their language.
+function sitemap(groups) {
+  const alternates = (paths) =>
+    [...paths.map((p) => [p.code, p.path]), ['x-default', paths[0].path]]
+      .map(([lang, path]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${site.url}${path}"/>`)
+      .join('\n');
+  const urls = groups.flatMap((group) =>
+    group.paths.map(
+      ({ path }) => `  <url>
+    <loc>${site.url}${path}</loc>
+    <lastmod>${group.lastmod}</lastmod>
+${alternates(group.paths)}
+  </url>`,
+    ),
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join('\n')}
+</urlset>
+`;
+}
+
+// Catalogue filters and ad-click labels change the address but not the page. Google and Bing follow
+// the canonical link; Yandex is told here (Clean-param is its own directive, others ignore the group).
+const CLEAN_PARAMS = ['level', 'country', 'funding', 'language', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'yclid', 'fbclid'];
+
+const robots = () => `User-agent: *
+Allow: /
+
+User-agent: Yandex
+Allow: /
+Clean-param: ${CLEAN_PARAMS.join('&')}
+
+Sitemap: ${site.url}/sitemap.xml
+`;
 
 // --- Write -----------------------------------------------------------------
 
@@ -100,21 +147,14 @@ async function build() {
   for (const t of locales) {
     await write(t.home, indexPage(data, assets, t));
     await write(t.open, openPage(data, assets, t));
+    for (const guide of guidesFor(t)) await write(guide.path, guidePage(data, assets, t, guide.id));
   }
   await writeFile(join(dist, '404.html'), tidy(notFoundPage(data, assets)));
 
-  const urls = locales.flatMap((t) => [t.home, t.open]);
-  await writeFile(
-    join(dist, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((path) => `  <url>\n    <loc>${site.url}${path}</loc>\n    <lastmod>${reviewed.iso}</lastmod>\n  </url>`).join('\n')}
-</urlset>
-`,
-  );
-  await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+  await writeFile(join(dist, 'sitemap.xml'), sitemap(pageGroups(data)));
+  await writeFile(join(dist, 'robots.txt'), robots());
 
-  console.log(`Built ${programs.length} programmes in ${locales.length} languages → dist/`);
+  console.log(`Built ${programs.length} programmes and ${guideIds.length} guides in ${locales.length} languages → dist/`);
 }
 
 build().catch((error) => {

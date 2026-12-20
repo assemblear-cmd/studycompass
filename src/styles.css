@@ -362,6 +362,166 @@ select {
 .site-footer p {
   max-width: 60em;
 }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+/* --- Guides -------------------------------------------------------------- */
+
+.guides li {
+  padding-top: 1rem;
+  border-top: 1px solid #000;
+}
+.guides h3 {
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.crumbs {
+  padding-top: 1rem;
+  font-size: 0.875rem;
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+}
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 0.5rem;
+}
+
+.intro--guide {
+  padding-block: 2rem 2.5rem;
+}
+.lead {
+  font-size: 1.125rem;
+}
+
+.toc {
+  padding-block: 1.5rem;
+  border-top: 1px solid #000;
+}
+.toc h2 {
+  font-size: 1rem;
+}
+.toc ol {
+  max-width: 56rem;
+  margin-top: 0.5rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+  columns: 2 18rem;
+  column-gap: 3rem;
+}
+.toc li {
+  padding-block: 0.2rem;
+  break-inside: avoid;
+}
+
+/* Running text of a guide: readable line length, real list markers. */
+.prose > * {
+  max-width: 44rem;
+}
+.prose > * + * {
+  margin-top: 1rem;
+}
+.prose > ul:not(.plist) {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.prose > ul:not(.plist) > li + li {
+  margin-top: 0.5rem;
+}
+.prose > .steps {
+  display: grid;
+  gap: 1rem;
+}
+.prose > .steps p {
+  margin-top: 0.2rem;
+}
+.prose > .table-wrap,
+.prose > .plist {
+  max-width: none;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.table th,
+.table td {
+  padding: 0.6rem 1.5rem 0.6rem 0;
+  border-top: 1px solid #000;
+  text-align: left;
+  vertical-align: top;
+}
+.table thead th {
+  border-top: 0;
+  font-size: 0.875rem;
+}
+.table tr > :last-child {
+  padding-right: 0;
+}
+.table tbody tr:last-child > * {
+  border-bottom: 1px solid #000;
+}
+
+/* Catalogue programmes inside a guide: name, where and what, when. */
+.plist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0 2rem;
+}
+.plist li {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid #000;
+  font-size: 0.875rem;
+}
+.plist a {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* On a narrow screen each table row becomes a block and every cell carries its column name. */
+@media (max-width: 47.99rem) {
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table tr {
+    padding-block: 0.75rem;
+    border-top: 1px solid #000;
+  }
+  .table tbody tr:last-child {
+    border-bottom: 1px solid #000;
+  }
+  .table th,
+  .table td,
+  .table tbody tr:last-child > * {
+    padding: 0.15rem 0;
+    border: 0;
+  }
+  .table td::before {
+    content: attr(data-label) ': ';
+    font-weight: 600;
+  }
+}
 
 @media (min-width: 48rem) {
   .grid--2 {
@@ -375,7 +535,10 @@ select {
 @media print {
   .filters,
   .site-header nav,
+  .site-footer nav,
   .langs,
+  .crumbs,
+  .toc,
   .more {
     display: none !important;
   }

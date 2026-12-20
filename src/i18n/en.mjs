@@ -14,18 +14,21 @@ export default {
   ],
   allYear: 'all year',
 
-  title: 'StudyCompass — International scholarships and grants you can apply for from Chile',
+  title: 'Scholarships to study abroad from Chile — StudyCompass',
   description:
-    'An independent guide to international scholarships and grants open to applicants from Chile: who funds them, what they cover, which months the call is usually open and where to apply officially.',
+    'Scholarships and guides for studying abroad from Chile: who funds each programme, what it covers, when the call opens and how to apply to the university.',
   ogAlt: 'StudyCompass: international scholarships and grants you can apply for from Chile',
   skip: 'Skip to content',
   navLabel: 'Main',
   langLabel: 'Language',
-  nav: { becas: 'Scholarships', how: 'How it works', prep: 'Before you apply', faq: 'Questions' },
+  nav: { becas: 'Scholarships', guides: 'Guides', how: 'How it works', prep: 'Before you apply', faq: 'Questions' },
+  footerLabel: 'Site sections',
   openNow: 'Applications open',
 
-  h1: 'International scholarships and grants you can apply for from Chile',
+  h1: 'Scholarships and grants to study abroad from Chile',
   intro: 'Who funds them, what they cover, which months the call is usually open and where to apply officially.',
+  start:
+    'Just starting out? Read how to [study abroad](guide:study-abroad), how to [apply to a university](guide:admission) and how to [get a scholarship](guide:how-to-scholarship).',
 
   catalogueTitle: 'Scholarships',
   catalogueIntro:
@@ -68,15 +71,29 @@ export default {
   official: 'Official site',
   officialSr: ' of {name} (opens in a new tab)',
 
-  openTitle: 'Applications open — StudyCompass',
+  openTitle: 'Scholarships open for applications this month — StudyCompass',
   openDescription:
     'International scholarships and grants that usually accept applications this month, with filters by level, country, coverage and language of instruction.',
-  openH1: 'Applications open',
+  openH1: 'Scholarships open for applications this month',
   openIntro:
     'Programmes that usually accept applications this month. Exact dates change every year: confirm them on the official site before applying.',
   openNoscript: 'Without JavaScript every programme is listed; the month strip shows when each one usually opens.',
   openEmpty: 'No programme open this month matches those filters.',
   allPrograms: 'See all programmes',
+
+  guidesTitle: 'Guides',
+  guidesIntro:
+    'What is worth knowing before you pick a scholarship: how to study abroad, how to apply to a university, where you can study for free and how to get funding.',
+  crumbsLabel: 'Breadcrumb',
+  crumbHome: 'Home',
+  tocTitle: 'In this guide',
+  updated: 'Updated:',
+  guideFaqTitle: 'Frequently asked questions',
+  sourcesTitle: 'Official sources',
+  sourcesIntro: 'The figures and dates in this guide were checked on these pages. They change every year: confirm them before you decide.',
+  moreGuides: 'More guides',
+  seeInCatalogue: 'See these {n} programmes in the catalogue, with filters',
+  newTab: ' (opens in a new tab)',
 
   howTitle: 'How it works',
   steps: [
