@@ -9,7 +9,6 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { destinations, faq, levels, programs, regions, reviewed } from '../src/data/programs.mjs';
-import { bearing, compassPoint, distanceKm } from '../src/lib/geo.mjs';
 import { indexPage, notFoundPage } from '../src/page.mjs';
 import { site } from '../src/site.mjs';
 
@@ -53,38 +52,6 @@ function validate() {
   }
 }
 
-// --- Derive view data ------------------------------------------------------
-
-function deriveDestinations() {
-  const out = {};
-  for (const [key, dest] of Object.entries(destinations)) {
-    const located = typeof dest.lat === 'number';
-    out[key] = {
-      ...dest,
-      key,
-      regionLabel: regions.find((r) => r.id === dest.region).label,
-      bearing: located ? bearing(dest) : null,
-      km: located ? distanceKm(dest) : null,
-      point: located ? compassPoint(bearing(dest)) : null,
-      count: programs.filter((p) => p.dest === key).length,
-    };
-  }
-  return out;
-}
-
-/** Order compass stops so consecutive ones are far apart and the needle really swings. */
-function compassStops(dests) {
-  const sorted = Object.values(dests)
-    .filter((d) => d.bearing != null && d.count > 0)
-    .sort((a, b) => a.bearing - b.bearing);
-  const n = sorted.length;
-  if (n < 3) return sorted;
-  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
-  let stride = Math.max(2, Math.round(n / 3));
-  while (gcd(stride, n) !== 1) stride += 1;
-  return sorted.map((_, i) => sorted[(i * stride) % n]);
-}
-
 // --- Write -----------------------------------------------------------------
 
 async function hashed(file, name, ext) {
@@ -107,23 +74,7 @@ async function build() {
     js: await hashed('app.js', 'app', 'js'),
   };
 
-  const dests = deriveDestinations();
-  const stops = compassStops(dests);
-  const data = {
-    programs,
-    levels,
-    regions,
-    faq,
-    reviewed,
-    destinations: dests,
-    stops,
-    stats: [
-      [String(programs.length), 'Programas'],
-      [String(stops.length), 'Destinos'],
-      [String(levels.length), 'Niveles de estudio'],
-    ],
-    year: reviewed.iso.slice(0, 4),
-  };
+  const data = { programs, levels, regions, faq, reviewed, destinations, year: reviewed.iso.slice(0, 4) };
 
   // Drop template indentation. Line breaks are kept, so inline whitespace is unchanged.
   const tidy = (markup) => markup.replace(/[ \t]*\n\s*/g, '\n');
@@ -142,7 +93,7 @@ async function build() {
   );
   await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 
-  console.log(`Built ${programs.length} programmes, ${stops.length} compass stops → dist/`);
+  console.log(`Built ${programs.length} programmes → dist/`);
 }
 
 build().catch((error) => {

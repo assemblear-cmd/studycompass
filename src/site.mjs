@@ -10,5 +10,5 @@ export const site = {
   title: 'StudyCompass — Becas y grants internacionales para postular desde Chile',
   description:
     'Guía independiente de becas y grants internacionales a los que puedes postular desde Chile: quién financia, qué cubre, en qué meses suele abrir la convocatoria y dónde postular oficialmente.',
-  themeColor: '#081120',
+  themeColor: '#ffffff',
 };
