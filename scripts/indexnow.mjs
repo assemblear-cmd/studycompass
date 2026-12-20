@@ -5,6 +5,7 @@
 //   npm run indexnow -- /ru/ /en/    → only these pages
 //   npm run indexnow -- --dry-run    → list what would be sent, send nothing
 // Run it after the change is live: the engines first read the key file that the build publishes.
+// In Cloudflare it can follow the deploy: `npx wrangler deploy && npm run indexnow` (see README).
 
 import { pathToFileURL } from 'node:url';
 
@@ -35,6 +36,20 @@ export function indexNowRequest(paths = []) {
   };
 }
 
+/** Right after a deploy the new key file can take a few seconds to appear, so look more than once. */
+async function keyFileIsLive({ key, keyLocation }, attempts = 6) {
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      const response = await fetch(keyLocation, { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+      if (response.ok && (await response.text()).trim() === key) return true;
+    } catch {
+      // A network hiccup is treated like a missing file: wait and look again.
+    }
+    if (attempt < attempts) await new Promise((resolve) => setTimeout(resolve, 5000));
+  }
+  return false;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes('--dry-run');
@@ -47,9 +62,8 @@ async function main() {
   }
 
   // The engines reject the request unless the key file is already on the live site.
-  const keyFile = await fetch(request.keyLocation, { signal: AbortSignal.timeout(15000) });
-  if (!keyFile.ok || (await keyFile.text()).trim() !== request.key) {
-    throw new Error('The key file is not on the live site yet. Deploy the site, then run this again.');
+  if (!(await keyFileIsLive(request))) {
+    throw new Error('The key file is not on the live site yet. Deploy the site with INDEXNOW_KEY set, then run this again.');
   }
 
   const response = await fetch(ENDPOINT, {
@@ -66,7 +80,8 @@ async function main() {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   main().catch((error) => {
-    console.error(error.message);
+    // The pages are already published at this point; only the notice to the search engines failed.
+    console.error(`IndexNow: ${error.message}`);
     process.exitCode = 1;
   });
 }
