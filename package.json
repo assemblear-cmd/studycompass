@@ -10,6 +10,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "node scripts/build.mjs && node scripts/serve.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "test": "node --test"
   }
 }

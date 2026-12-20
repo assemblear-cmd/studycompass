@@ -18,4 +18,9 @@ export const site = {
     yandex: '', // Yandex Webmaster → <meta name="yandex-verification">
     bing: '', // Bing Webmaster Tools → <meta name="msvalidate.01">
   },
+  // IndexNow: lets `npm run indexnow` tell Bing, Yandex and other search engines which pages changed.
+  // The key is an ownership token: the build publishes it at /<key>.txt, where the engines read it,
+  // and all it allows is asking them to crawl pages of this site. It is taken from the INDEXNOW_KEY
+  // build variable, so it stays out of the repository; without it the site builds with IndexNow off.
+  indexNowKey: process.env.INDEXNOW_KEY || '',
 };
