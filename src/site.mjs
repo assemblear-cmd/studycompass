@@ -9,5 +9,5 @@ export const site = {
   // Google tag ID for Google Analytics 4: either a Tag Manager container ("GTM-XXXXXXX", the tag
   // and its GA4 settings then live in that container) or a GA4 Measurement ID ("G-XXXXXXXXXX").
   // Leave empty to build the site without analytics.
-  googleTag: 'G-TXDF1E54ZC',
+  googleTag: 'G-830ZPEQPY7',
 };
