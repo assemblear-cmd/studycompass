@@ -2,7 +2,7 @@
 # The site has no inline scripts or styles, so the policy can stay strict.
 # static.cloudflareinsights.com / cloudflareinsights.com are only needed if
 # Cloudflare Web Analytics is switched on (see README). The googletagmanager.com /
-# google-analytics.com / analytics.google.com hosts are for Google Analytics 4 (`ga4` in src/site.mjs).
+# google-analytics.com / analytics.google.com hosts are for Google Analytics 4 (`googleTag` in src/site.mjs).
 
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'none'; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests

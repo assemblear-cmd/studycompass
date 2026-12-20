@@ -152,7 +152,7 @@ const faqSection = (t) => html`<section class="section" id="preguntas" aria-labe
 
 const footer = (year, t) => html`<footer class="site-footer small">
   <p>${t.legal}</p>
-  ${site.ga4 ? html`<p>${t.analyticsNote}</p>` : ''}
+  ${site.googleTag ? html`<p>${t.analyticsNote}</p>` : ''}
   <p>© ${year} ${site.name} · <a href="mailto:${site.email}">${site.email}</a></p>
 </footer>`;
 
@@ -190,7 +190,7 @@ function head({ t, kind, title, description, assets, noindex = false, jsonLd = [
   <meta name="twitter:card" content="summary_large_image">
   ${jsonLd.map((block) => html`<script type="application/ld+json">${jsonForScript(block)}</script>`)}
   <script src="${assets.js}" defer></script>
-  ${site.ga4 ? html`<script src="${assets.analytics}" data-ga4="${site.ga4}" defer></script>` : ''}`;
+  ${site.googleTag ? html`<script src="${assets.analytics}" data-google-tag="${site.googleTag}" defer></script>` : ''}`;
 }
 
 const NAV = [

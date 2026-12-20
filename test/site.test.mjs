@@ -78,21 +78,21 @@ test('every language translates every programme and label', () => {
   }
 });
 
-test('the analytics tag appears only when a Measurement ID is configured', async () => {
+test('the analytics tag appears only when a Google tag ID is configured', async () => {
   const { indexPage } = await import('../src/page.mjs');
   const { site } = await import('../src/site.mjs');
   const { reviewed } = await import('../src/data/programs.mjs');
   const data = { programs, levels, fundings, languages, destinations, reviewed, year: '2026' };
   const assets = { css: '/a.css', js: '/a.js', analytics: '/assets/analytics.js' };
-  const before = site.ga4;
+  const before = site.googleTag;
   try {
-    site.ga4 = '';
-    assert.ok(!String(indexPage(data, assets, locales[0])).includes('data-ga4'));
-    site.ga4 = 'G-TEST123456';
+    site.googleTag = '';
+    assert.ok(!String(indexPage(data, assets, locales[0])).includes('data-google-tag'));
+    site.googleTag = 'G-TEST123456';
     const page = String(indexPage(data, assets, locales[0]));
-    assert.ok(page.includes('<script src="/assets/analytics.js" data-ga4="G-TEST123456" defer></script>'));
+    assert.ok(page.includes('<script src="/assets/analytics.js" data-google-tag="G-TEST123456" defer></script>'));
     assert.ok(page.includes(locales[0].analyticsNote));
   } finally {
-    site.ga4 = before;
+    site.googleTag = before;
   }
 });

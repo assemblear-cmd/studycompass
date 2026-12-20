@@ -1,13 +1,15 @@
-// Google Analytics 4. Loaded only when `ga4` is set in src/site.mjs; the Measurement ID
-// arrives in this script's data-ga4 attribute, so no inline script is needed (strict CSP).
+// Google tag for Google Analytics 4. Loaded only when `googleTag` is set in src/site.mjs; the ID
+// arrives in this script's data-google-tag attribute, so no inline script is needed (strict CSP).
+// A "GTM-…" ID loads the Tag Manager container, a "G-…" ID loads GA4 directly.
 // Advertising features stay off, and visitors who send Global Privacy Control or
 // Do Not Track are not measured at all.
 
 (() => {
   'use strict';
 
-  const id = document.currentScript?.dataset.ga4 ?? '';
-  if (!/^G-[A-Z0-9]{4,20}$/.test(id)) return;
+  const id = document.currentScript?.dataset.googleTag ?? '';
+  if (!/^(G|GTM)-[A-Z0-9]{4,20}$/.test(id)) return;
+  const container = id.startsWith('GTM-');
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
 
   window.dataLayer = window.dataLayer || [];
@@ -22,16 +24,18 @@
     ad_personalization: 'denied',
     analytics_storage: 'granted',
   });
-  gtag('js', new Date());
-  gtag('config', id, {
+  gtag('set', {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     cookie_flags: 'SameSite=Lax;Secure',
   });
+  gtag('js', new Date());
+  // With a container, the GA4 destination is configured in Tag Manager instead.
+  if (!container) gtag('config', id);
 
   const loader = document.createElement('script');
   loader.async = true;
-  loader.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+  loader.src = `https://www.googletagmanager.com/${container ? 'gtm.js' : 'gtag/js'}?id=${encodeURIComponent(id)}`;
   document.head.append(loader);
 
   // --- Events ---------------------------------------------------------------
