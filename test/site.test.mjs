@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { destinations, levels, programs, regions } from '../src/data/programs.mjs';
+import { destinations, fundings, languages, levels, programs } from '../src/data/programs.mjs';
+import { locales } from '../src/i18n/index.mjs';
 import { esc, html, jsonForScript, raw } from '../src/lib/html.mjs';
 import { monthRanges } from '../src/page.mjs';
 
@@ -27,28 +28,52 @@ test('monthRanges describes windows, including ones that wrap the year', () => {
   assert.deepEqual(monthRanges([12, 1]), ['dic – ene']);
   assert.deepEqual(monthRanges([2, 9]), ['feb', 'sep']);
   assert.deepEqual(monthRanges([1, 2, 3, 7, 8, 9]), ['ene – mar', 'jul – sep']);
-  assert.deepEqual(monthRanges([3, 7, 11], 2), ['marzo', 'julio', 'noviembre']);
+  assert.deepEqual(monthRanges([3, 7, 11], locales[0], 2), ['marzo', 'julio', 'noviembre']);
   assert.deepEqual(monthRanges([8]), ['ago']);
+  assert.deepEqual(monthRanges([12, 1], locales[1]), ['Dec – Jan']);
+  assert.deepEqual(monthRanges([12, 1], locales[2]), ['дек – янв']);
   assert.deepEqual(monthRanges([]), []);
   assert.deepEqual(monthRanges([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]), ['todo el año']);
 });
 
 test('catalogue entries are complete and consistent', () => {
-  const levelIds = new Set(levels.map((l) => l.id));
-  const regionIds = new Set(regions.map((r) => r.id));
   const ids = new Set();
   for (const p of programs) {
     assert.ok(!ids.has(p.id), `duplicate id ${p.id}`);
     ids.add(p.id);
-    assert.ok(destinations[p.dest], `${p.id}: destination`);
-    assert.ok(regionIds.has(destinations[p.dest].region), `${p.id}: region`);
-    assert.ok(p.levels.length && p.levels.every((l) => levelIds.has(l)), `${p.id}: levels`);
-    assert.ok(['completa', 'parcial', 'variable'].includes(p.funding), `${p.id}: funding`);
+    assert.ok(destinations.includes(p.dest), `${p.id}: destination`);
+    assert.ok(p.levels.length && p.levels.every((l) => levels.includes(l)), `${p.id}: levels`);
+    assert.ok(p.lang.length && p.lang.every((l) => languages.includes(l)), `${p.id}: lang`);
+    assert.ok(fundings.includes(p.funding), `${p.id}: funding`);
     assert.ok(p.months.every((m) => Number.isInteger(m) && m >= 1 && m <= 12), `${p.id}: months`);
     assert.equal(new Set(p.months).size, p.months.length, `${p.id}: repeated month`);
     assert.equal(new URL(p.url).protocol, 'https:', `${p.id}: https url`);
     for (const field of ['name', 'org', 'summary', 'covers']) {
       assert.ok(p[field]?.trim(), `${p.id}: ${field}`);
+    }
+  }
+});
+
+test('every language translates every programme and label', () => {
+  const [es, ...others] = locales;
+  for (const t of others) {
+    assert.deepEqual(Object.keys(t.programs).sort(), programs.map((p) => p.id).sort(), `${t.code}: programme ids`);
+    for (const p of programs) {
+      for (const field of ['name', 'org', 'summary', 'covers', 'note', 'window']) {
+        assert.equal(Boolean(t.programs[p.id][field]), Boolean(p[field]), `${t.code}: ${p.id}.${field}`);
+      }
+    }
+    // Same UI strings and the same amount of content as the Spanish original.
+    const keys = (o) => Object.keys(o).filter((k) => k !== 'programs').sort();
+    assert.deepEqual(keys(t), keys(es), `${t.code}: UI strings`);
+    assert.equal(t.faq.length, es.faq.length);
+    assert.equal(t.steps.length, es.steps.length);
+    assert.equal(t.checklist.length, es.checklist.length);
+  }
+  for (const t of locales) {
+    assert.equal(t.months.length, 12);
+    for (const [group, ids] of [['levels', levels], ['fundings', fundings], ['languages', languages], ['countries', destinations]]) {
+      for (const id of ids) assert.ok(t[group][id], `${t.code}: ${group}.${id}`);
     }
   }
 });

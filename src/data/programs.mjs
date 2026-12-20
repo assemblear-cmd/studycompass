@@ -1,46 +1,22 @@
 // Catalogue data. Every entry was checked against the official source in `url`.
-// To add a programme: append an object to `programs` and run `npm run build`.
+// To add a programme: append an object to `programs`, add its English and Russian texts
+// to src/i18n/en.mjs and src/i18n/ru.mjs, and run `npm run build`.
+// The texts below are the Spanish ones; labels for levels, countries and languages live in src/i18n/.
 //
+// levels   — ids from `levels`.
+// lang     — languages of instruction, ids from `languages`.
 // months   — months (1–12) in which the call is usually open for applicants from Chile.
 // window   — optional caption that replaces the automatic "Suele abrir: …" text.
 // funding  — 'completa' (tuition + living costs), 'parcial' or 'variable'.
 
 /** Date of the last editorial review of the entries below. */
-export const reviewed = { iso: '2026-12-19', label: 'diciembre de 2026' };
+export const reviewed = { iso: '2026-12-19' };
 
-export const levels = [
-  { id: 'pregrado', label: 'Pregrado', short: 'Pregrado' },
-  { id: 'magister', label: 'Magíster', short: 'Magíster' },
-  { id: 'doctorado', label: 'Doctorado', short: 'Doctorado' },
-  { id: 'investigacion', label: 'Postdoc e investigación', short: 'Investigación' },
-];
-
-export const regions = [
-  { id: 'europa', label: 'Europa' },
-  { id: 'norteamerica', label: 'Norteamérica' },
-  { id: 'asia', label: 'Asia' },
-  { id: 'oceania', label: 'Oceanía' },
-  { id: 'varios', label: 'Varios destinos' },
-];
-
-// Country and region per destination.
-export const destinations = {
-  us: { country: 'Estados Unidos', region: 'norteamerica' },
-  ca: { country: 'Canadá', region: 'norteamerica' },
-  uk: { country: 'Reino Unido', region: 'europa' },
-  de: { country: 'Alemania', region: 'europa' },
-  fr: { country: 'Francia', region: 'europa' },
-  es: { country: 'España', region: 'europa' },
-  ch: { country: 'Suiza', region: 'europa' },
-  hu: { country: 'Hungría', region: 'europa' },
-  eu: { country: 'Unión Europea', region: 'europa' },
-  tr: { country: 'Turquía', region: 'asia' },
-  jp: { country: 'Japón', region: 'asia' },
-  kr: { country: 'Corea del Sur', region: 'asia' },
-  cn: { country: 'China', region: 'asia' },
-  au: { country: 'Australia', region: 'oceania' },
-  varios: { country: 'Varios destinos', region: 'varios' },
-};
+export const levels = ['pregrado', 'magister', 'doctorado', 'investigacion', 'intercambio', 'idioma'];
+export const fundings = ['completa', 'parcial', 'variable'];
+// 'varios' = depends on the university or programme.
+export const languages = ['en', 'es', 'fr', 'de', 'ja', 'ko', 'zh', 'tr', 'varios'];
+export const destinations = ['us', 'ca', 'uk', 'de', 'fr', 'es', 'ch', 'hu', 'eu', 'tr', 'jp', 'kr', 'cn', 'au', 'varios'];
 
 export const programs = [
   {
@@ -49,6 +25,7 @@ export const programs = [
     org: 'ANID · Gobierno de Chile',
     dest: 'varios',
     levels: ['doctorado'],
+    lang: ['varios'],
     funding: 'completa',
     covers: 'Arancel, manutención mensual, pasajes y asignaciones de salud, instalación y libros.',
     months: [3, 4, 5],
@@ -62,6 +39,7 @@ export const programs = [
     org: 'Comisión Fulbright Chile',
     dest: 'us',
     levels: ['magister', 'doctorado'],
+    lang: ['en'],
     funding: 'variable',
     covers: 'La de magíster aporta manutención, pasajes y seguro de salud. La de doctorado BIO, junto con ANID, cubre además el arancel.',
     months: [1, 2, 3, 7, 8, 9],
@@ -76,6 +54,7 @@ export const programs = [
     org: 'Gobierno del Reino Unido (FCDO)',
     dest: 'uk',
     levels: ['magister'],
+    lang: ['en'],
     funding: 'completa',
     covers: 'Arancel, asignación mensual, pasajes de ida y vuelta y costo de la visa.',
     months: [8, 9, 10],
@@ -89,6 +68,7 @@ export const programs = [
     org: 'Servicio Alemán de Intercambio Académico (DAAD)',
     dest: 'de',
     levels: ['doctorado'],
+    lang: ['en', 'de'],
     funding: 'completa',
     covers: 'Asignación mensual, seguro, ayuda de viaje y un monto anual para investigación, por hasta cuatro años.',
     months: [8],
@@ -103,6 +83,7 @@ export const programs = [
     org: 'Comisión Europea',
     dest: 'eu',
     levels: ['magister'],
+    lang: ['en'],
     funding: 'completa',
     covers: 'Exime los costos del programa y entrega una asignación mensual para vivir, viajar e instalarte.',
     months: [10, 11, 12, 1],
@@ -116,6 +97,7 @@ export const programs = [
     org: 'Ministerio para Europa y de Asuntos Exteriores de Francia · Campus France',
     dest: 'fr',
     levels: ['magister', 'doctorado'],
+    lang: ['fr', 'en'],
     funding: 'parcial',
     covers: 'Asignación mensual, pasaje internacional y seguro de salud. No paga el arancel.',
     months: [10, 11, 12, 1],
@@ -129,6 +111,7 @@ export const programs = [
     org: 'Confederación Suiza (SERI)',
     dest: 'ch',
     levels: ['doctorado'],
+    lang: ['en', 'de', 'fr'],
     funding: 'parcial',
     covers: 'Asignación mensual, seguro de salud, ayuda de vivienda y pasaje de regreso. No paga las tasas universitarias.',
     months: [8, 9, 10, 11],
@@ -142,6 +125,7 @@ export const programs = [
     org: 'Gobierno de Hungría · Tempus Public Foundation',
     dest: 'hu',
     levels: ['pregrado', 'magister', 'doctorado'],
+    lang: ['en'],
     funding: 'parcial',
     covers: 'Estudios sin arancel, asignación mensual, residencia o ayuda de vivienda y seguro médico. No incluye pasajes.',
     months: [12, 1],
@@ -156,6 +140,7 @@ export const programs = [
     org: 'Fundación Carolina · España',
     dest: 'es',
     levels: ['magister', 'doctorado', 'investigacion'],
+    lang: ['es'],
     funding: 'variable',
     covers: 'Depende del programa: desde ayudas parciales hasta arancel, asignación mensual, pasajes y seguro médico.',
     months: [1, 2, 3, 4],
@@ -170,6 +155,7 @@ export const programs = [
     org: 'Gates Cambridge Trust · Universidad de Cambridge',
     dest: 'uk',
     levels: ['magister', 'doctorado'],
+    lang: ['en'],
     funding: 'completa',
     covers: 'Arancel universitario, asignación anual de mantención, pasajes, visa y recargo de salud.',
     months: [9, 10, 11, 12, 1],
@@ -183,6 +169,7 @@ export const programs = [
     org: 'Comisión Europea',
     dest: 'eu',
     levels: ['investigacion'],
+    lang: ['varios'],
     funding: 'completa',
     covers: 'Contrato de 12 a 24 meses con asignación de vida, de movilidad y, si corresponde, familiar.',
     months: [4, 5, 6, 7, 8, 9],
@@ -196,6 +183,7 @@ export const programs = [
     org: 'Fundación Alexander von Humboldt',
     dest: 'de',
     levels: ['investigacion'],
+    lang: ['en', 'de'],
     funding: 'completa',
     covers: 'Asignación mensual, ayuda de movilidad y de viaje, subsidio de seguro y beneficios familiares.',
     months: [3, 7, 11],
@@ -210,6 +198,7 @@ export const programs = [
     org: 'Gobierno del Japón · Embajada del Japón en Chile',
     dest: 'jp',
     levels: ['pregrado', 'magister', 'doctorado', 'investigacion'],
+    lang: ['ja', 'en'],
     funding: 'completa',
     covers: 'Pasajes Santiago–Japón, arancel, asignación mensual y curso inicial de japonés.',
     months: [4, 5, 6],
@@ -223,6 +212,7 @@ export const programs = [
     org: 'Gobierno de Corea del Sur · NIIED',
     dest: 'kr',
     levels: ['pregrado', 'magister', 'doctorado', 'investigacion'],
+    lang: ['ko', 'en'],
     funding: 'completa',
     covers: 'Pasaje, arancel, un año de idioma coreano y asignación para vivir.',
     months: [2, 9],
@@ -237,6 +227,7 @@ export const programs = [
     org: 'China Scholarship Council · Embajada de China en Chile',
     dest: 'cn',
     levels: ['pregrado', 'magister', 'doctorado'],
+    lang: ['zh', 'en'],
     funding: 'parcial',
     covers: 'Arancel, alojamiento en el campus, asignación mensual y seguro médico. No incluye el pasaje internacional.',
     months: [11, 12, 1, 2],
@@ -250,6 +241,7 @@ export const programs = [
     org: 'Gobierno de Turquía (YTB)',
     dest: 'tr',
     levels: ['pregrado', 'magister', 'doctorado', 'investigacion'],
+    lang: ['tr', 'en'],
     funding: 'completa',
     covers: 'Arancel, asignación mensual, un año de idioma turco, alojamiento, seguro de salud y pasajes.',
     months: [1, 2],
@@ -263,6 +255,7 @@ export const programs = [
     org: 'Organización de los Estados Americanos',
     dest: 'varios',
     levels: ['magister', 'doctorado'],
+    lang: ['varios'],
     funding: 'parcial',
     covers: 'Hasta 10.000 dólares por año académico, por uno o dos años.',
     months: [12, 1, 2, 3],
@@ -276,6 +269,7 @@ export const programs = [
     org: 'Universidad de Stanford',
     dest: 'us',
     levels: ['magister', 'doctorado'],
+    lang: ['en'],
     funding: 'completa',
     covers: 'Arancel y tasas, asignación para vivir y ayudas de viaje e instalación, por hasta tres años.',
     months: [6, 7, 8, 9, 10],
@@ -289,6 +283,7 @@ export const programs = [
     org: 'Schwarzman College · Universidad Tsinghua',
     dest: 'cn',
     levels: ['magister'],
+    lang: ['en'],
     funding: 'completa',
     covers: 'Arancel, alojamiento y comida, viaje a Pekín, seguro de salud y asignación personal.',
     months: [4, 5, 6, 7, 8, 9],
@@ -302,6 +297,7 @@ export const programs = [
     org: 'La Fundación Rotaria',
     dest: 'varios',
     levels: ['magister'],
+    lang: ['en'],
     funding: 'completa',
     covers: 'Arancel, alojamiento y comida, pasajes de ida y vuelta y los costos de la práctica.',
     months: [2, 3, 4, 5],
@@ -314,8 +310,8 @@ export const programs = [
     name: 'Mitacs Globalink Research Internship',
     org: 'Mitacs · Canadá',
     dest: 'ca',
-    levels: ['pregrado'],
-    extraTags: ['Estadía corta'],
+    levels: ['pregrado', 'intercambio'],
+    lang: ['en', 'fr'],
     funding: 'parcial',
     covers: 'Aportes para pasaje, alojamiento y alimentación, más un seguro de salud de emergencia.',
     months: [8, 9],
@@ -328,8 +324,8 @@ export const programs = [
     name: 'ELAP: Líderes Emergentes en las Américas',
     org: 'Gobierno de Canadá (Global Affairs Canada)',
     dest: 'ca',
-    levels: ['pregrado', 'magister', 'doctorado'],
-    extraTags: ['Estadía corta'],
+    levels: ['pregrado', 'magister', 'doctorado', 'intercambio'],
+    lang: ['en', 'fr'],
     funding: 'parcial',
     covers: 'Un monto fijo según la duración de la estadía. La universidad canadiense no cobra arancel.',
     months: [1, 2, 3],
@@ -343,6 +339,7 @@ export const programs = [
     org: 'Universidad de Toronto',
     dest: 'ca',
     levels: ['pregrado'],
+    lang: ['en'],
     funding: 'completa',
     covers: 'Arancel, libros, tasas y residencia completa por cuatro años. No incluye pasajes.',
     months: [7, 8, 9, 10, 11],
@@ -356,6 +353,7 @@ export const programs = [
     org: 'Gobierno de Australia · universidades australianas',
     dest: 'au',
     levels: ['doctorado'],
+    lang: ['en'],
     funding: 'variable',
     covers: 'Según la oferta de cada universidad: exención de arancel, estipendio para vivir y otras asignaciones.',
     months: [],
@@ -363,53 +361,5 @@ export const programs = [
     summary: 'Becas para doctorado o magíster por investigación, que entregan directamente las universidades australianas.',
     note: 'Se postula en la universidad donde quieres investigar. Los cupos para estudiantes internacionales son limitados.',
     url: 'https://www.education.gov.au/research-block-grants/research-training-program/research-training-program-frequently-asked-questions-students',
-  },
-];
-
-export const faq = [
-  {
-    q: '¿Puedo postular a estas becas viviendo en Chile?',
-    a: [
-      'Sí. Todas las fichas corresponden a programas que aceptan postulaciones desde Chile. La mayoría se tramita en línea; algunas pasan por la embajada del país de destino o por AGCID, y unas pocas las presenta la universidad que te recibe.',
-    ],
-  },
-  {
-    q: '¿Qué diferencia hay entre una beca y un grant?',
-    a: [
-      'Una beca financia tus estudios: el arancel, la mantención o ambos. Un grant es un fondo para un proyecto o una estadía de investigación, y suele estar dirigido a personas que ya tienen un posgrado. Las Marie Skłodowska-Curie o la Humboldt funcionan así.',
-    ],
-  },
-  {
-    q: '¿Una beca «completa» lo paga todo?',
-    a: [
-      'No siempre. Aquí llamamos completa a la que cubre arancel y mantención. Aun así pueden quedar fuera los pasajes, la visa, el seguro o los gastos de instalación.',
-      'Revisa el detalle de cobertura en las bases de cada convocatoria antes de armar tu presupuesto.',
-    ],
-  },
-  {
-    q: '¿Necesito un certificado de idioma?',
-    a: [
-      'Casi siempre. Los programas en inglés piden IELTS o TOEFL, con puntajes mínimos que fija la beca o la universidad.',
-      'Algunos gobiernos, como los de Japón, Corea del Sur y Turquía, incluyen un año de idioma antes de los estudios.',
-    ],
-  },
-  {
-    q: '¿Tendré que volver a Chile al terminar?',
-    a: [
-      'Varias becas lo exigen. Chevening y Fulbright piden volver por dos años. Becas Chile exige regresar y permanecer en el país el doble del tiempo que duró la beca, o el mismo tiempo si te instalas fuera de la Región Metropolitana.',
-    ],
-  },
-  {
-    q: '¿Con cuánta anticipación debo prepararme?',
-    a: [
-      'Entre 12 y 18 meses. Las convocatorias suelen cerrar muchos meses antes del inicio de clases, y los exámenes de idioma, las cartas de recomendación y las legalizaciones toman tiempo.',
-    ],
-  },
-  {
-    q: '¿StudyCompass entrega becas o cobra por postular?',
-    a: [
-      'No. StudyCompass es una guía informativa e independiente: no otorga becas, no cobra y no tramita postulaciones. Todo se hace directamente con la institución que financia.',
-      'Desconfía de cualquier intermediario que te cobre por «asegurarte» un cupo.',
-    ],
   },
 ];
