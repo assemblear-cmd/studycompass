@@ -223,3 +223,25 @@ test('search-engine verification tags appear only when a code is configured', as
     site.verification = before;
   }
 });
+
+test('the IndexNow request lists the pages of this site and nothing else', async () => {
+  const { indexNowRequest } = await import('../scripts/indexnow.mjs');
+  const { pageGroups } = await import('../src/page.mjs');
+  const { site } = await import('../src/site.mjs');
+  const data = await pageData();
+  const before = site.indexNowKey;
+  try {
+    site.indexNowKey = 'test-key-0123456789';
+    const all = indexNowRequest();
+    assert.equal(all.host, 'studycompass.cl');
+    assert.equal(all.keyLocation, 'https://studycompass.cl/test-key-0123456789.txt');
+    assert.equal(all.urlList.length, pageGroups(data).length * locales.length);
+    assert.ok(all.urlList.every((url) => url.startsWith(`${site.url}/`)));
+    assert.deepEqual(indexNowRequest(['/ru/', '/en/open/']).urlList, [`${site.url}/ru/`, `${site.url}/en/open/`]);
+    for (const path of ['https://example.org/', '/nope/', '//example.org/', '/ru']) {
+      assert.throws(() => indexNowRequest([path]), /Not a page of this site/, path);
+    }
+  } finally {
+    site.indexNowKey = before;
+  }
+});

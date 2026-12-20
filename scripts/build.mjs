@@ -66,6 +66,9 @@ function validate() {
       errors.push(`site.verification.${engine} must be the code alone (letters, digits, "-" and "_"), not the whole <meta> tag`);
     }
   }
+  if (site.indexNowKey && !/^[A-Za-z0-9-]{8,128}$/.test(site.indexNowKey)) {
+    errors.push('site.indexNowKey must be 8–128 letters, digits or dashes');
+  }
   // A guide lives at /<slug>/ next to these paths, so it must not take their names.
   const reserved = ['assets', ...locales.flatMap((t) => [t.home, t.open].flatMap((path) => path.split('/')))].filter(Boolean);
   errors.push(...guideErrors(locales, reserved));
@@ -153,6 +156,8 @@ async function build() {
 
   await writeFile(join(dist, 'sitemap.xml'), sitemap(pageGroups(data)));
   await writeFile(join(dist, 'robots.txt'), robots());
+  // The search engines read this file to check that an IndexNow request really comes from the site.
+  if (site.indexNowKey) await writeFile(join(dist, `${site.indexNowKey}.txt`), site.indexNowKey);
 
   console.log(`Built ${programs.length} programmes and ${guideIds.length} guides in ${locales.length} languages → dist/`);
 }
