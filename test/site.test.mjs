@@ -274,7 +274,7 @@ test('scholarship pages and hubs are complete, and no id clashes with a hub addr
   const { becasErrors, becasFor, reservedIds } = await import('../src/becas/index.mjs');
   const { guideIds } = await import('../src/guides/index.mjs');
   assert.deepEqual(becasErrors(locales, programs, guideIds), []);
-  assert.equal(Object.keys(becasFor(locales[0]).programs).length, 10);
+  assert.equal(Object.keys(becasFor(locales[0]).programs).length, 15);
   for (const id of reservedIds) {
     const clash = becasErrors(locales, [...programs, { ...programs[0], id }], guideIds);
     assert.ok(clash.some((e) => e.includes(`programme "${id}"`)), id);

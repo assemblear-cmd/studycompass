@@ -58,10 +58,10 @@ Content-Security-Policy, что и в продакшене.
 | Гид «Как получить стипендию» | `/como-conseguir-una-beca/` | `/en/how-to-get-a-scholarship/` | `/ru/kak-poluchit-stipendiyu/` |
 | Гид «Стажировки в университетах» | `/pasantias-en-universidades/` | `/en/university-internships-abroad/` | `/ru/stazhirovki-v-universitetah/` |
 | Все стипендии списком | `/becas/` | — | — |
-| Страницы стипендий (10) | `/becas/{id}/` | — | — |
+| Страницы стипендий (15) | `/becas/{id}/` | — | — |
 | Хабы по уровню | `/becas/nivel/{magister,doctorado,pregrado,investigacion}/` | — | — |
 | Хаб полных стипендий | `/becas/cobertura/completa/` | — | — |
-| Хабы по направлению | `/becas/destino/{europa,canada}/` | — | — |
+| Хабы по направлению | `/becas/destino/{europa,espana,alemania,canada}/` | — | — |
 
 Раздел `/becas/` есть только на испанском. Переключатель языка на его страницах ведёт на главную
 другого языка, `hreflang` у них нет.
@@ -91,8 +91,8 @@ Content-Security-Policy, что и в продакшене.
 ## Страницы стипендий и хабы
 
 Страницу `/becas/{id}/` получает программа каталога, у которой есть файл `src/becas/es/{id}.mjs`.
-Сейчас их десять: `becas-chile-doctorado`, `chevening`, `csc`, `erasmus-mundus`, `fulbright`, `gks`, `mext`,
-`oea`, `stipendium-hungaricum`, `swiss-excellence`. У остальных программ ссылка ведёт на официальный сайт.
+Сейчас их пятнадцать: `becas-chile-doctorado`, `chevening`, `csc`, `daad`, `eiffel`, `elap`, `erasmus-mundus`,
+`fulbright`, `fundacion-carolina`, `gks`, `mext`, `oea`, `stipendium-hungaricum`, `swiss-excellence`, `turkiye-burslari`. У остальных программ ссылка ведёт на официальный сайт.
 
 **Добавить страницу программы**
 
@@ -118,12 +118,14 @@ Content-Security-Policy, что и в продакшене.
 
 | Когда | Что перепроверить |
 | --- | --- |
-| Январь | `fulbright` (магистратура), `gks` (магистратура и PhD), `oea` (срок AGCID), `stipendium-hungaricum` |
+| Январь | `fulbright` (магистратура), `gks` (магистратура и PhD), `oea` (срок AGCID), `stipendium-hungaricum`, `turkiye-burslari` (выход общего объявления), `fundacion-carolina` (новый приём), `elap` (объявление Канады), `daad` (работает ли портал после кибератаки, срок 11 марта) |
 | Март | `becas-chile-doctorado`, `mext` |
-| Июль | `chevening`, `fulbright` (PhD BIO), `swiss-excellence` |
+| Май | `daad` (докторантура, приём с 1 июня), `anid-daad` в каталоге |
+| Июль | `chevening`, `fulbright` (PhD BIO), `swiss-excellence`, `anid-daad` в каталоге |
 | Август | `gks` (бакалавриат) |
+| Сентябрь | `eiffel` (внутренние сроки университетов) |
 | Октябрь | `csc`, `erasmus-mundus` |
-| Декабрь | `mext` (учителя), `stipendium-hungaricum`, `oea` |
+| Декабрь | `mext` (учителя), `stipendium-hungaricum`, `oea`, `elap`, `turkiye-burslari` |
 
 ## Гиды и SEO
 
@@ -151,7 +153,7 @@ Content-Security-Policy, что и в продакшене.
 
 - У каждой страницы свои `<title>` и описание, канонический адрес и ссылки `hreflang`
   на её версии на `es`, `en`, `ru` (`x-default` — испанская). Если версия одна, `hreflang` не ставится.
-- `sitemap.xml` перечисляет все 42 страницы с языковыми версиями и датой изменения.
+- `sitemap.xml` перечисляет все 49 страниц с языковыми версиями и датой изменения.
 - Структурированные данные (JSON-LD): на главной — `WebSite`, `ItemList`, `FAQPage`;
   в гидах и на страницах стипендий — `Article`, `BreadcrumbList`, `FAQPage`;
   в хабах — `ItemList`, `BreadcrumbList`.

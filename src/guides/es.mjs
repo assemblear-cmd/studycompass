@@ -105,7 +105,7 @@ export default {
       {
         q: '¿Se puede estudiar en el extranjero sin saber inglés?',
         a: [
-          'Sí. Puedes estudiar en español en España y América Latina, por ejemplo con las becas de la Fundación Carolina. Además, las becas de los gobiernos de Japón, Corea del Sur y Turquía incluyen formación en el idioma local antes de los estudios.',
+          'Sí. Puedes estudiar en español en España y América Latina, por ejemplo con las becas de la [Fundación Carolina](beca:fundacion-carolina). Además, las becas de los gobiernos de Corea del Sur y [Turquía](beca:turkiye-burslari), y la de Japón para pregrado, incluyen un año del idioma local antes de los estudios.',
         ],
       },
       {
@@ -343,7 +343,7 @@ export default {
         title: 'Doctorado con sueldo o con financiamiento',
         body: [
           'En Alemania, los Países Bajos, los países nórdicos y Suiza, buena parte de los doctorandos tiene un contrato de trabajo con la universidad o con un instituto de investigación. En Estados Unidos, los programas de doctorado suelen incluir exención de arancel y un estipendio a cambio de ayudantías de docencia o de investigación.',
-          'Estas plazas se publican como ofertas de empleo en el sitio de cada universidad. Si prefieres una beca, el catálogo reúne las [becas de doctorado](catalogue?level=doctorado) abiertas a Chile, entre ellas [Becas Chile](beca:becas-chile-doctorado), DAAD y las [Becas de Excelencia del Gobierno Suizo](beca:swiss-excellence).',
+          'Estas plazas se publican como ofertas de empleo en el sitio de cada universidad. Si prefieres una beca, el catálogo reúne las [becas de doctorado](catalogue?level=doctorado) abiertas a Chile, entre ellas [Becas Chile](beca:becas-chile-doctorado), [DAAD](beca:daad) y las [Becas de Excelencia del Gobierno Suizo](beca:swiss-excellence).',
         ],
       },
       {
@@ -418,11 +418,11 @@ export default {
         body: [
           {
             list: [
-              ['Gobiernos del país de destino', 'Buscan atraer talento y crear vínculos con otros países. Suelen ser completas y se tramitan en línea o por la embajada: [Chevening](beca:chevening) (Reino Unido), DAAD (Alemania), [MEXT](beca:mext) (Japón), [Global Korea Scholarship](beca:gks), Türkiye Bursları, [Stipendium Hungaricum](beca:stipendium-hungaricum) o las [Becas del Gobierno Chino](beca:csc).'],
+              ['Gobiernos del país de destino', 'Buscan atraer talento y crear vínculos con otros países. Suelen ser completas y se tramitan en línea o por la embajada: [Chevening](beca:chevening) (Reino Unido), [DAAD](beca:daad) (Alemania), [MEXT](beca:mext) (Japón), [Global Korea Scholarship](beca:gks), [Türkiye Bursları](beca:turkiye-burslari), [Stipendium Hungaricum](beca:stipendium-hungaricum) o las [Becas del Gobierno Chino](beca:csc).'],
               ['Tu propio país', 'En Chile, [Becas Chile](beca:becas-chile-doctorado) de ANID financia doctorados en universidades de cualquier país, a cambio de volver y retribuir.'],
               ['Las propias universidades', 'Tienen becas emblemáticas, como Gates Cambridge, Knight-Hennessy en Stanford o Lester B. Pearson en Toronto, y además rebajas de arancel y becas por mérito que se asignan al postular a la carrera.'],
               ['Organismos internacionales', 'La Comisión Europea financia [Erasmus Mundus](beca:erasmus-mundus) y las acciones Marie Skłodowska-Curie; la [OEA](beca:oea) entrega becas para estudiar en otro país miembro.'],
-              ['Fundaciones', 'Fundación Carolina (España), la Fundación Rotaria o la Fundación Alexander von Humboldt, cada una con un foco propio.'],
+              ['Fundaciones', '[Fundación Carolina](beca:fundacion-carolina) (España), la Fundación Rotaria o la Fundación Alexander von Humboldt, cada una con un foco propio.'],
             ],
           },
         ],
@@ -449,7 +449,7 @@ export default {
           {
             list: [
               ['Completa', 'Arancel y mantención. Muchas agregan pasajes, seguro de salud y visa.'],
-              ['Parcial', 'Solo una parte: la mantención sin el arancel, como Eiffel, o un monto fijo anual, como las becas de la OEA.'],
+              ['Parcial', 'Solo una parte: la mantención sin el arancel, como [Eiffel](beca:eiffel), o un monto fijo anual, como las becas de la OEA.'],
               ['Exención de arancel', 'La universidad no te cobra, pero no entrega dinero para vivir.'],
               ['Variable', 'El monto depende del programa o de la universidad que la asigna.'],
             ],
@@ -555,7 +555,7 @@ export default {
               ['Mérito académico', 'Notas, ranking de egreso, publicaciones o premios. Es el piso, no lo que decide.'],
               ['Un proyecto coherente', 'Qué quieres estudiar, por qué en ese programa y para qué. Las tres respuestas deben calzar entre sí y con tu trayectoria.'],
               ['Impacto', 'Qué harás con lo aprendido. Las becas de gobierno quieren saber qué aportarás a tu país o a tu área.'],
-              ['Ajuste con la beca', 'Cada programa tiene objetivos propios: liderazgo en [Chevening](beca:chevening), investigación en DAAD, estudios de paz en Rotary. Tu postulación debe hablarle a ese objetivo.'],
+              ['Ajuste con la beca', 'Cada programa tiene objetivos propios: liderazgo en [Chevening](beca:chevening), investigación en [DAAD](beca:daad), estudios de paz en Rotary. Tu postulación debe hablarle a ese objetivo.'],
               ['Viabilidad', 'Idioma certificado, admisión encaminada y un plan realista.'],
             ],
           },
@@ -630,7 +630,7 @@ export default {
         id: 'scams',
         title: 'Cuidado con las estafas',
         body: [
-          'Las grandes becas de gobierno no cobran por postular: [Chevening](beca:chevening), Türkiye Bursları, [Stipendium Hungaricum](beca:stipendium-hungaricum) y las [becas del Gobierno Suizo](beca:swiss-excellence) son gratuitas. Nadie puede «asegurarte» una beca a cambio de un pago.',
+          'Las grandes becas de gobierno no cobran por postular: [Chevening](beca:chevening), [Türkiye Bursları](beca:turkiye-burslari), [Stipendium Hungaricum](beca:stipendium-hungaricum) y las [becas del Gobierno Suizo](beca:swiss-excellence) son gratuitas. Nadie puede «asegurarte» una beca a cambio de un pago.',
           'Postula solo en el sitio oficial de la institución, que encontrarás enlazado en cada ficha del [catálogo](catalogue), y desconfía de correos que piden datos bancarios o un depósito para «liberar» fondos.',
         ],
       },
@@ -645,7 +645,7 @@ export default {
       {
         q: '¿Puedo conseguir una beca sin dominar el inglés?',
         a: [
-          'Sí. La Fundación Carolina financia estudios en español, y las becas de los gobiernos de Japón, Corea del Sur y Turquía incluyen formación en el idioma local antes de los estudios.',
+          'Sí. La [Fundación Carolina](beca:fundacion-carolina) financia estudios en español, y las becas de los gobiernos de Corea del Sur y [Turquía](beca:turkiye-burslari), y la de Japón para pregrado, incluyen un año del idioma local antes de los estudios.',
         ],
       },
       {
@@ -725,7 +725,7 @@ export default {
         body: [
           'La vía más simple suele estar en tu propia universidad. La oficina de relaciones internacionales administra los convenios bilaterales, que te permiten cursar un semestre fuera, por lo general sin pagar arancel en la universidad de destino.',
           'Pregunta también por **Erasmus+**: su línea de movilidad internacional de créditos financia estadías de dos a doce meses en Europa para estudiantes de universidades socias de fuera de la Unión Europea, incluidas las chilenas. Se postula en tu propia universidad.',
-          'Canadá ofrece además [ELAP](catalogue?level=intercambio), que financia intercambios de cuatro a seis meses y se tramita entre las dos universidades.',
+          'Canadá ofrece además [ELAP](beca:elap), que financia un semestre de intercambio o investigación y se tramita entre las dos universidades.',
         ],
       },
       {
