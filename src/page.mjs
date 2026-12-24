@@ -3,6 +3,7 @@
 import { html, raw, jsonForScript } from './lib/html.mjs';
 import { inline, plain } from './lib/rich.mjs';
 import { fill, locales, localize } from './i18n/index.mjs';
+import { becasFor, hubIds, hubPath, programPath } from './becas/index.mjs';
 import { guideFor, guideIds, guidesFor, guidesPublished, guidesUpdated, programSets, resolveLink } from './guides/index.mjs';
 import { site } from './site.mjs';
 
@@ -31,13 +32,13 @@ export function monthRanges(months, t = locales[0], style = 1) {
 // --- Catalogue ------------------------------------------------------------
 
 /** When a programme takes applications, in words: its own caption or one made from its months. */
-function windowCaption(program, t) {
+export function windowCaption(program, t) {
   const count = new Set(program.months).size;
   const auto = count === 12 ? t.openAllYear : count ? `${t.usuallyOpens}: ${monthRanges(program.months, t).join(' · ')}` : '';
   return program.window ?? auto;
 }
 
-function monthStrip(program, t) {
+export function monthStrip(program, t) {
   const on = new Set(program.months);
   const auto = windowCaption({ months: program.months }, t);
   const label = on.size === 12 || !on.size ? program.window ?? auto : `${t.usuallyOpens}: ${monthRanges(program.months, t, 2).join(', ')}`;
@@ -51,20 +52,28 @@ function monthStrip(program, t) {
   </div>`;
 }
 
+/**
+ * Link to the official site of a programme. Google Analytics counts a click as `program_click` when the
+ * link has the class card__link inside an element with data-card, data-id and data-country.
+ */
+export const officialLink = (program, t) =>
+  html`<a class="card__link" href="${program.url}" target="_blank" rel="noopener noreferrer">${t.official}<span class="visually-hidden">${fill(t.officialSr, { name: program.name })}</span>: ${new URL(program.url).hostname.replace(/^www\./, '')}</a>`;
+
 function card(source, t) {
   const program = localize(source, t);
+  const path = programPath(program.id, t);
   const levels = program.levels.map((id) => t.levels[id]);
   return html`<li class="card" data-card data-id="${program.id}" data-level="${program.levels.join(' ')}" data-country="${program.dest}" data-funding="${program.funding}" data-language="${program.lang.join(' ')}" data-months="${program.months.join(',')}">
     <article>
       <p class="card__meta">${t.countries[program.dest]} · ${levels.join(' · ')}</p>
-      <h3>${program.name}</h3>
+      <h3>${path ? html`<a href="${path}">${program.name}</a>` : program.name}</h3>
       <p class="card__org">${program.org}</p>
       <p>${program.summary}</p>
       <p><strong>${t.coverage}: ${t.fundings[program.funding].toLowerCase()}.</strong> ${program.covers}</p>
       <p><strong>${t.teaching}:</strong> ${program.lang.map((id) => t.languages[id].toLowerCase()).join(', ')}.</p>
       ${program.note ? html`<p><strong>${t.note}:</strong> ${program.note}</p>` : ''}
       ${monthStrip(program, t)}
-      <a class="card__link" href="${program.url}" target="_blank" rel="noopener noreferrer">${t.official}<span class="visually-hidden">${fill(t.officialSr, { name: program.name })}</span>: ${new URL(program.url).hostname.replace(/^www\./, '')}</a>
+      ${officialLink(program, t)}
     </article>
   </li>`;
 }
@@ -127,11 +136,21 @@ function listing(data, t, openOnly) {
 const catalogue = (data, t) => html`<section class="section" id="becas" aria-labelledby="becas-title">
   <h2 id="becas-title">${t.catalogueTitle}</h2>
   <p class="section__intro">${t.catalogueIntro}</p>
+  ${hubLinks(t)}
   ${listing(data, t, false)}
 </section>`;
 
+/** Next to the filters: the pages that cover a level, a coverage or a destination in full. */
+function hubLinks(t) {
+  const section = becasFor(t);
+  if (!section) return '';
+  return html`<ul class="hub-links small" aria-label="${section.ui.hubsLabel}">
+    ${hubIds.map((id) => html`<li><a href="${hubPath(id, t)}">${section.hubs[id].seeAll}</a></li>`)}
+  </ul>`;
+}
+
 /** Cards that link to the guides; `except` leaves out the guide being read. */
-const guideCards = (t, except) => html`<ul class="grid grid--3 guides">
+export const guideCards = (t, except) => html`<ul class="grid grid--3 guides">
   ${guidesFor(t)
     .filter((g) => g.id !== except)
     .map((g) => html`<li><h3><a href="${g.path}">${g.label}</a></h3><p>${g.teaser}</p></li>`)}
@@ -158,7 +177,7 @@ const prep = (t) => html`<section class="section" id="preparacion" aria-labelled
   </ul>
 </section>`;
 
-const faqList = (faq, text = (p) => p) => html`<div class="faq">
+export const faqList = (faq, text = (p) => p) => html`<div class="faq">
   ${faq.map(
     ({ q, a }) => html`<details>
       <summary>${q}</summary>
@@ -173,7 +192,18 @@ const faqSection = (t) => html`<section class="section" id="preguntas" aria-labe
   <p class="section__intro">${t.contact} <a href="mailto:${site.email}">${site.email}</a>.</p>
 </section>`;
 
-const footer = (year, t) => html`<footer class="site-footer small">
+function becasFooter(t) {
+  const section = becasFor(t);
+  if (!section) return '';
+  return html`<nav aria-label="${section.ui.hubsLabel}">
+    <ul class="footer-links">
+      <li><a href="${section.root}">${section.ui.indexLabel}</a></li>
+      ${hubIds.map((id) => html`<li><a href="${hubPath(id, t)}">${section.hubs[id].label}</a></li>`)}
+    </ul>
+  </nav>`;
+}
+
+export const footer = (year, t) => html`<footer class="site-footer small">
   <nav aria-label="${t.footerLabel}">
     <ul class="footer-links">
       <li><a href="${t.home}#becas">${t.catalogueTitle}</a></li>
@@ -181,6 +211,7 @@ const footer = (year, t) => html`<footer class="site-footer small">
       ${guidesFor(t).map((g) => html`<li><a href="${g.path}">${g.label}</a></li>`)}
     </ul>
   </nav>
+  ${becasFooter(t)}
   <p>${t.legal}</p>
   ${site.googleTag ? html`<p>${t.analyticsNote}</p>` : ''}
   <p>© ${year} ${site.name} · <a href="mailto:${site.email}">${site.email}</a></p>
@@ -192,7 +223,8 @@ const pathsOf = (pick) => locales.map((l) => ({ code: l.code, path: pick(l) }));
 const HOME = pathsOf((l) => l.home);
 const OPEN = pathsOf((l) => l.open);
 const guidePaths = (id) => pathsOf((l) => guideFor(l, id).path);
-const pathIn = (paths, t) => paths.find((p) => p.code === t.code).path;
+/** This page in another language, or the home page of that language when it is not translated. */
+const pathIn = (paths, t) => paths.find((p) => p.code === t.code)?.path ?? t.home;
 
 /**
  * Every indexable page: its address in each language and the date it last changed.
@@ -204,26 +236,49 @@ export function pageGroups(data) {
     { key: 'home', paths: HOME, lastmod: later(data.reviewed.iso, guidesUpdated) },
     { key: 'open', paths: OPEN, lastmod: data.reviewed.iso },
     ...guideIds.map((id) => ({ key: `guide:${id}`, paths: guidePaths(id), lastmod: guidesUpdated })),
+    ...becasGroups(data),
+  ];
+}
+
+/** The scholarship section. A page is listed only in the languages where its text exists. */
+function becasGroups(data) {
+  const inLocales = (pick) => locales.map((l) => ({ code: l.code, path: pick(l) })).filter((p) => p.path);
+  const sections = locales.map(becasFor).filter(Boolean);
+  const newest = (days) => days.filter(Boolean).sort().at(-1);
+  const checked = (id) => newest(sections.map((s) => s.programs[id]?.checked));
+  const programIds = [...new Set(sections.flatMap((s) => Object.keys(s.programs)))];
+  // Lists show the catalogue data and link to every page, so they change when either does.
+  const lists = newest([data.reviewed.iso, ...programIds.map(checked), ...sections.map((s) => s.updated)]);
+  return [
+    { key: 'becas', paths: inLocales((l) => becasFor(l)?.root), lastmod: lists },
+    ...programIds.map((id) => ({ key: `beca:${id}`, paths: inLocales((l) => programPath(id, l)), lastmod: checked(id) })),
+    ...hubIds.map((id) => ({ key: `hub:${id}`, paths: inLocales((l) => hubPath(id, l)), lastmod: lists })),
   ];
 }
 
 // --- Structured data --------------------------------------------------------
 
-const publisher = () => ({
+export const publisher = () => ({
   '@type': 'Organization',
   name: site.name,
   url: site.url,
   logo: { '@type': 'ImageObject', url: `${site.url}/icon-512.png`, width: 512, height: 512 },
 });
 
+/** Where a list sends the reader for a programme: its page on this site, or else the official one. */
+export const itemUrl = (program, t) => {
+  const path = programPath(program.id, t);
+  return path ? `${site.url}${path}` : program.url;
+};
+
 /** `trail` is [[name, path], …] from the home page down to the current page. */
-const breadcrumbList = (trail) => ({
+export const breadcrumbList = (trail) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: trail.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site.url}${path}` })),
 });
 
-const faqPage = (faq) => ({
+export const faqPage = (faq) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: faq.map(({ q, a }) => ({
@@ -235,8 +290,8 @@ const faqPage = (faq) => ({
 
 // --- Documents ------------------------------------------------------------
 
-/** `paths` is the address of this page in every language, for the canonical link and hreflang. */
-function head({ t, paths, title, description, assets, noindex = false, jsonLd = [], type = 'website', modified = '', script = true }) {
+/** `paths` is the address of this page in every language it exists in, for the canonical link and hreflang. */
+export function head({ t, paths, title, description, assets, noindex = false, jsonLd = [], type = 'website', modified = '', script = true }) {
   const canonical = `${site.url}${pathIn(paths, t)}`;
   const verification = [
     ['google-site-verification', site.verification?.google],
@@ -250,8 +305,10 @@ function head({ t, paths, title, description, assets, noindex = false, jsonLd = 
   ${noindex
     ? raw('<meta name="robots" content="noindex">')
     : html`<link rel="canonical" href="${canonical}">
-  ${paths.map((p) => html`<link rel="alternate" hreflang="${p.code}" href="${site.url}${p.path}">`)}
-  <link rel="alternate" hreflang="x-default" href="${site.url}${paths[0].path}">
+  ${paths.length > 1
+    ? html`${paths.map((p) => html`<link rel="alternate" hreflang="${p.code}" href="${site.url}${p.path}">`)}
+  <link rel="alternate" hreflang="x-default" href="${site.url}${paths[0].path}">`
+    : ''}
   ${verification.map(([name, code]) => html`<meta name="${name}" content="${code}">`)}`}
   <meta name="theme-color" content="${site.themeColor}">
   <meta name="color-scheme" content="light">
@@ -263,7 +320,7 @@ function head({ t, paths, title, description, assets, noindex = false, jsonLd = 
   <meta property="og:type" content="${type}">
   <meta property="og:site_name" content="${site.name}">
   <meta property="og:locale" content="${t.ogLocale}">
-  ${locales.filter((l) => l !== t).map((l) => html`<meta property="og:locale:alternate" content="${l.ogLocale}">`)}
+  ${locales.filter((l) => l !== t && paths.some((p) => p.code === l.code)).map((l) => html`<meta property="og:locale:alternate" content="${l.ogLocale}">`)}
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
@@ -287,7 +344,7 @@ const NAV = [
 ];
 
 /** `paths` is this page in every language, for the language switcher. */
-const header = (t, paths, isOpen = false) => html`<header class="site-header">
+export const header = (t, paths, isOpen = false) => html`<header class="site-header">
   <a class="brand" href="${t.home}">${site.name}</a>
   <nav aria-label="${t.navLabel}">
     <ul>
@@ -302,7 +359,7 @@ const header = (t, paths, isOpen = false) => html`<header class="site-header">
   </ul>
 </header>`;
 
-const document_ = (t, headMarkup, body) => `<!doctype html>
+export const document_ = (t, headMarkup, body) => `<!doctype html>
 ${html`<html lang="${t.htmlLang}">
 <head>
   ${headMarkup}
@@ -332,7 +389,7 @@ export function indexPage(data, assets, t = locales[0]) {
       '@type': 'ItemList',
       name: t.itemListName,
       numberOfItems: programs.length,
-      itemListElement: programs.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: p.url })),
+      itemListElement: programs.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: itemUrl(p, t) })),
     },
     faqPage(t.faq),
   ];
@@ -381,11 +438,19 @@ export function openPage(data, assets, t = locales[0]) {
 // --- Guides -----------------------------------------------------------------
 
 /** Month and year of an ISO date in the language of the page, e.g. "diciembre de 2026". */
-const monthYear = (iso, t) =>
+export const monthYear = (iso, t) =>
   new Intl.DateTimeFormat(t.htmlLang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 
 /** A run-in heading for a list item: "Term." */
 const term = (text) => (/[.!?:…]$/.test(text) ? text : `${text}.`);
+
+/** The name of a programme as a link to its page here, or to the official site while it has none. */
+export function programLink(program, t) {
+  const path = programPath(program.id, t);
+  return path
+    ? html`<a href="${path}">${program.name}</a>`
+    : html`<a class="card__link" href="${program.url}" target="_blank" rel="noopener noreferrer">${program.name}<span class="visually-hidden">${t.newTab}</span></a>`;
+}
 
 /** Compact list of the catalogue programmes in one of the `programSets`, with a link to the filtered catalogue. */
 function programList(setId, data, t) {
@@ -394,7 +459,7 @@ function programList(setId, data, t) {
   return html`<ul class="plist">
     ${programs.map(
       (p) => html`<li data-card data-id="${p.id}" data-country="${p.dest}">
-        <a class="card__link" href="${p.url}" target="_blank" rel="noopener noreferrer">${p.name}<span class="visually-hidden">${t.newTab}</span></a>
+        ${programLink(p, t)}
         <span>${t.countries[p.dest]} · ${p.levels.map((id) => t.levels[id]).join(' · ')} · ${t.coverage.toLowerCase()}: ${t.fundings[p.funding].toLowerCase()}</span>
         <span>${windowCaption(p, t)}</span>
       </li>`,
@@ -403,7 +468,7 @@ function programList(setId, data, t) {
   <p><a href="${t.home}?${set.query}#becas">${fill(t.seeInCatalogue, { n: programs.length })}</a></p>`;
 }
 
-function guideBlock(block, data, t, rich) {
+export function guideBlock(block, data, t, rich) {
   if (typeof block === 'string') return html`<p>${rich(block)}</p>`;
   if (block.list) {
     return html`<ul>

@@ -22,19 +22,22 @@
 // Texts accept [label](target) links and **bold**, see src/lib/rich.mjs. Link targets:
 //   guide:<id>   another guide           home, open   the home page, the "applications open" page
 //   catalogue    the catalogue, optionally filtered: catalogue?level=magister&funding=completa
+//   beca:<id>    the page of a programme  hub:<id>, becas  a scholarship hub, the full list
+//                (only in languages that have them, see src/becas/index.mjs)
 //   prep, faq    the checklist and the questions on the home page
 //   https://…    an external page (opens in a new tab)
 
 import es from './es.mjs';
 import en from './en.mjs';
 import ru from './ru.mjs';
+import { becasFor, hubPath, programPath } from '../becas/index.mjs';
 
 /** Order of the guides in menus. */
 export const guideIds = ['study-abroad', 'admission', 'free', 'scholarships', 'how-to-scholarship', 'internships'];
 
 /** First publication and last editorial review of the guides. */
 export const guidesPublished = '2026-12-20';
-export const guidesUpdated = '2026-12-20';
+export const guidesUpdated = '2026-12-24';
 
 const byLocale = { es, en, ru };
 
@@ -71,6 +74,8 @@ export function resolveLink(target, t) {
   if (target === 'prep') return { href: `${t.home}#preparacion` };
   if (target === 'faq') return { href: `${t.home}#preguntas` };
   if (target === 'guides') return { href: `${t.home}#guias` };
+  const becas = target === 'becas' ? becasFor(t)?.root : target.startsWith('beca:') ? programPath(target.slice(5), t) : target.startsWith('hub:') ? hubPath(target.slice(4), t) : '';
+  if (becas) return { href: becas };
   if (target.startsWith('guide:')) return { href: guideFor(t, target.slice(6)).path };
   if (target === 'catalogue' || target.startsWith('catalogue?')) {
     const query = target.slice('catalogue?'.length);

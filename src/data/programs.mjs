@@ -10,7 +10,7 @@
 // funding  — 'completa' (tuition + living costs), 'parcial' or 'variable'.
 
 /** Date of the last editorial review of the entries below. */
-export const reviewed = { iso: '2026-12-19' };
+export const reviewed = { iso: '2026-12-24' };
 
 export const levels = ['pregrado', 'magister', 'doctorado', 'investigacion', 'intercambio', 'idioma'];
 export const fundings = ['completa', 'parcial', 'variable'];
@@ -20,7 +20,7 @@ export const destinations = ['us', 'ca', 'uk', 'de', 'fr', 'es', 'ch', 'hu', 'eu
 
 export const programs = [
   {
-    id: 'becas-chile',
+    id: 'becas-chile-doctorado',
     name: 'Becas Chile: Doctorado en el Extranjero',
     org: 'ANID · Gobierno de Chile',
     dest: 'varios',
@@ -29,9 +29,9 @@ export const programs = [
     funding: 'completa',
     covers: 'Arancel, manutención mensual, pasajes y asignaciones de salud, instalación y libros.',
     months: [3, 4, 5],
-    summary: 'La beca estatal chilena para cursar un doctorado en universidades de cualquier país.',
-    note: 'Debes estar aceptado en el programa o ya cursándolo. Exige volver a Chile y permanecer el doble de lo que duró la beca. El concurso de magíster está suspendido desde 2026.',
-    url: 'https://anid.cl/capital-humano-e-insercion/becas-en-el-extranjero-becas-chile/',
+    summary: 'La beca estatal chilena para cursar un doctorado en universidades de cualquier país, salvo Chile.',
+    note: 'Debes estar aceptado en el programa o ya cursándolo. Exige volver a Chile y permanecer el doble de lo que duró la beca, o el mismo tiempo si te instalas fuera de la Región Metropolitana. El concurso de magíster está suspendido temporalmente desde 2026.',
+    url: 'https://anid.cl/concursos/doctorado-becas-chile-2026/',
   },
   {
     id: 'fulbright',
@@ -42,8 +42,8 @@ export const programs = [
     lang: ['en'],
     funding: 'variable',
     covers: 'La de magíster aporta manutención, pasajes y seguro de salud. La de doctorado BIO, junto con ANID, cubre además el arancel.',
-    months: [1, 2, 3, 7, 8, 9],
-    window: 'Magíster: ene – mar · Doctorado BIO: jul – sep',
+    months: [1, 2, 3, 4, 7, 8, 9],
+    window: 'Magíster: fines de ene – abr · Doctorado BIO: jul – sep',
     summary: 'Posgrados en universidades de Estados Unidos para personas chilenas que residen en Chile.',
     note: 'El magíster se limita a ciertas áreas y pide TOEFL iBT de 95 puntos o más. El doctorado BIO exige cumplir criterios de vulnerabilidad socioeconómica. La visa J-1 obliga a volver a Chile por dos años.',
     url: 'https://fulbrightchile.cl/becas/',
@@ -58,6 +58,7 @@ export const programs = [
     funding: 'completa',
     covers: 'Arancel, asignación mensual, pasajes de ida y vuelta y costo de la visa.',
     months: [8, 9, 10],
+    window: 'Agosto a inicios de octubre',
     summary: 'Un año de magíster en cualquier universidad británica, para profesionales con perfil de liderazgo.',
     note: 'Pide dos años de experiencia laboral y volver a Chile por dos años al terminar. Postular es gratis.',
     url: 'https://www.chevening.org/scholarship/chile/',
@@ -85,7 +86,7 @@ export const programs = [
     levels: ['magister'],
     lang: ['en'],
     funding: 'completa',
-    covers: 'Exime los costos del programa y entrega una asignación mensual para vivir, viajar e instalarte.',
+    covers: 'Exime los costos del programa y entrega 1.400 € al mes, de los que también salen los pasajes, la visa y la instalación.',
     months: [10, 11, 12, 1],
     summary: 'Magísteres conjuntos que se cursan en al menos dos países, la mayoría europeos.',
     note: 'Se postula a cada magíster por separado y cada consorcio fija su plazo. Los programas financiados no cobran por postular.',
@@ -110,7 +111,7 @@ export const programs = [
     name: 'Becas de Excelencia del Gobierno Suizo',
     org: 'Confederación Suiza (SERI)',
     dest: 'ch',
-    levels: ['doctorado'],
+    levels: ['doctorado', 'investigacion'],
     lang: ['en', 'de', 'fr'],
     funding: 'parcial',
     covers: 'Asignación mensual, seguro de salud, ayuda de vivienda y pasaje de regreso. No paga las tasas universitarias.',
@@ -129,10 +130,10 @@ export const programs = [
     funding: 'parcial',
     covers: 'Estudios sin arancel, asignación mensual, residencia o ayuda de vivienda y seguro médico. No incluye pasajes.',
     months: [12, 1],
-    window: 'Cierre habitual: mediados de enero',
+    window: 'Ciclo 2027: hasta el 1 de febrero',
     summary: 'Carreras y posgrados completos en universidades húngaras, en cualquier área.',
-    note: 'Necesitas la nominación de AGCID, la contraparte chilena del programa. La postulación es gratuita.',
-    url: 'https://stipendiumhungaricum.hu/partners/?partner=chile',
+    note: 'Necesitas la nominación de un socio, que en Chile suele ser AGCID. Las becas para Chile dependen de que se firme un nuevo memorando con Hungría. Postular es gratis.',
+    url: 'https://apply.stipendiumhungaricum.hu',
   },
   {
     id: 'fundacion-carolina',
@@ -203,7 +204,7 @@ export const programs = [
     covers: 'Pasajes Santiago–Japón, arancel, asignación mensual y curso inicial de japonés.',
     months: [4, 5, 6],
     summary: 'Carreras de pregrado y estudios de posgrado o investigación en universidades japonesas.',
-    note: 'Se postula a través de la Embajada del Japón en Chile, con exámenes. Edad máxima: 24 años en pregrado y 34 en posgrado.',
+    note: 'Los papeles se entregan en AGCID y los exámenes son en la Embajada del Japón en Chile. Edad máxima: 24 años en pregrado y 34 en posgrado. El llamado para profesores cierra el 21 de enero de 2027.',
     url: 'https://www.cl.emb-japan.go.jp/itpr_es/becas.html',
   },
   {
@@ -211,14 +212,14 @@ export const programs = [
     name: 'Global Korea Scholarship (GKS)',
     org: 'Gobierno de Corea del Sur · NIIED',
     dest: 'kr',
-    levels: ['pregrado', 'magister', 'doctorado', 'investigacion'],
+    levels: ['pregrado', 'magister', 'doctorado'],
     lang: ['ko', 'en'],
     funding: 'completa',
     covers: 'Pasaje, arancel, un año de idioma coreano y asignación para vivir.',
     months: [2, 9],
     window: 'Posgrado: febrero · Pregrado: septiembre',
-    summary: 'Pregrado, magíster, doctorado o investigación en Corea, precedidos de un año de coreano.',
-    note: 'La Embajada de Corea en Chile hace la primera selección y hay pocos cupos por año. Para menores de 25 años en pregrado y de 40 en posgrado.',
+    summary: 'Pregrado, magíster o doctorado en Corea, precedidos de un año de coreano.',
+    note: 'La Embajada de Corea en Chile hace la primera selección, con 4 cupos de posgrado (2026) y 3 de pregrado (2027). Para menores de 25 años en pregrado y de 40 en posgrado.',
     url: 'https://www.studyinkorea.go.kr/',
   },
   {
@@ -231,9 +232,10 @@ export const programs = [
     funding: 'parcial',
     covers: 'Arancel, alojamiento en el campus, asignación mensual y seguro médico. No incluye el pasaje internacional.',
     months: [11, 12, 1, 2],
+    window: 'Ciclo 2027: hasta el 26 de febrero',
     summary: 'Programa bilateral para estudiar una carrera o un posgrado en universidades chinas.',
-    note: 'Se postula por la Embajada de China en Chile, con pocos cupos al año. Pide carta de preadmisión y tiene límites de edad.',
-    url: 'https://www.campuschina.org/',
+    note: 'Se postula en línea a través de la Embajada de China en Chile, con 3 a 5 cupos en 2027. Para menores de 25 años en pregrado, que además rinden el examen CSCA, de 35 en magíster y de 40 en doctorado.',
+    url: 'https://cl.china-embassy.gov.cn/esp/sgxw/202610/t20261029_12048813.htm',
   },
   {
     id: 'turkiye-burslari',
@@ -260,8 +262,8 @@ export const programs = [
     covers: 'Hasta 10.000 dólares por año académico, por uno o dos años.',
     months: [12, 1, 2, 3],
     summary: 'Magíster o doctorado, presencial o en línea, en otro país miembro de la OEA.',
-    note: 'En Chile la postulación pasa por AGCID, que fija su propio plazo. Pide carta de admisión y volver al país por 24 meses.',
-    url: 'https://www.oas.org/en/scholarships/',
+    note: 'En Chile la postulación pasa además por AGCID, que fija su propio plazo y presenta un máximo de tres candidaturas. Pide dos años de experiencia, el patrocinio de tu empleador, carta de admisión y volver al país por 24 meses.',
+    url: 'https://www.oas.org/es/becas/',
   },
   {
     id: 'knight-hennessy',

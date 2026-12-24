@@ -9,6 +9,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { destinations, fundings, languages, levels, programs, reviewed } from '../src/data/programs.mjs';
+import { becasErrors, becasFor, hubIds, hubPath, programPath } from '../src/becas/index.mjs';
+import { becasIndexPage, hubPage, programPage } from '../src/becas/pages.mjs';
 import { guideErrors, guideIds, guidesFor } from '../src/guides/index.mjs';
 import { locales } from '../src/i18n/index.mjs';
 import { guidePage, indexPage, notFoundPage, openPage, pageGroups } from '../src/page.mjs';
@@ -70,8 +72,8 @@ function validate() {
     errors.push('site.indexNowKey must be 8–128 letters, digits or dashes');
   }
   // A guide lives at /<slug>/ next to these paths, so it must not take their names.
-  const reserved = ['assets', ...locales.flatMap((t) => [t.home, t.open].flatMap((path) => path.split('/')))].filter(Boolean);
-  errors.push(...guideErrors(locales, reserved));
+  const reserved = ['assets', ...locales.flatMap((t) => [t.home, t.open, becasFor(t)?.root ?? ''].flatMap((path) => path.split('/')))].filter(Boolean);
+  errors.push(...guideErrors(locales, reserved), ...becasErrors(locales, programs, guideIds));
   if (errors.length) {
     throw new Error(`Invalid site data:\n  - ${errors.join('\n  - ')}`);
   }
@@ -79,7 +81,7 @@ function validate() {
 
 // --- Search engine files ---------------------------------------------------
 
-// Every page is listed with its translations, so a search engine can offer each reader their language.
+// Every page is listed with its translations, if any, so a search engine can offer each reader their language.
 function sitemap(groups) {
   const alternates = (paths) =>
     [...paths.map((p) => [p.code, p.path]), ['x-default', paths[0].path]]
@@ -89,8 +91,7 @@ function sitemap(groups) {
     group.paths.map(
       ({ path }) => `  <url>
     <loc>${site.url}${path}</loc>
-    <lastmod>${group.lastmod}</lastmod>
-${alternates(group.paths)}
+    <lastmod>${group.lastmod}</lastmod>${group.paths.length > 1 ? `\n${alternates(group.paths)}` : ''}
   </url>`,
     ),
   );
@@ -151,6 +152,12 @@ async function build() {
     await write(t.home, indexPage(data, assets, t));
     await write(t.open, openPage(data, assets, t));
     for (const guide of guidesFor(t)) await write(guide.path, guidePage(data, assets, t, guide.id));
+    const section = becasFor(t);
+    if (section) {
+      await write(section.root, becasIndexPage(data, assets, t));
+      for (const id of Object.keys(section.programs)) await write(programPath(id, t), programPage(data, assets, t, id));
+      for (const id of hubIds) await write(hubPath(id, t), hubPage(data, assets, t, id));
+    }
   }
   await writeFile(join(dist, '404.html'), tidy(notFoundPage(data, assets)));
 
@@ -160,6 +167,10 @@ async function build() {
   if (site.indexNowKey) await writeFile(join(dist, `${site.indexNowKey}.txt`), site.indexNowKey);
 
   console.log(`Built ${programs.length} programmes and ${guideIds.length} guides in ${locales.length} languages → dist/`);
+  for (const t of locales) {
+    const pages = becasFor(t)?.programs;
+    if (pages) console.log(`  ${t.code}: ${Object.keys(pages).length} scholarship pages, ${hubIds.length} hubs`);
+  }
 }
 
 build().catch((error) => {

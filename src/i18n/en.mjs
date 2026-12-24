@@ -166,7 +166,7 @@ export default {
       q: 'Do I need a language certificate?',
       a: [
         'Almost always. Programmes taught in English ask for IELTS or TOEFL, with minimum scores set by the scholarship or the university.',
-        'Some governments, such as those of Japan, South Korea and Türkiye, include a year of language training before the studies.',
+        'Some governments include a year of language training before the studies: South Korea and Türkiye at every level, and Japan for bachelor’s degrees.',
       ],
     },
     {
@@ -202,18 +202,18 @@ export default {
   notFoundBack: 'Back to the home page',
 
   programs: {
-    'becas-chile': {
+    'becas-chile-doctorado': {
       name: 'Becas Chile: PhD Abroad',
       org: 'ANID · Government of Chile',
       covers: 'Tuition, a monthly allowance, flights and allowances for health cover, settling in and books.',
-      summary: 'The Chilean state scholarship for a PhD at universities in any country.',
-      note: 'You must be admitted to the programme or already enrolled. You have to return to Chile and stay for twice as long as the scholarship lasted. The master’s call has been suspended since 2026.',
+      summary: 'The Chilean state scholarship for a PhD at universities in any country except Chile.',
+      note: 'You must be admitted to the programme or already enrolled. You have to return to Chile and stay for twice as long as the scholarship lasted, or for the same time if you settle outside the Santiago Metropolitan Region. The master’s call has been temporarily suspended since 2026.',
     },
     fulbright: {
       name: 'Fulbright Chile scholarships',
       org: 'Fulbright Commission Chile',
       covers: 'The master’s award provides living costs, flights and health insurance. The BIO PhD award, run with ANID, also covers tuition.',
-      window: 'Master: Jan – Mar · BIO PhD: Jul – Sep',
+      window: 'Master: late Jan – Apr · BIO PhD: Jul – Sep',
       summary: 'Postgraduate study at universities in the United States for Chileans who live in Chile.',
       note: 'The master’s award is limited to certain fields and asks for a TOEFL iBT score of 95 or more. The BIO PhD requires meeting socio-economic vulnerability criteria. The J-1 visa obliges you to return to Chile for two years.',
     },
@@ -221,6 +221,7 @@ export default {
       name: 'Chevening',
       org: 'UK Government (FCDO)',
       covers: 'Tuition, a monthly allowance, return flights and the cost of the visa.',
+      window: 'August to early October',
       summary: 'A one-year master’s at any UK university, for professionals with leadership potential.',
       note: 'Requires two years of work experience and returning to Chile for two years afterwards. Applying is free.',
     },
@@ -235,7 +236,7 @@ export default {
     'erasmus-mundus': {
       name: 'Erasmus Mundus Joint Masters',
       org: 'European Commission',
-      covers: 'Waives the programme costs and provides a monthly allowance for living, travel and settling in.',
+      covers: 'Waives the programme costs and pays €1,400 a month, which also has to cover flights, the visa and settling in.',
       summary: 'Joint master’s degrees taken in at least two countries, most of them European.',
       note: 'You apply to each master’s separately and every consortium sets its own deadline. Funded programmes do not charge an application fee.',
     },
@@ -257,9 +258,9 @@ export default {
       name: 'Stipendium Hungaricum',
       org: 'Government of Hungary · Tempus Public Foundation',
       covers: 'Tuition-free study, a monthly allowance, a dormitory place or housing allowance, and medical insurance. Flights are not included.',
-      window: 'Usual deadline: mid-January',
+      window: '2027 cycle: until 1 February',
       summary: 'Full bachelor’s and postgraduate degrees at Hungarian universities, in any field.',
-      note: 'You need a nomination from AGCID, the programme’s Chilean partner. Applying is free.',
+      note: 'You need a nomination from a partner, which in Chile is usually AGCID. Awards for Chile depend on a new memorandum with Hungary being signed. Applying is free.',
     },
     'fundacion-carolina': {
       name: 'Fundación Carolina scholarships',
@@ -296,22 +297,23 @@ export default {
       org: 'Government of Japan · Embassy of Japan in Chile',
       covers: 'Santiago–Japan flights, tuition, a monthly allowance and an initial Japanese course.',
       summary: 'Bachelor’s degrees and postgraduate study or research at Japanese universities.',
-      note: 'You apply through the Embassy of Japan in Chile, with exams. Maximum age: 24 for bachelor’s and 34 for postgraduate study.',
+      note: 'You hand in the papers at AGCID and sit the exams at the Embassy of Japan in Chile. Maximum age: 24 for bachelor’s and 34 for postgraduate study. The call for teachers closes on 21 January 2027.',
     },
     gks: {
       name: 'Global Korea Scholarship (GKS)',
       org: 'Government of South Korea · NIIED',
       covers: 'The flight, tuition, a year of Korean language and a living allowance.',
       window: 'Postgraduate: February · Bachelor: September',
-      summary: 'Bachelor’s, master’s, PhD or research in Korea, preceded by a year of Korean.',
-      note: 'The Embassy of Korea in Chile makes the first selection and there are few places per year. For under-25s at bachelor’s level and under-40s at postgraduate level.',
+      summary: 'Bachelor’s, master’s or PhD in Korea, preceded by a year of Korean.',
+      note: 'The Embassy of Korea in Chile makes the first selection, with 4 postgraduate places (2026) and 3 at bachelor’s level (2027). For under-25s at bachelor’s level and under-40s at postgraduate level.',
     },
     csc: {
       name: 'Chinese Government Scholarship',
       org: 'China Scholarship Council · Embassy of China in Chile',
       covers: 'Tuition, on-campus accommodation, a monthly allowance and medical insurance. The international flight is not included.',
+      window: '2027 cycle: until 26 February',
       summary: 'A bilateral programme for a bachelor’s or postgraduate degree at Chinese universities.',
-      note: 'You apply through the Embassy of China in Chile, with few places per year. Asks for a pre-admission letter and has age limits.',
+      note: 'You apply online through the Embassy of China in Chile, with 3 to 5 places in 2027. For under-25s at bachelor’s level, who also sit the CSCA exam, under-35s for a master’s and under-40s for a PhD.',
     },
     'turkiye-burslari': {
       name: 'Türkiye Bursları',
@@ -325,7 +327,7 @@ export default {
       org: 'Organization of American States',
       covers: 'Up to 10,000 US dollars per academic year, for one or two years.',
       summary: 'A master’s or PhD, on site or online, in another OAS member country.',
-      note: 'In Chile the application goes through AGCID, which sets its own deadline. Asks for an admission letter and returning to the country for 24 months.',
+      note: 'In Chile the application also goes through AGCID, which sets its own deadline and puts forward three candidates at most. Asks for two years of work experience, your employer’s sponsorship, an admission letter and returning to the country for 24 months.',
     },
     'knight-hennessy': {
       name: 'Knight-Hennessy Scholars',

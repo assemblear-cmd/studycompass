@@ -9,11 +9,28 @@
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''));
 
+  const now = new Date();
+  const month = now.getMonth() + 1;
+
+  // --- Any page: current month and calls that opened or closed since the page was written ---------
+
+  $$(`.months__cell[data-month="${month}"]`).forEach((cell) => cell.classList.add('is-now'));
+
+  const day = [now.getFullYear(), month, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  $$('[data-call]').forEach((call) => {
+    const { opens, closes, state } = call.dataset;
+    // Same rule as callState() in src/becas/index.mjs.
+    const current = opens && day < opens ? 'soon' : closes && day > closes ? 'closed' : state;
+    const label = { open: call.dataset.tOpen, closed: call.dataset.tClosed, soon: call.dataset.tSoon }[current];
+    if (label) call.textContent = label;
+  });
+
+  // --- Catalogue and "applications open" pages ------------------------------
+
   const list = $('[data-cards]');
   if (!list) return;
 
   let cards = $$('[data-card]', list);
-  const month = new Date().getMonth() + 1;
   const text = { count: list.dataset.tCount, more: list.dataset.tMore, now: list.dataset.tNow };
   // On the "applications open" page the list only keeps what is open this month.
   const openOnly = 'openOnly' in list.dataset;
@@ -40,8 +57,6 @@
     cards.filter((card) => !isOpen(card)).forEach((card) => card.remove());
     cards = cards.filter(isOpen);
   }
-
-  $$(`.months__cell[data-month="${month}"]`).forEach((cell) => cell.classList.add('is-now'));
 
   if (!openOnly) {
     cards.forEach((card) => {
