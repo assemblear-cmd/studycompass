@@ -130,8 +130,10 @@ test('guide links resolve only to known pages, catalogue filters and https addre
   assert.deepEqual(resolveLink('beca:chevening', es), { href: '/becas/chevening/' });
   assert.deepEqual(resolveLink('hub:completa', es), { href: '/becas/cobertura/completa/' });
   assert.deepEqual(resolveLink('becas', es), { href: '/becas/' });
+  assert.deepEqual(resolveLink('portfolio', en), { href: '/en/portfolio/' });
+  assert.deepEqual(resolveLink('portfolio:phd', es), { href: '/portafolio/doctorado/' });
   assert.throws(() => resolveLink('beca:chevening', en), 'a page without an English version must be refused');
-  for (const target of ['http://example.org/', 'javascript:alert(1)', '//example.org', 'guide:nope', 'beca:nope', 'hub:nope', 'beca:__proto__', 'catalogue?x=1', 'catalogue?level=A"b', '/abiertas/']) {
+  for (const target of ['http://example.org/', 'javascript:alert(1)', '//example.org', 'guide:nope', 'portfolio:nope', 'portfolio:', 'beca:nope', 'hub:nope', 'beca:__proto__', 'catalogue?x=1', 'catalogue?level=A"b', '/abiertas/']) {
     assert.throws(() => resolveLink(target, es), `${target} must be refused`);
   }
 });
@@ -157,9 +159,11 @@ test('every page has one h1, a canonical address, hreflang links and valid struc
   // A summary is listed in the languages without a full scholarship page of the same programme.
   const { accountPath, privacyPath, summaryIndexed, summaryPath } = await import('../src/paths.mjs');
   const { summaryPage } = await import('../src/summary/pages.mjs');
+  const { TRACKS } = await import('../src/portfolio/index.mjs');
+  const { portfolioPage, trackPage } = await import('../src/portfolio/pages.mjs');
   const full = Object.keys(es.programs);
-  assert.equal(groups.filter((g) => g.paths.length === locales.length).length, 2 + guideIds.length + programs.length - full.length);
-  assert.equal(groups.length, 2 + guideIds.length + 1 + full.length + Object.keys(es.hubs).length + programs.length);
+  assert.equal(groups.filter((g) => g.paths.length === locales.length).length, 3 + guideIds.length + TRACKS.length + programs.length - full.length);
+  assert.equal(groups.length, 3 + guideIds.length + TRACKS.length + 1 + full.length + Object.keys(es.hubs).length + programs.length);
   const addresses = groups.flatMap((g) => g.paths.map((p) => p.path));
   assert.equal(new Set(addresses).size, addresses.length, 'every address is unique');
   for (const t of locales) {
@@ -168,8 +172,8 @@ test('every page has one h1, a canonical address, hreflang links and valid struc
   }
   const known = new Set([...addresses, ...locales.flatMap((t) => [accountPath(t), privacyPath(t), ...programs.map((p) => summaryPath(p.id, t))])]);
 
-  const render = { home: indexPage, open: openPage, becas: becasIndexPage };
-  const byPrefix = { guide: guidePage, beca: programPage, hub: hubPage, summary: summaryPage };
+  const render = { home: indexPage, open: openPage, becas: becasIndexPage, portfolio: portfolioPage };
+  const byPrefix = { guide: guidePage, beca: programPage, hub: hubPage, summary: summaryPage, track: trackPage };
   const titles = new Set();
   for (const group of groups) {
     assert.match(group.lastmod, /^\d{4}-\d{2}-\d{2}$/);
@@ -201,7 +205,7 @@ test('every page has one h1, a canonical address, hreflang links and valid struc
 
       const blocks = [...page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
       assert.ok(blocks.length, `${where}: structured data`);
-      if (group.key.startsWith('guide:')) {
+      if (prefix === 'guide' || prefix === 'track') {
         assert.deepEqual(blocks.map((b) => b['@type']), ['Article', 'BreadcrumbList', 'FAQPage'], where);
         assert.equal(blocks[1].itemListElement.at(-1).item, `${site.url}${path}`);
         assert.ok(blocks[2].mainEntity.every((q) => q.name && q.acceptedAnswer.text && !/\]\(|\*\*/.test(q.acceptedAnswer.text)), `${where}: plain FAQ answers`);
@@ -225,12 +229,15 @@ test('every page has one h1, a canonical address, hreflang links and valid struc
   }
 });
 
-test('the home page links to every guide', async () => {
+test('the home page links to every guide and every direction of the portfolio', async () => {
   const { indexPage } = await import('../src/page.mjs');
   const { guidesFor } = await import('../src/guides/index.mjs');
+  const { TRACKS, portfolioFor, portfolioPath, trackPath } = await import('../src/portfolio/index.mjs');
   const data = await pageData();
   for (const t of locales) {
     const page = String(indexPage(data, testAssets, t));
+    assert.ok(page.includes(`href="${portfolioPath(t)}"`), `${t.code}: portfolio`);
+    for (const track of TRACKS) assert.ok(page.includes(`<a href="${trackPath(track, t)}">${portfolioFor(t).tracks[track].label}</a>`), `${t.code}: ${track}`);
     for (const guide of guidesFor(t)) assert.ok(page.includes(`<a href="${guide.path}">${guide.label}</a>`), `${t.code}: ${guide.id}`);
   }
 });

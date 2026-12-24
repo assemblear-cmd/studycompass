@@ -21,7 +21,7 @@ export default {
   skip: 'Перейти к содержанию',
   navLabel: 'Основное меню',
   langLabel: 'Язык',
-  nav: { becas: 'Стипендии', guides: 'Гиды', how: 'Как это работает', prep: 'Перед подачей', faq: 'Вопросы' },
+  nav: { becas: 'Стипендии', guides: 'Гиды', prep: 'Перед подачей', faq: 'Вопросы' },
   footerLabel: 'Разделы сайта',
   openNow: 'Приём открыт',
 

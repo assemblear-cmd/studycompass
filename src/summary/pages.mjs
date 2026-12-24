@@ -10,6 +10,8 @@ import {
   summaryGroup, trackButton, windowCaption,
 } from '../page.mjs';
 import { summaryIndexed, summaryPath, summaryTextPath } from '../paths.mjs';
+import { portfolioFor, trackPath, tracksOf } from '../portfolio/index.mjs';
+import { adviceFor } from '../portfolio/pages.mjs';
 import { requirements } from '../requirements/index.mjs';
 import { site } from '../site.mjs';
 
@@ -122,6 +124,12 @@ export function summaryPage(data, assets, t, id) {
         ${list(name)}
       </section>`,
       )}
+      <section class="section prose" id="portfolio" aria-labelledby="portfolio-title">
+        <h2 id="portfolio-title">${portfolioFor(t).ui.summaryTitle}</h2>
+        ${adviceFor(id, t).map(({ title: name, items }) => html`<h3>${name}</h3>
+        <ul>${items.map((value) => html`<li>${item(value)}</li>`)}</ul>`)}
+        <p class="no-print">${portfolioFor(t).ui.general} ${tracksOf(program).map((track, i) => html`${i ? ' · ' : ''}<a href="${trackPath(track, t)}">${portfolioFor(t).tracks[track].label}</a>`)}</p>
+      </section>
       ${localFor(program, t).map(
         ({ code, title, items, url }) => html`<section class="section prose" data-local="${code}" aria-labelledby="local-${code}">
         <h2 id="local-${code}">${title}</h2>
@@ -168,6 +176,9 @@ export function summaryText(data, t, id) {
     ...SECTIONS.filter((name) => lists[name].length).map((name) =>
       section(t.summary[name], lists[name].map((value, i) => `${(mark[name] ?? (() => '- '))(i)}${line(value)}`)),
     ),
+    section(portfolioFor(t).ui.summaryTitle, [
+      adviceFor(id, t).map(({ title: name, items }) => [`${name}:`, ...items.map((value) => `- ${line(value)}`)].join('\n')).join('\n\n'),
+    ]),
     ...localFor(program, t).map(({ title, items, url }) => section(title, [...items.map((value) => `- ${line(value)}`), ...(url ? [`${t.official}: ${url}`] : [])])),
     ...(countries ? [section(t.from.listTitle, [countries])] : []),
     section(t.summary.sources, entry.sources.map(([label, url]) => `- ${label}: ${url}`)),

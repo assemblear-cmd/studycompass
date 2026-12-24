@@ -555,6 +555,38 @@ input:not([type='checkbox']) {
   break-inside: avoid;
 }
 
+/* Advice for each programme: a list of names that open one by one. */
+.plans {
+  margin-top: 1rem;
+  border-bottom: 1px solid #000;
+}
+.plan {
+  border-top: 1px solid #000;
+}
+.plan summary {
+  padding-block: 0.8rem;
+  cursor: pointer;
+}
+.plan summary h3 {
+  display: inline;
+  font-size: 1.125rem;
+}
+.plan summary span {
+  font-size: 0.875rem;
+}
+.plan .prose {
+  padding-bottom: 1.5rem;
+}
+.plan h4,
+.summary h3 {
+  margin-block: 1.25rem 0;
+  font-size: 1rem;
+}
+.plan h4 + ul,
+.summary h3 + ul {
+  margin-top: 0.5rem;
+}
+
 /* Running text of a guide: readable line length, real list markers. */
 .prose > * {
   max-width: 44rem;
@@ -776,6 +808,11 @@ input:not([type='checkbox']) {
   }
   h2 {
     font-size: 1.15rem;
+    break-after: avoid;
+  }
+  .summary h3 {
+    margin-top: 0.8rem;
+    font-size: 1em;
     break-after: avoid;
   }
   .card,

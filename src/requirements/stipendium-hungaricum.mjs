@@ -34,7 +34,7 @@ export default {
       'Certificado de idioma',
       'Pasaporte o documento nacional de identidad',
       'Traducciones de lo que no esté en húngaro ni en el idioma del programa',
-      'Doctorado: plan de investigación de al menos 2 páginas, carta de recomendación y, si la universidad la pide, declaración del supervisor',
+      'Doctorado: plan de investigación de al menos 2 páginas, carta de recomendación, supervisor y, si la universidad la pide, su declaración',
       'Arte y música: portafolio o grabaciones, según el programa',
     ],
     steps: [
@@ -84,7 +84,7 @@ export default {
       'Language certificate',
       'Passport or national identity document',
       'Translations of anything that is not in Hungarian or the language of the programme',
-      'PhD: research plan of at least 2 pages, a letter of recommendation and, if the university asks for it, a supervisor’s statement',
+      'PhD: research plan of at least 2 pages, a letter of recommendation, a supervisor and, if the university asks for it, their statement',
       'Arts and music: portfolio or recordings, depending on the programme',
     ],
     steps: [
@@ -134,7 +134,7 @@ export default {
       'Языковой сертификат',
       'Паспорт или национальное удостоверение личности',
       'Переводы всего, что не на венгерском и не на языке программы',
-      'Для PhD: план исследования минимум на 2 страницы, рекомендательное письмо и, если просит университет, заявление научного руководителя',
+      'Для PhD: план исследования минимум на 2 страницы, рекомендательное письмо, научный руководитель и, если просит университет, его заявление',
       'Для искусства и музыки: портфолио или записи — в зависимости от программы',
     ],
     steps: [

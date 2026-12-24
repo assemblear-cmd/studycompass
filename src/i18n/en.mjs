@@ -21,7 +21,7 @@ export default {
   skip: 'Skip to content',
   navLabel: 'Main',
   langLabel: 'Language',
-  nav: { becas: 'Scholarships', guides: 'Guides', how: 'How it works', prep: 'Before you apply', faq: 'Questions' },
+  nav: { becas: 'Scholarships', guides: 'Guides', prep: 'Before you apply', faq: 'Questions' },
   footerLabel: 'Site sections',
   openNow: 'Applications open',
 

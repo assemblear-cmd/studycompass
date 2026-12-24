@@ -16,7 +16,7 @@ export default {
       ['Estudios previos', 'Título de pregrado de cualquier área, con todos los requisitos cumplidos antes del 1 de agosto del año en que empiezas. También puedes postular si ya tienes un posgrado.'],
       ['Inglés', 'TOEFL iBT 100 (5 en la escala nueva), IELTS 7, Cambridge 185 o Duolingo 130. No hace falta si es tu lengua materna o si estudiaste al menos dos años de universidad en inglés.'],
       ['Notas', 'No hay un promedio mínimo, pero esperan que estés entre los mejores de tu generación.'],
-      ['Liderazgo', 'Es lo que más pesa: buscan ejemplos concretos de iniciativas tuyas. No tener experiencia laboral a tiempo completo no te resta.'],
+      ['Liderazgo', 'Es el centro de la selección: buscan ejemplos concretos de iniciativas tuyas. No tener experiencia laboral a tiempo completo no te resta.'],
     ],
     admission: [
       'Una sola solicitud sirve para la beca y para la maestría de un año en la Universidad Tsinghua, en Pekín. No postulas a la universidad por separado.',
@@ -86,7 +86,7 @@ export default {
       ['Образование', 'Диплом бакалавра по любой специальности; все требования к нему нужно выполнить до 1 августа года начала учёбы. Можно подаваться и с дипломом магистра.'],
       ['Английский', 'TOEFL iBT 100 (5 по новой шкале), IELTS 7, Cambridge 185 или Duolingo 130. Не нужно, если это ваш родной язык или вы хотя бы два года учились в университете на английском.'],
       ['Оценки', 'Минимального балла нет, но от вас ждут места среди лучших на курсе.'],
-      ['Лидерство', 'Это главное при отборе: нужны конкретные примеры того, что вы начали или изменили. Отсутствие опыта работы на полную ставку не мешает.'],
+      ['Лидерство', 'Это в центре отбора: нужны конкретные примеры того, что вы начали или изменили. Отсутствие опыта работы на полную ставку не мешает.'],
     ],
     admission: [
       'Одна заявка — и на стипендию, и на годовую магистратуру в Университете Цинхуа в Пекине. Отдельно поступать в университет не нужно.',

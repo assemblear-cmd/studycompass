@@ -29,6 +29,9 @@ if (print) {
   print.addEventListener('click', () => window.print());
 }
 
+const plans = $('[data-plans]');
+if (plans) setUpPlans();
+
 const finder = $('[data-finder]');
 const list = $('[data-cards]');
 let profile = read();
@@ -36,6 +39,36 @@ let guess = '';
 
 if (!list) showSummaryNotes();
 else setUpCatalogue();
+
+/** Advice by programme: hide the ones closed to the visitor's country and open the one in the address. */
+function setUpPlans() {
+  const all = $$('[data-plan]', plans);
+  const { country, onlyMine } = read();
+  const closed = onlyMine ? all.filter((plan) => !acceptsFrom(plan.dataset.from, country)) : [];
+  const note = $('[data-plans-note]', plans);
+  const show = (visible) => {
+    closed.forEach((plan) => { plan.hidden = !visible; });
+    note.hidden = visible || !closed.length;
+  };
+  if (closed.length) {
+    const name = new Intl.DisplayNames(document.documentElement.lang, { type: 'region' }).of(country);
+    $('span', note).textContent = fill(note.dataset.t, { n: closed.length, country: name });
+  }
+  $('[data-plans-all]', plans).addEventListener('click', () => {
+    show(true);
+    $('summary', closed[0]).focus();
+  });
+  show(false);
+  const openFromAddress = () => {
+    const plan = all.find((item) => item.id === location.hash.slice(1));
+    if (!plan) return;
+    if (closed.includes(plan)) show(true);
+    plan.open = true;
+    plan.scrollIntoView();
+  };
+  window.addEventListener('hashchange', openFromAddress);
+  openFromAddress();
+}
 
 /** On the summary of a programme the notes for one country are hidden only from people known to be from another. */
 function showSummaryNotes() {

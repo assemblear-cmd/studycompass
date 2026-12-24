@@ -8,6 +8,7 @@ import { acceptedCountries, countryNames, countryOptions, parseFrom } from './da
 import { guideFor, guideIds, guidesFor, guidesPublished, guidesUpdated, programSets, resolveLink } from './guides/index.mjs';
 import { STAGES } from './match.js';
 import { accountPath, privacyPath, summaryIndexed, summaryPath } from './paths.mjs';
+import { TRACKS, portfolioFor, portfolioPath, portfolioUpdated, trackPath, trackUpdated } from './portfolio/index.mjs';
 import { requirements } from './requirements/index.mjs';
 import { site } from './site.mjs';
 
@@ -233,6 +234,20 @@ export const guideCards = (t, except) => html`<ul class="grid grid--3 guides">
     .map((g) => html`<li><h3><a href="${g.path}">${g.label}</a></h3><p>${g.teaser}</p></li>`)}
 </ul>`;
 
+/** Cards that link to the directions; `except` leaves out the one being read. */
+export const trackCards = (t, except) => html`<ul class="grid grid--3 guides">
+  ${TRACKS.filter((track) => track !== except).map((track) => {
+    const { label, teaser } = portfolioFor(t).tracks[track];
+    return html`<li><h3><a href="${trackPath(track, t)}">${label}</a></h3><p>${teaser}</p></li>`;
+  })}
+</ul>`;
+
+const portfolioSection = (t) => html`<section class="section" id="portfolio" aria-labelledby="portfolio-title">
+  <h2 id="portfolio-title"><a href="${portfolioPath(t)}">${portfolioFor(t).h1}</a></h2>
+  <p class="section__intro">${portfolioFor(t).ui.homeIntro}</p>
+  ${trackCards(t)}
+</section>`;
+
 const guidesSection = (t) => html`<section class="section" id="guias" aria-labelledby="guias-title">
   <h2 id="guias-title">${t.guidesTitle}</h2>
   <p class="section__intro">${t.guidesIntro}</p>
@@ -286,6 +301,7 @@ export const footer = (year, t) => html`<footer class="site-footer small">
       <li><a href="${t.home}#becas">${t.catalogueTitle}</a></li>
       <li><a href="${t.open}">${t.openNow}</a></li>
       <li><a href="${accountPath(t)}">${t.account.label}</a></li>
+      <li><a href="${portfolioPath(t)}">${portfolioFor(t).label}</a></li>
       ${guidesFor(t).map((g) => html`<li><a href="${g.path}">${g.label}</a></li>`)}
     </ul>
   </nav>
@@ -314,6 +330,8 @@ export function pageGroups(data) {
     { key: 'home', paths: HOME, lastmod: later(data.reviewed.iso, guidesUpdated) },
     { key: 'open', paths: OPEN, lastmod: data.reviewed.iso },
     ...guideIds.map((id) => ({ key: `guide:${id}`, paths: guidePaths(id), lastmod: guidesUpdated })),
+    { key: 'portfolio', paths: pathsOf(portfolioPath), lastmod: portfolioUpdated },
+    ...TRACKS.map((track) => ({ key: `track:${track}`, paths: pathsOf((l) => trackPath(track, l)), lastmod: trackUpdated(track) })),
     ...becasGroups(data),
     ...data.programs.map((p) => summaryGroup(p.id)),
   ].filter((group) => group.paths.length);
@@ -428,17 +446,20 @@ export function head({ t, paths, title, description, assets, noindex = false, js
 const NAV = [
   ['becas', 'becas'],
   ['guias', 'guides'],
-  ['como-funciona', 'how'],
   ['preparacion', 'prep'],
   ['preguntas', 'faq'],
 ];
 
 /** `paths` is this page in every language, for the language switcher. */
-export const header = (t, paths, isOpen = false) => html`<header class="site-header">
+export function header(t, paths, isOpen = false) {
+  const link = ([id, key]) => html`<li><a href="${t.home}#${id}">${t.nav[key]}</a></li>`;
+  return html`<header class="site-header">
   <a class="brand" href="${t.home}">${site.name}</a>
   <nav aria-label="${t.navLabel}">
     <ul>
-      ${NAV.map(([id, key]) => html`<li><a href="${t.home}#${id}">${t.nav[key]}</a></li>`)}
+      ${NAV.slice(0, 1).map(link)}
+      <li><a href="${portfolioPath(t)}"${paths[0].path === portfolioPath(locales[0]) ? raw(' aria-current="page"') : ''}>${portfolioFor(t).label}</a></li>
+      ${NAV.slice(1).map(link)}
     </ul>
   </nav>
   <a class="open-now" href="${t.open}"${isOpen ? raw(' aria-current="page"') : ''}>${t.openNow}<span data-open-count></span></a>
@@ -449,6 +470,7 @@ export const header = (t, paths, isOpen = false) => html`<header class="site-hea
     )}
   </ul>
 </header>`;
+}
 
 export const document_ = (t, headMarkup, body) => `<!doctype html>
 ${html`<html lang="${t.htmlLang}">
@@ -496,6 +518,7 @@ export function indexPage(data, assets, t = locales[0]) {
       <p>${rich(t.start)}</p>
     </div>
     ${catalogue(data, t)}
+    ${portfolioSection(t)}
     ${guidesSection(t)}
     ${how(t)}
     ${prep(t)}

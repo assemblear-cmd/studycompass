@@ -7,6 +7,7 @@ export default {
     ['Campus France: 2027 call for applications', 'https://www.campusfrance.org/fr/actu/appel-a-candidatures-france-excellence-eiffel-2027'],
     ['Eiffel 2027: application guide for institutions (PDF, French)', 'https://www.campusfrance.org/system/files/medias/documents/2026-10/guide_depot_candidatures_eiffel_2027_V2.pdf'],
     ['Eiffel 2027: programme regulations (PDF)', 'https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf'],
+    ['Campus France: Eiffel FAQ for institutions (French)', 'https://www.campusfrance.org/fr/faq-appel-a-candidature-a-la-bourse-eiffel'],
     ['Campus France: rights and obligations of Eiffel scholars', 'https://www.campusfrance.org/fr/droits-et-obligations-du-boursier-eiffel'],
   ],
   es: {
@@ -17,7 +18,7 @@ export default {
       ['Áreas', 'Biología y salud, transición ecológica, matemáticas y tecnología digital, ingeniería, lengua, historia y civilización francesas, derecho y ciencia política, y economía y gestión.'],
       ['Si ya estudias en Francia', 'Quedas fuera para magíster. Para doctorado puedes ser candidato, pero tienen prioridad quienes están en el extranjero.'],
       ['Una sola institución', 'Si te presenta más de una institución francesa, tu candidatura se rechaza.'],
-      ['Postulaciones anteriores', 'No puedes volver a presentarte en el mismo nivel si ya te rechazaron o si ya tuviste la beca Eiffel.'],
+      ['Postulaciones anteriores', 'Si ya te rechazaron, no puedes volver a presentarte, salvo que hayas quedado en la lista de suplentes. Tampoco puedes tener dos veces la beca Eiffel en el mismo nivel.'],
       ['Idioma', 'Lo define el programa que elijas y lo verifica la institución.'],
     ],
     admission: [
@@ -58,7 +59,7 @@ export default {
       ['Fields', 'Biology and health, ecological transition, mathematics and digital technology, engineering, French language, history and civilisation, law and political science, and economics and management.'],
       ['If you already study in France', 'You are ruled out for a master’s. For a PhD you can be a candidate, but people based abroad have priority.'],
       ['One institution only', 'If more than one French institution puts you forward, your application is rejected.'],
-      ['Earlier applications', 'You cannot be put forward again at the same level if you have been rejected before or have already held an Eiffel scholarship.'],
+      ['Earlier applications', 'If you have been rejected before, you cannot be put forward again unless you were on the reserve list. Nor can you hold an Eiffel scholarship twice at the same level.'],
       ['Language', 'The course you choose sets the level and the institution checks it.'],
     ],
     admission: [
@@ -75,7 +76,7 @@ export default {
       'Language certificate, if you have one',
       'Candidate’s declaration and commitment, signed by you',
       'PhD: thesis project of up to 5 pages and the opinion of an outside expert, with their CV',
-      'PhD: funding plan and, for the 12- or 18-month awards, a joint supervision agreement',
+      'PhD: funding plan and, for the 12- or 18-month awards, a joint supervision agreement (cotutelle) or a co-supervision certificate (codirection)',
     ],
     steps: [
       ['Choose the course', 'Check that its field is one of the seven and ask the institution whether it puts candidates forward for Eiffel.'],
@@ -99,7 +100,7 @@ export default {
       ['Области', 'Биология и здоровье, экологический переход, математика и цифровые технологии, инженерия, французский язык, история и культура, право и политология, экономика и менеджмент.'],
       ['Если вы уже учитесь во Франции', 'Для магистратуры вы не подходите. На PhD претендовать можно, но приоритет у тех, кто живёт за границей.'],
       ['Только один вуз', 'Если вас выдвинут два французских вуза или больше, заявку отклонят.'],
-      ['Прошлые заявки', 'Нельзя участвовать повторно на том же уровне, если вам уже отказали или вы уже получали стипендию Eiffel.'],
+      ['Прошлые заявки', 'После отказа участвовать снова нельзя, если только вы не были в резервном списке. Получить стипендию Eiffel дважды на одном уровне тоже нельзя.'],
       ['Язык', 'Уровень устанавливает выбранная программа, а проверяет его вуз.'],
     ],
     admission: [
@@ -116,7 +117,7 @@ export default {
       'Языковой сертификат, если он есть',
       'Декларация и обязательство кандидата с вашей подписью',
       'Для PhD: проект диссертации до 5 страниц и отзыв внешнего эксперта с его резюме',
-      'Для PhD: план финансирования, а для стипендий на 12 или 18 месяцев — соглашение о совместном научном руководстве',
+      'Для PhD: план финансирования, а для стипендий на 12 или 18 месяцев — соглашение о двойном научном руководстве (cotutelle) или справка о совместном руководстве (codirection)',
     ],
     steps: [
       ['Выберите программу', 'Проверьте, что её область входит в семь направлений, и спросите вуз, выдвигает ли он кандидатов на Eiffel.'],

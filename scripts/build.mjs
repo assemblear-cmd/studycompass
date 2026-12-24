@@ -17,6 +17,8 @@ import { guideErrors, guideIds, guidesFor } from '../src/guides/index.mjs';
 import { locales, localize } from '../src/i18n/index.mjs';
 import { INTERESTS, STAGES, acceptsFrom } from '../src/match.js';
 import { guidePage, indexPage, notFoundPage, openPage, pageGroups } from '../src/page.mjs';
+import { TRACKS, portfolioErrors, portfolioPath, trackPath } from '../src/portfolio/index.mjs';
+import { portfolioPage, trackPage } from '../src/portfolio/pages.mjs';
 import { accountPath, privacyPath, reservedSegments, summaryPath, summaryTextPath } from '../src/paths.mjs';
 import { requirementErrors } from '../src/requirements/index.mjs';
 import { accountsErrors, accountsOn, site } from '../src/site.mjs';
@@ -90,7 +92,7 @@ function validate() {
   if (site.indexNowKey && !/^[A-Za-z0-9-]{8,128}$/.test(site.indexNowKey)) {
     errors.push('site.indexNowKey must be 8–128 letters, digits or dashes');
   }
-  errors.push(...accountsErrors(site.accounts), ...requirementErrors(locales));
+  errors.push(...accountsErrors(site.accounts), ...requirementErrors(locales), ...portfolioErrors(locales));
   // A guide lives at /<slug>/ next to these paths, so it must not take their names.
   const reserved = ['assets', ...reservedSegments, ...locales.flatMap((t) => [t.home, t.open, becasFor(t)?.root ?? ''].flatMap((path) => path.split('/')))].filter(Boolean);
   errors.push(...guideErrors(locales, reserved), ...becasErrors(locales, programs, guideIds));
@@ -226,6 +228,8 @@ async function build() {
       // The mark at the start tells old text editors that the file is UTF-8.
       await writeFile(join(dist, summaryTextPath(id, t)), `\uFEFF${summaryText(data, t, id)}`);
     }
+    await write(portfolioPath(t), portfolioPage(data, assets, t));
+    for (const track of TRACKS) await write(trackPath(track, t), trackPage(data, assets, t, track));
     await write(accountPath(t), accountPage(data, assets, t));
     await write(privacyPath(t), privacyPage(data, assets, t));
     const section = becasFor(t);

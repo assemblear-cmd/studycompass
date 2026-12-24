@@ -22,7 +22,7 @@ export default {
   skip: 'Saltar al contenido',
   navLabel: 'Principal',
   langLabel: 'Idioma',
-  nav: { becas: 'Becas', guides: 'Guías', how: 'Cómo funciona', prep: 'Antes de postular', faq: 'Preguntas' },
+  nav: { becas: 'Becas', guides: 'Guías', prep: 'Antes de postular', faq: 'Preguntas' },
   footerLabel: 'Secciones del sitio',
   openNow: 'Postulaciones abiertas',
 

@@ -16,7 +16,7 @@ export default {
       ['Idioma', 'Para programas en inglés, francés o alemán, un certificado de no más de dos años. No hace falta si la carta no está condicionada al idioma o si ya eres estudiante regular.'],
       ['Edad y experiencia', 'Las bases de 2026 no fijan límite de edad ni piden experiencia laboral.'],
       ['Una sola postulación', 'Si envías más de una al mismo concurso, todas quedan fuera.'],
-      ['Exclusiones', 'Haber tenido una beca de ANID para un grado igual o superior, o tener deudas con las entidades que ejecutan el programa. Las deudas de pensión de alimentos impiden firmar el convenio hasta regularizarlas.'],
+      ['Exclusiones', 'Haber tenido una beca de ANID para un grado igual o superior, o tener deudas con las entidades que ejecutan el programa. Tampoco puede postular ni recibir la beca quien figure en el Registro Nacional de Deudores de Pensiones de Alimentos al cierre de la postulación o en la adjudicación: no se puede corregir después.'],
     ],
     admission: [
       'Postulas a la universidad por tu cuenta y antes que a la beca: sin aceptación, la postulación no es admisible.',
@@ -56,7 +56,7 @@ export default {
       ['Language', 'For programmes in English, French or German, a certificate no more than two years old. You do not need it if your offer is not conditional on language or you are already enrolled.'],
       ['Age and experience', 'The 2026 rules set no age limit and ask for no work experience.'],
       ['One application only', 'If you submit more than one to the same call, all of them are rejected.'],
-      ['Exclusions', 'A previous ANID scholarship for the same or a higher degree, or debts to the bodies that run the programme. Unpaid child support blocks the agreement until it is settled.'],
+      ['Exclusions', 'A previous ANID scholarship for the same or a higher degree, or debts to the bodies that run the programme. Anyone listed in Chile’s register of child support debtors when the call closes or when awards are made is also ruled out, and this cannot be fixed later.'],
     ],
     admission: [
       'You apply to the university yourself, before the scholarship: without an offer the application is not eligible.',
@@ -96,7 +96,7 @@ export default {
       ['Язык', 'Для программ на английском, французском или немецком — сертификат не старше двух лет. Он не нужен, если приглашение не зависит от языка или вы уже учитесь на программе.'],
       ['Возраст и опыт', 'Правила 2026 года не ограничивают возраст и не требуют опыта работы.'],
       ['Только одна заявка', 'Если отправить на один конкурс несколько, отклонят все.'],
-      ['Кто не подходит', 'Те, кто уже получал стипендию ANID на такую же или более высокую степень, и те, у кого есть долги перед организациями программы. При долге по алиментам договор не подпишут, пока вы его не урегулируете.'],
+      ['Кто не подходит', 'Те, кто уже получал стипендию ANID на такую же или более высокую степень, и те, у кого есть долги перед организациями программы. Не подходят и те, кто числится в чилийском реестре должников по алиментам на дату закрытия конкурса или решения о стипендии: исправить это потом нельзя.'],
     ],
     admission: [
       'В университет вы поступаете сами и до подачи на стипендию: без приглашения заявку не примут.',

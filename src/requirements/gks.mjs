@@ -17,7 +17,7 @@ export default {
       ['Edad', 'Pregrado: menos de 25 años (2027: nacidos desde el 1 de marzo de 2002). Posgrado: menos de 40 (2026: nacidos después del 1 de septiembre de 1986).'],
       ['Estudios previos', 'Pregrado: secundaria completa, sin tener ya un título universitario de pregrado. Maestría: título de pregrado. Doctorado: maestría. Se puede postular a punto de egresar.'],
       ['Notas', 'Al menos 80 sobre 100, o estar en el 20 % superior de tu generación. En otras escalas valen 2,64/4,0, 2,80/4,3, 2,91/4,5 o 3,23/5,0.'],
-      ['Idioma', 'El certificado es opcional. Un TOPIK 3 o superior, o un buen puntaje de inglés, suma en la evaluación.'],
+      ['Idioma', 'El certificado es opcional. Un TOPIK o un buen puntaje de inglés sube la nota de idioma, y desde TOPIK 3 hay además puntos extra.'],
       ['Quién queda fuera', 'Quienes egresaron de un colegio o universidad en Corea y quienes ya tuvieron una beca del gobierno coreano para una carrera completa.'],
     ],
     admission: [
@@ -66,7 +66,7 @@ export default {
       ['Age', 'Bachelor’s: under 25 (2027: born on or after 1 March 2002). Postgraduate: under 40 (2026: born after 1 September 1986).'],
       ['Previous studies', 'Bachelor’s: completed secondary school, without already holding a bachelor’s degree. Master’s: a bachelor’s degree. PhD: a master’s. You can apply when you are about to graduate.'],
       ['Grades', 'At least 80 out of 100, or a place in the top 20% of your class. On other scales, 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0.'],
-      ['Language', 'A certificate is optional. TOPIK 3 or above, or a good English score, earns extra points.'],
+      ['Language', 'A certificate is optional. TOPIK or a good English score raises the language mark, and TOPIK 3 or above also earns additional points.'],
       ['Who is ruled out', 'Graduates of a school or university in Korea, and anyone who has already had a Korean government scholarship for a full degree.'],
     ],
     admission: [
@@ -115,7 +115,7 @@ export default {
       ['Возраст', 'Бакалавриат: младше 25 лет (2027: дата рождения не раньше 1 марта 2002 года). Магистратура и PhD: младше 40 (2026: родились после 1 сентября 1986 года).'],
       ['Образование', 'Бакалавриат: законченная средняя школа, но без диплома бакалавра. Магистратура: диплом бакалавра. PhD: степень магистра. Можно подаваться незадолго до выпуска.'],
       ['Оценки', 'Не ниже 80 из 100 или место среди лучших 20 % курса. В других шкалах — 2,64/4,0, 2,80/4,3, 2,91/4,5 или 3,23/5,0.'],
-      ['Язык', 'Сертификат не обязателен. TOPIK 3 и выше или хороший балл по английскому дают дополнительные очки.'],
+      ['Язык', 'Сертификат не обязателен. TOPIK или хороший балл по английскому повышают оценку за язык, а с TOPIK 3 дают ещё и дополнительные баллы.'],
       ['Кому откажут', 'Выпускникам корейских школ и университетов и тем, кто уже получал стипендию правительства Кореи на полную программу.'],
     ],
     admission: [
