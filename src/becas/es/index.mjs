@@ -20,6 +20,7 @@ import turkiyeBurslari from './turkiye-burslari.mjs';
 
 export default {
   root: '/becas/',
+  country: 'CL',
   /** Last edit of the hubs and the full list. */
   updated: '2026-12-24',
   ui,

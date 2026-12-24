@@ -3,8 +3,13 @@
 import { html, raw, jsonForScript } from './lib/html.mjs';
 import { inline, plain } from './lib/rich.mjs';
 import { fill, locales, localize } from './i18n/index.mjs';
-import { becasFor, hubIds, hubPath, programPath } from './becas/index.mjs';
+import { becasFor, hubIds, hubPath, localGuide, programPath } from './becas/index.mjs';
+import { acceptedCountries, countryNames, countryOptions, parseFrom } from './data/countries.mjs';
 import { guideFor, guideIds, guidesFor, guidesPublished, guidesUpdated, programSets, resolveLink } from './guides/index.mjs';
+import { STAGES } from './match.js';
+import { accountPath, privacyPath, summaryIndexed, summaryPath } from './paths.mjs';
+import { TRACKS, portfolioFor, portfolioPath, portfolioUpdated, trackPath, trackUpdated } from './portfolio/index.mjs';
+import { requirements } from './requirements/index.mjs';
 import { site } from './site.mjs';
 
 /**
@@ -59,21 +64,64 @@ export function monthStrip(program, t) {
 export const officialLink = (program, t) =>
   html`<a class="card__link" href="${program.url}" target="_blank" rel="noopener noreferrer">${t.official}<span class="visually-hidden">${fill(t.officialSr, { name: program.name })}</span>: ${new URL(program.url).hostname.replace(/^www\./, '')}</a>`;
 
-function card(source, t) {
-  const program = localize(source, t);
-  const path = programPath(program.id, t);
+/** Languages of instruction inside a sentence. Only English writes their names with a capital letter. */
+export const languageList = (program, t) =>
+  program.lang.map((id) => (t.code === 'en' && id !== 'varios' ? t.languages[id] : t.languages[id].toLowerCase())).join(', ');
+
+/** What src/match.js needs to know about a programme, readable by the scripts of the page. */
+export const matchData = (p) =>
+  html`data-from="${p.from}" data-stages="${p.stages.join(' ')}" data-types="${p.types.join(' ')}" data-months="${p.months.join(',')}"`;
+
+/** Who may apply, by country, in a few words. The full list is on the summary page. */
+export function fromLabel(program, t) {
+  const { mode, codes } = parseFrom(program.from);
+  if (mode === '*') return t.from.all;
+  if (codes.length > 5) return fill(t.from.many, { n: acceptedCountries(program.from).length });
+  const list = codes.map((code) => countryNames(t)[code]).join(', ');
+  return fill(mode === '-' ? t.from.except : t.from.only, { list });
+}
+
+/**
+ * What is different for people from one country, e.g. an agency to go through. Readable by everyone without
+ * scripts; with them, src/app.js leaves it only to visitors from that country.
+ */
+function localNotes(program, t) {
+  const country = becasFor(t)?.country;
+  const codes = Object.keys(program.local ?? {});
+  if (programPath(program.id, t) && !codes.includes(country)) codes.push(country);
+  return codes.map((code) => {
+    const local = program.local?.[code];
+    const guide = localGuide(program.id, code, t);
+    return html`<div class="local" data-local="${code}"${local?.months ? html` data-months="${local.months.join(',')}"` : ''}>
+        <p><strong>${fill(t.from.local, { country: countryNames(t)[code] })}.</strong> ${local?.note ?? ''}${guide ? html` <a href="${guide.path}">${guide.label}</a>` : ''}</p>
+        ${local?.months ? monthStrip(local, t) : ''}
+      </div>`;
+  });
+}
+
+/** The button that puts a programme on the visitor's list. It appears only when scripts run. */
+export const trackButton = (program, t) =>
+  html`<button class="btn" type="button" data-track="${program.id}" aria-pressed="false" hidden><span data-t-on="${t.track.on}" data-t-off="${t.track.off}">${t.track.off}</span><span class="visually-hidden">${fill(t.track.name, { name: program.name })}</span></button>`;
+
+function card(entry, t) {
+  const program = localize(entry, t);
   const levels = program.levels.map((id) => t.levels[id]);
-  return html`<li class="card" data-card data-id="${program.id}" data-level="${program.levels.join(' ')}" data-country="${program.dest}" data-funding="${program.funding}" data-language="${program.lang.join(' ')}" data-months="${program.months.join(',')}">
+  return html`<li class="card" data-card data-id="${program.id}" data-level="${program.levels.join(' ')}" data-country="${program.dest}" data-funding="${program.funding}" data-language="${program.lang.join(' ')}" ${matchData(program)}>
     <article>
       <p class="card__meta">${t.countries[program.dest]} · ${levels.join(' · ')}</p>
-      <h3>${path ? html`<a href="${path}">${program.name}</a>` : program.name}</h3>
+      <h3><a href="${summaryPath(program.id, t)}">${program.name}</a></h3>
       <p class="card__org">${program.org}</p>
       <p>${program.summary}</p>
       <p><strong>${t.coverage}: ${t.fundings[program.funding].toLowerCase()}.</strong> ${program.covers}</p>
-      <p><strong>${t.teaching}:</strong> ${program.lang.map((id) => t.languages[id].toLowerCase()).join(', ')}.</p>
+      <p><strong>${t.teaching}:</strong> ${languageList(program, t)}.</p>
+      <p><strong>${t.from.title}:</strong> ${fromLabel(program, t)}.</p>
       ${program.note ? html`<p><strong>${t.note}:</strong> ${program.note}</p>` : ''}
-      ${monthStrip(program, t)}
-      ${officialLink(program, t)}
+      ${localNotes(program, t)}
+      <div class="card__end">
+        <div data-general>${monthStrip(program, t)}</div>
+        <p class="actions">${trackButton(program, t)} <a href="${summaryPath(program.id, t)}">${t.summary.link}</a></p>
+        ${officialLink(program, t)}
+      </div>
     </article>
   </li>`;
 }
@@ -105,6 +153,11 @@ function listing(data, t, openOnly) {
   const total = data.programs.length;
   return html`${filters(data, t)}
 
+    <p class="mine" data-mine hidden>
+      <label class="check" data-mine-toggle hidden><input type="checkbox" data-only-mine> <span>${t.mine.toggle}<span data-mine-answers></span></span></label>
+      <a href="${accountPath(t)}" data-t-change="${t.mine.change}">${t.mine.setUp}</a>
+    </p>
+
     <div class="catalogue__bar">
       <p data-count role="status">${fill(t.count, { n: total, total })}</p>
       <ul class="legend" aria-hidden="true">
@@ -113,7 +166,7 @@ function listing(data, t, openOnly) {
       </ul>
     </div>
 
-    <ul class="cards" data-cards${openOnly ? raw(' data-open-only') : ''} data-t-count="${t.count}" data-t-more="${t.showAll}" data-t-now="${t.openThisMonth}">
+    <ul class="cards" data-cards${openOnly ? raw(' data-open-only') : ''} data-t-count="${t.count}" data-t-more="${t.showAll}" data-t-now="${t.openThisMonth}" data-t-stages="${JSON.stringify(t.stages)}" data-t-interests="${JSON.stringify(t.interests)}">
       ${data.programs.map((p) => card(p, t))}
     </ul>
 
@@ -130,6 +183,31 @@ function listing(data, t, openOnly) {
       ${t.reviewed} <time datetime="${data.reviewed.iso}">${t.reviewedLabel}</time>.
     </p>`;
 }
+
+// --- Finder -----------------------------------------------------------------
+
+export const countrySelect = (t, attributes, empty) => html`<select ${raw(attributes)}>
+        <option value="">${empty}</option>
+        ${countryOptions(t).map(([code, name]) => html`<option value="${code}">${name}</option>`)}
+      </select>`;
+
+export const stageSelect = (t, attributes, empty) => html`<select ${raw(attributes)}>
+        <option value="">${empty}</option>
+        ${STAGES.map((id) => html`<option value="${id}">${t.stages[id]}</option>`)}
+      </select>`;
+
+/** Country and education, at the top of the home page: what turns the catalogue into the visitor's own list. */
+const finder = (t) => html`<form class="finder" data-finder data-t-result="${t.finder.result}" aria-label="${t.finder.label}" hidden>
+    <label class="field"><span>${t.finder.country}</span>
+      ${countrySelect(t, 'name="country" autocomplete="country"', t.finder.choose)}
+    </label>
+    <label class="field"><span>${t.finder.stage}</span>
+      ${stageSelect(t, 'name="stage"', t.finder.choose)}
+    </label>
+    <button class="btn btn--main" type="submit">${t.finder.submit}</button>
+    <p class="finder__result" data-finder-result role="status"></p>
+    <p class="small" data-finder-guess hidden>${t.finder.guess}</p>
+  </form>`;
 
 // --- Static sections ------------------------------------------------------
 
@@ -155,6 +233,20 @@ export const guideCards = (t, except) => html`<ul class="grid grid--3 guides">
     .filter((g) => g.id !== except)
     .map((g) => html`<li><h3><a href="${g.path}">${g.label}</a></h3><p>${g.teaser}</p></li>`)}
 </ul>`;
+
+/** Cards that link to the directions; `except` leaves out the one being read. */
+export const trackCards = (t, except) => html`<ul class="grid grid--3 guides">
+  ${TRACKS.filter((track) => track !== except).map((track) => {
+    const { label, teaser } = portfolioFor(t).tracks[track];
+    return html`<li><h3><a href="${trackPath(track, t)}">${label}</a></h3><p>${teaser}</p></li>`;
+  })}
+</ul>`;
+
+const portfolioSection = (t) => html`<section class="section" id="portfolio" aria-labelledby="portfolio-title">
+  <h2 id="portfolio-title"><a href="${portfolioPath(t)}">${portfolioFor(t).h1}</a></h2>
+  <p class="section__intro">${portfolioFor(t).ui.homeIntro}</p>
+  ${trackCards(t)}
+</section>`;
 
 const guidesSection = (t) => html`<section class="section" id="guias" aria-labelledby="guias-title">
   <h2 id="guias-title">${t.guidesTitle}</h2>
@@ -208,18 +300,20 @@ export const footer = (year, t) => html`<footer class="site-footer small">
     <ul class="footer-links">
       <li><a href="${t.home}#becas">${t.catalogueTitle}</a></li>
       <li><a href="${t.open}">${t.openNow}</a></li>
+      <li><a href="${accountPath(t)}">${t.account.label}</a></li>
+      <li><a href="${portfolioPath(t)}">${portfolioFor(t).label}</a></li>
       ${guidesFor(t).map((g) => html`<li><a href="${g.path}">${g.label}</a></li>`)}
     </ul>
   </nav>
   ${becasFooter(t)}
   <p>${t.legal}</p>
-  ${site.googleTag ? html`<p>${t.analyticsNote}</p>` : ''}
-  <p>© ${year} ${site.name} · <a href="mailto:${site.email}">${site.email}</a></p>
+  ${site.googleTag ? html`<p class="no-print">${t.analyticsNote}</p>` : ''}
+  <p>© ${year} ${site.name} · <a href="${privacyPath(t)}">${t.privacy.label}</a> · <a href="mailto:${site.email}">${site.email}</a></p>
 </footer>`;
 
 // --- Pages and their addresses ----------------------------------------------
 
-const pathsOf = (pick) => locales.map((l) => ({ code: l.code, path: pick(l) }));
+export const pathsOf = (pick) => locales.map((l) => ({ code: l.code, path: pick(l) }));
 const HOME = pathsOf((l) => l.home);
 const OPEN = pathsOf((l) => l.open);
 const guidePaths = (id) => pathsOf((l) => guideFor(l, id).path);
@@ -236,9 +330,22 @@ export function pageGroups(data) {
     { key: 'home', paths: HOME, lastmod: later(data.reviewed.iso, guidesUpdated) },
     { key: 'open', paths: OPEN, lastmod: data.reviewed.iso },
     ...guideIds.map((id) => ({ key: `guide:${id}`, paths: guidePaths(id), lastmod: guidesUpdated })),
+    { key: 'portfolio', paths: pathsOf(portfolioPath), lastmod: portfolioUpdated },
+    ...TRACKS.map((track) => ({ key: `track:${track}`, paths: pathsOf((l) => trackPath(track, l)), lastmod: trackUpdated(track) })),
     ...becasGroups(data),
-  ];
+    ...data.programs.map((p) => summaryGroup(p.id)),
+  ].filter((group) => group.paths.length);
 }
+
+/** Summary pages: a language that has a full page about the programme offers that one to search engines instead. */
+export const summaryGroup = (id) => ({
+  key: `summary:${id}`,
+  paths: pathsOf((l) => summaryPath(id, l)).filter((p) => summaryIndexed(id, locales.find((l) => l.code === p.code))),
+  lastmod: requirements[id].checked,
+});
+/** Pages for people, not for search engines: they are never in the sitemap. */
+export const ACCOUNT = pathsOf(accountPath);
+export const PRIVACY = pathsOf(privacyPath);
 
 /** The scholarship section. A page is listed only in the languages where its text exists. */
 function becasGroups(data) {
@@ -265,11 +372,9 @@ export const publisher = () => ({
   logo: { '@type': 'ImageObject', url: `${site.url}/icon-512.png`, width: 512, height: 512 },
 });
 
-/** Where a list sends the reader for a programme: its page on this site, or else the official one. */
-export const itemUrl = (program, t) => {
-  const path = programPath(program.id, t);
-  return path ? `${site.url}${path}` : program.url;
-};
+/** Where a list sends the reader for a programme: its full page if there is one, or else its summary. */
+export const itemPath = (program, t) => programPath(program.id, t) || summaryPath(program.id, t);
+export const itemUrl = (program, t) => `${site.url}${itemPath(program, t)}`;
 
 /** `trail` is [[name, path], …] from the home page down to the current page. */
 export const breadcrumbList = (trail) => ({
@@ -290,8 +395,11 @@ export const faqPage = (faq) => ({
 
 // --- Documents ------------------------------------------------------------
 
+/** The picture shown when a page is shared, with the headline of the site in that language. */
+export const ogImage = (t) => (t === locales[0] ? '/og.jpg' : `/og-${t.code}.jpg`);
+
 /** `paths` is the address of this page in every language it exists in, for the canonical link and hreflang. */
-export function head({ t, paths, title, description, assets, noindex = false, jsonLd = [], type = 'website', modified = '', script = true }) {
+export function head({ t, paths, title, description, assets, noindex = false, jsonLd = [], type = 'website', modified = '', script = assets.js, analytics = true }) {
   const canonical = `${site.url}${pathIn(paths, t)}`;
   const verification = [
     ['google-site-verification', site.verification?.google],
@@ -324,40 +432,45 @@ export function head({ t, paths, title, description, assets, noindex = false, js
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${site.url}/og.jpg">
+  <meta property="og:image" content="${site.url}${ogImage(t)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${t.ogAlt}">
   ${modified ? html`<meta property="article:modified_time" content="${modified}">` : ''}
   <meta name="twitter:card" content="summary_large_image">
   ${jsonLd.map((block) => html`<script type="application/ld+json">${jsonForScript(block)}</script>`)}
-  ${script ? html`<script src="${assets.js}" defer></script>` : ''}
-  ${site.googleTag ? html`<script src="${assets.analytics}" data-google-tag="${site.googleTag}" defer></script>` : ''}`;
+  ${script ? html`<script type="module" src="${script}"></script>` : ''}
+  ${site.googleTag && analytics ? html`<script src="${assets.analytics}" data-google-tag="${site.googleTag}" defer></script>` : ''}`;
 }
 
 const NAV = [
   ['becas', 'becas'],
   ['guias', 'guides'],
-  ['como-funciona', 'how'],
   ['preparacion', 'prep'],
   ['preguntas', 'faq'],
 ];
 
 /** `paths` is this page in every language, for the language switcher. */
-export const header = (t, paths, isOpen = false) => html`<header class="site-header">
+export function header(t, paths, isOpen = false) {
+  const link = ([id, key]) => html`<li><a href="${t.home}#${id}">${t.nav[key]}</a></li>`;
+  return html`<header class="site-header">
   <a class="brand" href="${t.home}">${site.name}</a>
   <nav aria-label="${t.navLabel}">
     <ul>
-      ${NAV.map(([id, key]) => html`<li><a href="${t.home}#${id}">${t.nav[key]}</a></li>`)}
+      ${NAV.slice(0, 1).map(link)}
+      <li><a href="${portfolioPath(t)}"${paths[0].path === portfolioPath(locales[0]) ? raw(' aria-current="page"') : ''}>${portfolioFor(t).label}</a></li>
+      ${NAV.slice(1).map(link)}
     </ul>
   </nav>
   <a class="open-now" href="${t.open}"${isOpen ? raw(' aria-current="page"') : ''}>${t.openNow}<span data-open-count></span></a>
+  <a class="account-link" href="${accountPath(t)}"${paths === ACCOUNT ? raw(' aria-current="page"') : ''}>${t.account.label}<span data-tracked-count></span></a>
   <ul class="langs" aria-label="${t.langLabel}">
     ${locales.map(
       (l) => html`<li><a href="${pathIn(paths, l)}" lang="${l.code}" hreflang="${l.code}"${l === t ? raw(' aria-current="true"') : ''}>${l.code.toUpperCase()}</a></li>`,
     )}
   </ul>
 </header>`;
+}
 
 export const document_ = (t, headMarkup, body) => `<!doctype html>
 ${html`<html lang="${t.htmlLang}">
@@ -401,9 +514,11 @@ export function indexPage(data, assets, t = locales[0]) {
     <div class="intro">
       <h1>${t.h1}</h1>
       <p>${t.intro}</p>
+      ${finder(t)}
       <p>${rich(t.start)}</p>
     </div>
     ${catalogue(data, t)}
+    ${portfolioSection(t)}
     ${guidesSection(t)}
     ${how(t)}
     ${prep(t)}
@@ -437,6 +552,12 @@ export function openPage(data, assets, t = locales[0]) {
 
 // --- Guides -----------------------------------------------------------------
 
+/** A full date in the language of the page, e.g. "24 de diciembre de 2026". */
+export const longDate = (iso, t) =>
+  new Intl.DateTimeFormat(t.htmlLang, { dateStyle: 'long', timeZone: 'UTC' })
+    .format(new Date(`${iso}T00:00:00Z`))
+    .replace(/\sг\.$/, '');
+
 /** Month and year of an ISO date in the language of the page, e.g. "diciembre de 2026". */
 export const monthYear = (iso, t) =>
   new Intl.DateTimeFormat(t.htmlLang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
@@ -444,13 +565,8 @@ export const monthYear = (iso, t) =>
 /** A run-in heading for a list item: "Term." */
 const term = (text) => (/[.!?:…]$/.test(text) ? text : `${text}.`);
 
-/** The name of a programme as a link to its page here, or to the official site while it has none. */
-export function programLink(program, t) {
-  const path = programPath(program.id, t);
-  return path
-    ? html`<a href="${path}">${program.name}</a>`
-    : html`<a class="card__link" href="${program.url}" target="_blank" rel="noopener noreferrer">${program.name}<span class="visually-hidden">${t.newTab}</span></a>`;
-}
+/** The name of a programme as a link to its page on this site. */
+export const programLink = (program, t) => html`<a href="${itemPath(program, t)}">${program.name}</a>`;
 
 /** Compact list of the catalogue programmes in one of the `programSets`, with a link to the filtered catalogue. */
 function programList(setId, data, t) {
@@ -526,7 +642,7 @@ export function guidePage(data, assets, t, id) {
       description: guide.description,
       inLanguage: t.htmlLang,
       mainEntityOfPage: canonical,
-      image: `${site.url}/og.jpg`,
+      image: `${site.url}${ogImage(t)}`,
       datePublished: guidesPublished,
       dateModified: guidesUpdated,
       author: publisher(),

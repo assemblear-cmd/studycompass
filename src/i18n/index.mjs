@@ -10,4 +10,9 @@ export const locales = [es, en, ru];
 export const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''));
 
 /** A programme with its texts in the given language (Spanish is stored in the data file itself). */
-export const localize = (program, t) => ({ ...program, ...(t.programs?.[program.id] ?? {}) });
+export function localize(program, t) {
+  const texts = t.programs?.[program.id];
+  if (!texts) return program;
+  const local = Object.entries(program.local ?? {}).map(([code, values]) => [code, { ...values, ...texts.local?.[code] }]);
+  return { ...program, ...texts, ...(local.length && { local: Object.fromEntries(local) }) };
+}

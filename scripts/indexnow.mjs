@@ -9,7 +9,7 @@
 
 import { pathToFileURL } from 'node:url';
 
-import { reviewed } from '../src/data/programs.mjs';
+import { programs, reviewed } from '../src/data/programs.mjs';
 import { pageGroups } from '../src/page.mjs';
 import { site } from '../src/site.mjs';
 
@@ -25,7 +25,7 @@ const REASONS = {
 
 /** Body of the IndexNow request for the given site paths (all pages when none are given). */
 export function indexNowRequest(paths = []) {
-  const known = pageGroups({ reviewed }).flatMap((group) => group.paths.map((p) => p.path));
+  const known = pageGroups({ programs, reviewed }).flatMap((group) => group.paths.map((p) => p.path));
   const unknown = paths.filter((path) => !known.includes(path));
   if (unknown.length) throw new Error(`Not a page of this site: ${unknown.join(', ')}`);
   return {

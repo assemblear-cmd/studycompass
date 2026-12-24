@@ -1,0 +1,152 @@
+// Federico García Lorca scholarships (public universities of Andalusia and AUIP). Format: src/requirements/index.mjs.
+
+export default {
+  checked: '2026-12-24',
+  sources: [
+    ['AUIP: Federico García Lorca scholarships, 2026–2027 call', 'https://auip.org/es/becas-federico-garcia-lorca'],
+    ['AUIP: full text of the 2026–2027 call (PDF)', 'https://auip.org/images/stories/DATOS/PDF/2026/Becas_AUIP/bases_garcialorca2026.pdf'],
+    ['AUIP: member institutions by country', 'https://auip.org/es/instituciones-asociadas'],
+    ['Junta de Andalucía: admission to master’s with a foreign degree, 2027–2028', 'https://www.juntadeandalucia.es/boja/2026/243/39'],
+  ],
+  es: {
+    who: [
+      ['Tu universidad', 'Tienes que ser estudiante, haber egresado o dar clases en una universidad de América Latina o Portugal asociada a la AUIP. En diciembre de 2026 hay asociadas en 19 países latinoamericanos, Puerto Rico y Portugal.'],
+      ['Nacionalidad', 'Las bases no piden una en particular: cuentan el vínculo con la universidad y el lugar donde vives.'],
+      ['Residencia', 'Legal y fuera de España. No puedes postular si vives en España, tampoco con nacionalidad española.'],
+      ['Promedio', 'Entre 7,5 y 10 en la escala española. La plataforma lo convierte con la nota mínima para aprobar y la máxima de tu país.'],
+      ['Título', 'Ya obtenido al postular y válido para entrar a un máster en el país que lo expidió. Además debe figurar entre las titulaciones con preferencia que el Distrito Único Andaluz publica para cada máster.'],
+      ['Becas anteriores', 'Quedas fuera si alguna vez te dieron una beca o ayuda para un posgrado en una universidad pública andaluza, aunque no la hayas usado.'],
+      ['Otras ayudas', 'No se puede combinar con otra beca o ayuda para los mismos estudios.'],
+    ],
+    admission: [
+      ['Dos solicitudes distintas', 'La beca no te da la plaza. Tienes que preinscribirte aparte en el Distrito Único Andaluz, y la beca vale solo cuando ya tienes la matrícula en el máster.'],
+      ['Fase 1, antes que la beca', 'Es la fase para personas extranjeras con título extranjero: del 13 al 29 de enero de 2027. Después hay otras dos fases, abiertas también a quienes tienen título español.'],
+      ['Pago a cuenta', 'Quien se matricula en la fase 1 adelanta 400 €, salvo que demuestre que ya tiene una beca para el máster. Si después no debes nada, la universidad devuelve la diferencia.'],
+    ],
+    documents: [
+      'Pasaporte u otro documento oficial de identidad',
+      'Certificado de notas con tu promedio y con la nota mínima y máxima de la escala',
+      'Título universitario que da acceso al máster',
+      'Carta de referencia de tu universidad que mencione este programa, con fecha de los 60 días anteriores a tu solicitud y firmada por una alta autoridad, de preferencia de rectorado o vicerrectorado',
+      'Carta de motivación con tu firma, sobre los másteres que pides',
+      'Currículum, que se completa en la propia plataforma',
+      'Cada archivo en PDF de hasta 2 MB: no aceptan fotos ni documentos hechos con una aplicación del celular',
+      'Si ganas la beca: seguro médico que incluya la repatriación, a tu cargo',
+      'Si ganas la beca: título original o apostillado',
+    ],
+    steps: [
+      ['Busca tu universidad', 'Revisa que esté en la lista de instituciones asociadas de la AUIP y pregunta quién firma allí la carta de referencia.'],
+      ['Preinscríbete en el máster', 'En el portal del Distrito Único Andaluz, con hasta seis másteres en orden de preferencia.'],
+      ['Regístrate en la plataforma de becas', 'El plazo es corto: en 2026 fue del 27 de marzo al 8 de abril.'],
+      ['Elige másteres y envía', 'Hasta seis en orden de preferencia, con un máximo de dos por universidad. Una vez enviada, la solicitud no se puede cambiar.'],
+      ['Mira la lista provisional', 'Si te excluyen por un documento, tienes diez días hábiles para corregirlo.'],
+      ['Espera la resolución', 'En 2026 la propuesta salió el 22 de mayo y la concesión, el 10 de junio. Hay diez días naturales para aceptar.'],
+      ['Matricúlate y viaja', 'Completa la matrícula, tramita la visa y contrata el seguro. El pasaje, las tasas administrativas y el seguro los pagas tú.'],
+    ],
+    after: [
+      ['Primer día de clases', 'Tienes que estar allí cuando empieza el máster. Faltar sin justificación equivale a renunciar a la beca.'],
+      ['Terminar el máster', 'Si no lo apruebas, pueden pedirte que devuelvas la ayuda. La excepción son los créditos del trabajo final y los casos de fuerza mayor.'],
+      ['Avisar de cambios', 'Debes informar a la universidad y a la AUIP si anulas la matrícula o recibes otra ayuda para lo mismo.'],
+    ],
+    local: {
+      CL: [
+        'La AUIP tiene 25 instituciones asociadas en Chile. Busca la tuya en la lista antes de preparar nada.',
+        'Con la fórmula que usa el Distrito Único Andaluz, un 5,5 chileno equivale a 7,5 de 10. La plataforma de becas hace su propio cálculo: pon 4,0 como nota mínima para aprobar y 7,0 como máxima.',
+      ],
+    },
+  },
+  en: {
+    who: [
+      ['Your university', 'You must be a student, graduate or lecturer of a university in Latin America or Portugal that belongs to AUIP. In December 2026 there are members in 19 Latin American countries, Puerto Rico and Portugal.'],
+      ['Nationality', 'The call does not ask for a particular one: what counts is the link with the university and where you live.'],
+      ['Residence', 'Legal and outside Spain. You cannot apply if you live in Spain, even as a Spanish national.'],
+      ['Average grade', 'Between 7.5 and 10 on the Spanish scale. The platform converts it using the pass mark and the top mark of your country.'],
+      ['Degree', 'Already awarded when you apply and valid for entry to a master’s in the country that issued it. It must also be among the preferred degrees that the Distrito Único Andaluz, the joint admission system, publishes for each master’s.'],
+      ['Earlier scholarships', 'You are ruled out if you were ever awarded a scholarship or grant for postgraduate study at a public university in Andalusia, even if you did not use it.'],
+      ['Other funding', 'It cannot be combined with another scholarship or grant for the same studies.'],
+    ],
+    admission: [
+      ['Two separate applications', 'The scholarship does not give you the place. You have to pre-enrol separately through the Distrito Único Andaluz, and the scholarship takes effect only once you are enrolled in the master’s.'],
+      ['Phase 1, before the scholarship', 'This is the phase for foreign nationals with a foreign degree: 13 to 29 January 2027. Two more phases follow, open to holders of Spanish degrees as well.'],
+      ['Payment on account', 'Anyone who enrols in phase 1 pays €400 in advance, unless they can show that they already hold a scholarship for the master’s. If you end up owing nothing, the university refunds the difference.'],
+    ],
+    documents: [
+      'Passport or another official identity document',
+      'Transcript showing your average and the lowest and highest marks of the scale',
+      'University degree that gives access to the master’s',
+      'Reference letter from your university that names this programme, dated within the 60 days before you apply and signed by a senior authority, preferably the rector or a vice-rector',
+      'Signed statement of purpose about the master’s degrees you are applying for',
+      'CV, filled in on the platform itself',
+      'Each file as a PDF of up to 2 MB: photos and documents made with a phone app are not accepted',
+      'If you win: medical insurance that includes repatriation, at your own expense',
+      'If you win: original or apostilled degree certificate',
+    ],
+    steps: [
+      ['Look up your university', 'Check that it is on the AUIP list of member institutions and ask who signs the reference letter there.'],
+      ['Pre-enrol in the master’s', 'On the Distrito Único Andaluz portal, with up to six master’s degrees in order of preference.'],
+      ['Register on the scholarship platform', 'The window is short: in 2026 it ran from 27 March to 8 April.'],
+      ['Choose master’s degrees and submit', 'Up to six in order of preference, with no more than two per university. Once submitted, the application cannot be changed.'],
+      ['Check the provisional list', 'If you are excluded because of a document, you have ten working days to correct it.'],
+      ['Wait for the decision', 'In 2026 the proposal came out on 22 May and the awards on 10 June. You have ten calendar days to accept.'],
+      ['Enrol and travel', 'Complete the enrolment, apply for the visa and take out the insurance. You pay for the flight, the administrative fees and the insurance.'],
+    ],
+    after: [
+      ['First day of classes', 'You have to be there when the master’s starts. Missing it without a justified reason counts as giving up the scholarship.'],
+      ['Finishing the master’s', 'If you do not pass, you may be asked to pay the grant back. The exceptions are the credits of the final dissertation and cases of force majeure.'],
+      ['Reporting changes', 'You must tell the university and AUIP if you cancel your enrolment or receive other funding for the same purpose.'],
+    ],
+    local: {
+      CL: [
+        'AUIP has 25 member institutions in Chile. Look for yours on the list before you prepare anything.',
+        'With the formula used by the Distrito Único Andaluz, a Chilean 5.5 equals 7.5 out of 10. The scholarship platform does its own calculation: enter 4.0 as the pass mark and 7.0 as the top mark.',
+      ],
+    },
+  },
+  ru: {
+    who: [
+      ['Ваш университет', 'Вы учитесь, учились или преподаёте в университете Латинской Америки или Португалии, который входит в AUIP. В декабре 2026 года такие есть в 19 странах Латинской Америки, в Пуэрто-Рико и в Португалии.'],
+      ['Гражданство', 'Определённого гражданства условия не требуют: важны связь с университетом и то, где вы живёте.'],
+      ['Место жительства', 'Законное и за пределами Испании. Если вы живёте в Испании, подать заявку нельзя, даже с испанским гражданством.'],
+      ['Средний балл', 'От 7,5 до 10 по испанской шкале. Платформа пересчитывает его по минимальной проходной и максимальной оценке вашей страны.'],
+      ['Диплом', 'Уже получен на момент подачи и даёт право на магистратуру в стране, где выдан. Он должен быть и в списке приоритетных специальностей, который для каждой программы публикует Distrito Único Andaluz — общая система приёма Андалусии.'],
+      ['Прошлые стипендии', 'Заявку не примут, если вам когда-либо давали стипендию на магистратуру или другую программу после бакалавриата в государственном университете Андалусии, даже если вы ею не воспользовались.'],
+      ['Другая помощь', 'Совмещать с другой стипендией или грантом на ту же учёбу нельзя.'],
+    ],
+    admission: [
+      ['Две отдельные заявки', 'Стипендия не даёт места в магистратуре. Нужно отдельно подать предварительную заявку через Distrito Único Andaluz, а стипендия начинает действовать только после зачисления.'],
+      ['Первый этап — раньше стипендии', 'Это этап для иностранцев с иностранным дипломом: с 13 по 29 января 2027 года. Потом идут ещё два, открытые и для тех, у кого испанский диплом.'],
+      ['Предоплата', 'Кто зачисляется на первом этапе, вносит 400 € вперёд, если не может подтвердить, что уже получил стипендию на магистратуру. Если в итоге вы ничего не должны, университет вернёт разницу.'],
+    ],
+    documents: [
+      'Паспорт или другое официальное удостоверение личности',
+      'Выписка с оценками, где указаны средний балл, минимальная и максимальная оценка шкалы',
+      'Диплом, который даёт право на магистратуру',
+      'Рекомендательное письмо вашего университета с названием этой программы, датированное не раньше чем за 60 дней до подачи; подписывает руководство, лучше всего ректор или проректор',
+      'Мотивационное письмо с вашей подписью о выбранных магистратурах',
+      'Резюме — заполняется прямо на платформе',
+      'Каждый файл в PDF до 2 МБ: фотографии и документы из мобильных приложений не принимают',
+      'Если вы получили стипендию: медицинская страховка с репатриацией за ваш счёт',
+      'Если вы получили стипендию: оригинал диплома или диплом с апостилем',
+    ],
+    steps: [
+      ['Найдите свой университет', 'Проверьте, есть ли он в списке членов AUIP, и узнайте, кто там подписывает рекомендательное письмо.'],
+      ['Подайте заявку в магистратуру', 'На портале Distrito Único Andaluz можно указать до шести программ по порядку предпочтения.'],
+      ['Зарегистрируйтесь на платформе стипендий', 'Приём короткий: в 2026 году он шёл с 27 марта по 8 апреля.'],
+      ['Выберите программы и отправьте заявку', 'До шести по порядку предпочтения, но не больше двух в одном университете. После отправки изменить заявку нельзя.'],
+      ['Проверьте предварительный список', 'Если вас исключили из-за документа, на исправление есть десять рабочих дней.'],
+      ['Дождитесь решения', 'В 2026 году предварительный список победителей вышел 22 мая, а окончательное решение — 10 июня. Принять стипендию нужно за десять календарных дней.'],
+      ['Зачислитесь и поезжайте', 'Завершите зачисление, получите визу и оформите страховку. Перелёт, административные сборы и страховку оплачиваете вы.'],
+    ],
+    after: [
+      ['Первый день занятий', 'К началу магистратуры нужно быть на месте. Неявка без уважительной причины считается отказом от стипендии.'],
+      ['Окончить магистратуру', 'Если вы её не окончите, деньги могут попросить вернуть. Исключения — кредиты за выпускную работу и форс-мажор.'],
+      ['Сообщать об изменениях', 'Предупредите университет и AUIP, если отменяете зачисление или получаете другую помощь на ту же цель.'],
+    ],
+    local: {
+      CL: [
+        'В Чили в AUIP входят 25 учреждений. Найдите в списке своё, прежде чем готовить документы.',
+        'По формуле Distrito Único Andaluz чилийские 5,5 — это 7,5 из 10. Платформа стипендий считает сама: укажите 4,0 как минимальную проходную оценку и 7,0 как максимальную.',
+      ],
+    },
+  },
+};

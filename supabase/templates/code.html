@@ -1,0 +1,18 @@
+{{/* Sign-in code. Paste it into both "Magic link or OTP" and "Confirm sign up" (Authentication → Emails).
+     Subject of both: {{ .Token }} — StudyCompass */}}
+{{ $lang := printf "%v" .Data.lang }}
+<div style="font:16px/1.5 system-ui,sans-serif;color:#000;background:#fff;max-width:36em;margin:0 auto;padding:16px">
+  {{ if eq $lang "ru" }}
+  <p>Ваш код для входа в StudyCompass:</p>
+  <p style="font-size:28px;font-weight:700;letter-spacing:4px">{{ .Token }}</p>
+  <p>Код действует один час и только один раз. Никому его не сообщайте. Если вы его не запрашивали, просто удалите это письмо.</p>
+  {{ else if eq $lang "en" }}
+  <p>Your StudyCompass sign-in code:</p>
+  <p style="font-size:28px;font-weight:700;letter-spacing:4px">{{ .Token }}</p>
+  <p>It works once and for one hour. Do not share it with anyone. If you did not ask for it, just delete this e-mail.</p>
+  {{ else }}
+  <p>Tu código para entrar en StudyCompass:</p>
+  <p style="font-size:28px;font-weight:700;letter-spacing:4px">{{ .Token }}</p>
+  <p>Sirve una sola vez y durante una hora. No lo compartas con nadie. Si no lo pediste, borra este correo.</p>
+  {{ end }}
+</div>

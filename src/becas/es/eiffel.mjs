@@ -34,7 +34,7 @@ export default {
         ['Áreas', 'Biología y salud, transición ecológica, matemáticas y digital, ingeniería, historia, lengua y civilización francesa, derecho y ciencia política, y economía y gestión.'],
       ],
     },
-    '**Una sola institución.** Si dos te presentan, se rechaza la candidatura. Y si Campus France no te elige, no puedes volver a postular al mismo nivel, ni siquiera con otra universidad o en otra área. Conviene presentarse cuando el expediente esté realmente listo.',
+    '**Una sola institución.** Si dos te presentan, se rechaza la candidatura. Y si Campus France no te elige, no puedes volver a postular al mismo nivel, ni siquiera con otra universidad o en otra área, salvo que hayas quedado en la lista de reserva. Conviene presentarse cuando el expediente esté realmente listo.',
   ],
   covers: [
     {
@@ -105,7 +105,7 @@ export default {
     },
   ],
   faq: [
-    { q: '¿Qué requisitos tiene la beca Eiffel?', a: ['No ser francés, tener hasta 29 años para magíster o 35 para doctorado, y que una sola institución francesa te presente. Tampoco puedes haber sido rechazado antes en el mismo nivel.'] },
+    { q: '¿Qué requisitos tiene la beca Eiffel?', a: ['No ser francés, tener hasta 29 años para magíster o 35 para doctorado, y que una sola institución francesa te presente. Tampoco puedes haber sido rechazado antes en el mismo nivel, salvo que hayas quedado en la lista de reserva.'] },
     { q: '¿Todavía puedo postular a la beca Eiffel 2027?', a: ['En la práctica, no. El 6 de enero vence el plazo de las instituciones, y los plazos internos que encontramos terminaron el 11 de diciembre. La próxima debería abrir en octubre de 2027.'] },
     { q: '¿La beca Eiffel paga el arancel?', a: ['No, pero en una institución pública quedas exento de los derechos de inscripción por ser becario del gobierno francés. En una privada los pagas, salvo que la escuela te exima.'] },
     { q: '¿Cómo funciona para el doctorado?', a: ['Son 2.000 € al mes. Lo habitual es una estadía de 12 o 18 meses con cotutela o codirección entre una universidad francesa y otra extranjera. También hay becas de 36 meses para hacer todo el doctorado en Francia, en número limitado.'] },

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regenerates the raster images in src/static (social card and PNG icons).
+// Regenerates the raster images in src/static (a social card per language and the PNG icons).
 // Development-only: needs Playwright with Chromium available on this machine.
 // The output is committed, so Cloudflare never runs this script.
 //   npm run build && node scripts/make-images.mjs
@@ -9,6 +9,8 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { locales } from '../src/i18n/index.mjs';
+import { ogImage } from '../src/page.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 
@@ -16,8 +18,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const out = join(root, 'src', 'static');
 
-const card = `<!doctype html>
-<html lang="es">
+const card = (t) => `<!doctype html>
+<html lang="${t.htmlLang}">
 <head>
   <meta charset="utf-8">
   <style>
@@ -28,20 +30,22 @@ const card = `<!doctype html>
   </style>
 </head>
 <body>
-  <h1>Becas y grants internacionales para postular desde Chile</h1>
+  <h1>${t.h1}</h1>
   <p>studycompass.cl</p>
 </body>
 </html>`;
 
 const tmp = join(dist, '_og.html');
-await writeFile(tmp, card);
 
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-  await page.goto(pathToFileURL(tmp).href);
-  await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: join(out, 'og.jpg'), type: 'jpeg', quality: 86 });
+  for (const t of locales) {
+    await writeFile(tmp, card(t));
+    await page.goto(pathToFileURL(tmp).href);
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: join(out, ogImage(t)), type: 'jpeg', quality: 86 });
+  }
 
   const icon = await readFile(join(out, 'favicon.svg'), 'utf8');
   const icons = [
@@ -62,4 +66,4 @@ try {
   await rm(tmp, { force: true });
 }
 
-console.log('Wrote og.jpg and icons to src/static/');
+console.log('Wrote the social cards and icons to src/static/');

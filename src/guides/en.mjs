@@ -69,7 +69,7 @@ export default {
         body: [
           {
             list: [
-              ['Full scholarships', 'They cover tuition and living costs. The [catalogue](catalogue?funding=completa) lists the ones open to applicants from Chile, with the months each call is usually open.'],
+              ['Full scholarships', 'They cover tuition and living costs. The [catalogue](catalogue?funding=completa) lists the ones that do, with the countries each one accepts and the months its call is usually open.'],
               ['Public universities without tuition', 'You only pay your living costs. See [where to study for free](guide:free).'],
               ['The university’s own scholarships', 'Tuition reductions and merit awards you request when you apply. They are explained in [university scholarships](guide:scholarships).'],
               ['A salaried PhD', 'In much of Europe a PhD is an employment contract, and in the United States it usually comes with a tuition waiver and a stipend.'],
@@ -333,7 +333,7 @@ export default {
         id: 'scholarships',
         title: 'Full scholarships: tuition and living costs',
         body: [
-          'A full scholarship covers tuition and pays an allowance to live on; many add flights, insurance and the visa. These are the ones in the StudyCompass catalogue, which lists programmes open to applicants from Chile. Most of them also accept other nationalities: check the list of countries on each official site.',
+          'A full scholarship covers tuition and pays an allowance to live on; many add flights, insurance and the visa. These are the ones in the StudyCompass catalogue; the entry of each one says which countries can apply.',
           { programs: 'full' },
           'To build a competitive application, follow the guide on [how to get a scholarship](guide:how-to-scholarship).',
         ],
@@ -343,7 +343,7 @@ export default {
         title: 'A PhD with a salary or funding',
         body: [
           'In Germany, the Netherlands, the Nordic countries and Switzerland, many doctoral candidates hold an employment contract with the university or a research institute. In the United States, PhD programmes usually include a tuition waiver and a stipend in exchange for teaching or research assistantships.',
-          'These positions are advertised as job vacancies on each university’s site. If you prefer a scholarship, the catalogue gathers [PhD scholarships](catalogue?level=doctorado) open to Chile, including Becas Chile, DAAD and the Swiss Government Excellence Scholarships.',
+          'These positions are advertised as job vacancies on each university’s site. If you prefer a scholarship, the catalogue gathers [PhD scholarships](catalogue?level=doctorado), including DAAD and the Swiss Government Excellence Scholarships.',
         ],
       },
       {
@@ -419,7 +419,7 @@ export default {
           {
             list: [
               ['Governments of the destination country', 'They want to attract talent and build ties with other countries. These scholarships are usually full and are handled online or through the embassy: Chevening (United Kingdom), DAAD (Germany), MEXT (Japan), the Global Korea Scholarship, Türkiye Bursları, Stipendium Hungaricum or the Chinese Government Scholarship.'],
-              ['Your own country', 'Many states fund their citizens’ studies abroad. In Chile, Becas Chile, run by ANID, funds PhDs at universities in any country in exchange for returning afterwards.'],
+              ['Your own country', 'Many states fund their citizens’ studies abroad. In Chile, for example, Becas Chile, run by ANID, funds PhDs at universities in any country in exchange for returning afterwards.'],
               ['The universities themselves', 'They have flagship awards, such as Gates Cambridge, Knight-Hennessy at Stanford or Lester B. Pearson at Toronto, as well as tuition reductions and merit scholarships granted when you apply for the degree.'],
               ['International organisations', 'The European Commission funds Erasmus Mundus and the Marie Skłodowska-Curie Actions; the OAS awards scholarships for study in another member state.'],
               ['Foundations', 'Fundación Carolina (Spain), The Rotary Foundation or the Alexander von Humboldt Foundation, each with a focus of its own.'],
@@ -474,9 +474,9 @@ export default {
             list: [
               ['At the university you are applying to', 'Look for the “Scholarships”, “Funding” or “Financial aid” section. Many in-house awards do not appear in any other search tool.'],
               ['On each country’s official portal', 'For example, the [DAAD scholarship database](https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/) for Germany or Campus France for France.'],
-              ['At your own country’s agencies', 'In Chile, [AGCID](https://www.agcid.gob.cl/), the Chilean international cooperation agency, publishes other governments’ scholarships for Chileans, and ANID runs Becas Chile.'],
+              ['At your own country’s agencies', 'International cooperation and science agencies often publish other governments’ scholarships. In Chile, for example, these are [AGCID](https://www.agcid.gob.cl/) and ANID, which runs Becas Chile.'],
               ['At the embassy of the destination country', 'Several government scholarships, such as Korea’s GKS or the Chinese Government Scholarship, are handled there. For MEXT, you hand in the papers at AGCID and sit the exams at the embassy.'],
-              ['In the StudyCompass catalogue', 'It gathers [scholarships open to applicants from Chile](catalogue), with coverage, calendar and a link to the official source.'],
+              ['In the StudyCompass catalogue', 'It gathers [scholarships and grants for people from all over the world](catalogue): choose your country and education and see only the ones that suit you, with coverage, calendar, requirements and a link to the official source.'],
             ],
           },
         ],
@@ -705,7 +705,7 @@ export default {
             table: {
               head: ['Programme', 'Who it is for', 'What it covers', 'When to apply'],
               rows: [
-                ['Mitacs Globalink Research Internship (Canada)', 'Undergraduates at partner universities; in Chile, the ones listed on the Mitacs site.', '12 weeks, with contributions towards flights, housing and food.', 'Usually opens between August and September.'],
+                ['Mitacs Globalink Research Internship (Canada)', 'Undergraduates at partner universities, listed on the Mitacs site.', '12 weeks, with contributions towards flights, housing and food.', 'Usually opens between August and September.'],
                 ['CERN Summer Student Programme (Switzerland)', 'Bachelor’s or master’s students of physics, engineering, computing or mathematics with at least three years completed. All nationalities.', 'Eight to 13 weeks, with CHF 94 a day, health insurance and help with travel.', 'Closes in January (21 January for 2027).'],
                 ['Summer@EPFL (Switzerland)', 'Bachelor’s students from the second year, or master’s students, in computer science, telecommunications or electrical engineering.', 'Two to three months, with CHF 1,800 a month and travel costs.', 'Closes on the Sunday closest to 1 December.'],
                 ['OIST Research Internship (Japan)', 'Students in the last two years of a bachelor’s degree, master’s students or graduates.', 'Four to six months, with a flight, housing and JPY 2,400 per working day. Applying costs JPY 5,000.', 'Two calls: 15 April and 15 October.'],
@@ -724,7 +724,7 @@ export default {
         title: 'Exchange through your own university',
         body: [
           'The simplest route is often at your own university. The international office manages bilateral agreements that let you spend a semester abroad, as a rule without paying tuition at the host university.',
-          'Ask about **Erasmus+** too: its International Credit Mobility strand funds stays of two to twelve months in Europe for students of partner universities outside the European Union, Chilean ones included. You apply at your own university.',
+          'Ask about **Erasmus+** too: its International Credit Mobility strand funds stays of two to twelve months in Europe for students of partner universities outside the European Union. You apply at your own university.',
           'Canada also offers [ELAP](catalogue?level=intercambio), which funds exchanges of one term, or up to six months for postgraduates, and is arranged between the two universities.',
         ],
       },
@@ -768,9 +768,9 @@ export default {
         ],
       },
       {
-        q: 'Can I do an internship abroad if I study in Chile?',
+        q: 'Can I do an internship abroad if I study in Latin America?',
         a: [
-          'Yes. Programmes such as the CERN Summer Student Programme, OIST or KAUST accept students from any country, and Mitacs Globalink and ELAP work with Chilean universities.',
+          'Yes. Programmes such as the CERN Summer Student Programme, OIST or KAUST accept students from any country, and Mitacs Globalink and ELAP work with Latin American universities.',
         ],
       },
       {

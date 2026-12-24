@@ -1,0 +1,151 @@
+// Erasmus Mundus Joint Masters. Format: src/requirements/index.mjs.
+
+export default {
+  checked: '2026-12-24',
+  sources: [
+    ['European Commission: Erasmus Mundus Joint Masters for students', 'https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters'],
+    ['EACEA: Erasmus Mundus catalogue', 'https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en'],
+    ['Erasmus+ Programme Guide 2027: Erasmus Mundus action', 'https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action'],
+  ],
+  es: {
+    who: [
+      ['Nacionalidad', 'Cualquiera. Cada máster puede dar como máximo el 10 % de sus becas a personas de una misma nacionalidad.'],
+      ['Título', 'Pregrado o equivalente. También puedes postular en el último año si te titulas antes de que empiece el máster.'],
+      ['Edad', 'La Unión Europea no fija un límite.'],
+      ['Idioma', 'Cada máster define el suyo. Muchos piden inglés entre B2 y C1.'],
+      ['Movilidad', 'Estudias en al menos dos países distintos del país donde vives al matricularte.'],
+      ['Dedicación', 'La beca es solo para estudiar a tiempo completo.'],
+      ['Becas anteriores', 'Si ya tuviste una beca de un máster conjunto Erasmus Mundus, no puedes recibir otra.'],
+      ['Becas por región', 'Algunos másteres tienen becas adicionales para ciertas regiones, como África subsahariana, América Latina, Asia, Balcanes Occidentales o el sur del Mediterráneo.'],
+    ],
+    admission: [
+      ['Postulación', 'Va directo al consorcio de cada máster, que fija sus requisitos y hace la selección. No postulas a la Unión Europea.'],
+      ['Costos', 'Los másteres con financiamiento vigente no pueden cobrar por postular. Con la beca tampoco pagas arancel ni otros costos obligatorios.'],
+      ['Másteres sin becas', 'Algunos programas del catálogo ya no ofrecen becas. Confírmalo en su sitio antes de preparar documentos.'],
+    ],
+    documents: [
+      'Pasaporte',
+      'Título de pregrado o certificado de que cursas el último año',
+      'Certificado de notas',
+      'Certificado de idioma',
+      'Currículum, a menudo en formato Europass',
+      'Carta de motivación',
+      'Dos cartas de recomendación, en la mayoría de los casos',
+      'Traducciones en la forma que pida cada máster',
+      'Material extra si el máster lo exige, como un video o un proyecto',
+    ],
+    steps: [
+      ['Busca en el catálogo', 'Reúne unos 200 proyectos. Filtra por área y anota los que te sirven.'],
+      ['Lee el sitio de cada máster', 'Confirma que da becas para la próxima generación, qué documentos pide y cuándo cierra.'],
+      ['Adelanta lo lento', 'El examen de idioma, las cartas de recomendación y las traducciones pueden tomar semanas.'],
+      ['Postula en el sitio del máster', 'En la mayoría de los casos, entre octubre y enero, para empezar al año académico siguiente.'],
+      ['Espera la selección', 'Cada consorcio publica sus resultados en sus propias fechas.'],
+      ['Firma el acuerdo del estudiante', 'Lo firman tú y el consorcio al matricularte, y fija los derechos y obligaciones de ambos.'],
+    ],
+    after: [
+      ['Movilidad obligatoria', 'Tienes que cursar los períodos de estudio en los países previstos por el máster.'],
+      ['Otras becas', 'La beca no se combina con otro financiamiento de la Unión Europea.'],
+    ],
+    local: {
+      CL: [
+        ['Sin trámite en Chile', 'No interviene ninguna institución chilena y tu universidad no necesita convenio.'],
+        ['Documentos en español', 'Algunos másteres los aceptan y otros piden traducción oficial. La apostilla del Mineduc es gratuita y puede tardar hasta 10 días hábiles.'],
+        ['Hora de cierre', 'Los plazos suelen estar en hora de Europa central. En verano, Chile está 4 horas atrás.'],
+      ],
+    },
+  },
+  en: {
+    who: [
+      ['Nationality', 'Any. Each master’s can give no more than 10% of its scholarships to people of the same nationality.'],
+      ['Degree', 'A bachelor’s or equivalent. You can also apply in your final year if you graduate before the master’s starts.'],
+      ['Age', 'The European Union sets no limit.'],
+      ['Language', 'Each master’s sets its own. Many ask for English between B2 and C1.'],
+      ['Mobility', 'You study in at least two countries other than the one you live in when you enrol.'],
+      ['Commitment', 'The scholarship is for full-time study only.'],
+      ['Previous scholarships', 'If you have already had an Erasmus Mundus joint master’s scholarship, you cannot get another.'],
+      ['Regional scholarships', 'Some master’s have extra scholarships for certain regions, such as Sub-Saharan Africa, Latin America, Asia, the Western Balkans or the southern Mediterranean.'],
+    ],
+    admission: [
+      ['Application', 'It goes straight to the consortium that runs each master’s, which sets the requirements and makes the selection. You do not apply to the European Union.'],
+      ['Costs', 'Master’s with current funding cannot charge you to apply. With the scholarship you pay no tuition or other mandatory costs either.'],
+      ['Master’s without scholarships', 'Some programmes in the catalogue no longer offer them. Check on the programme’s site before you prepare any documents.'],
+    ],
+    documents: [
+      'Passport',
+      'Bachelor’s degree certificate, or proof that you are in your final year',
+      'Transcript of records',
+      'Language certificate',
+      'CV, often in Europass format',
+      'Letter of motivation',
+      'Two letters of recommendation, in most cases',
+      'Translations in whatever form each master’s asks for',
+      'Extra material if the master’s requires it, such as a video or a project',
+    ],
+    steps: [
+      ['Search the catalogue', 'It lists about 200 projects. Filter by field and note the ones that suit you.'],
+      ['Read each master’s site', 'Check that it has scholarships for the next intake, which documents it wants and when it closes.'],
+      ['Start the slow things early', 'The language test, the letters of recommendation and the translations can take weeks.'],
+      ['Apply on the master’s site', 'In most cases between October and January, to start in the following academic year.'],
+      ['Wait for the selection', 'Each consortium publishes its results on its own dates.'],
+      ['Sign the student agreement', 'You and the consortium sign it when you enrol, and it sets out the rights and duties of both sides.'],
+    ],
+    after: [
+      ['Compulsory mobility', 'You have to complete the study periods in the countries the master’s sets.'],
+      ['Other scholarships', 'The scholarship cannot be combined with other European Union funding.'],
+    ],
+    local: {
+      CL: [
+        ['No procedure in Chile', 'No Chilean institution is involved and your university does not need an agreement.'],
+        ['Documents in Spanish', 'Some master’s accept them and others want an official translation. The Mineduc apostille is free and can take up to 10 working days.'],
+        ['Closing time', 'Deadlines are usually in Central European time. In the southern summer, Chile is 4 hours behind.'],
+      ],
+    },
+  },
+  ru: {
+    who: [
+      ['Гражданство', 'Любое. Каждая программа может отдать гражданам одной страны не больше 10 % своих стипендий.'],
+      ['Диплом', 'Бакалавриат или равнозначное образование. Можно подать заявку и на последнем курсе, если вы получите диплом до начала магистратуры.'],
+      ['Возраст', 'Европейский союз не устанавливает ограничений.'],
+      ['Язык', 'Требования у каждой программы свои. Многие просят английский на уровне от B2 до C1.'],
+      ['Мобильность', 'Вы учитесь минимум в двух странах, и обе — не та, где вы живёте на момент зачисления.'],
+      ['Формат', 'Стипендию дают только на очное обучение на полный день.'],
+      ['Прошлые стипендии', 'Если вы уже получали стипендию совместной магистратуры Erasmus Mundus, вторую получить нельзя.'],
+      ['Стипендии для регионов', 'У некоторых программ есть дополнительные стипендии для отдельных регионов: Африки южнее Сахары, Латинской Америки, Азии, Западных Балкан, юга Средиземноморья и других.'],
+    ],
+    admission: [
+      ['Заявка', 'Она идёт напрямую в консорциум конкретной магистратуры: он устанавливает требования и проводит отбор. В Европейский союз подавать ничего не нужно.'],
+      ['Расходы', 'Программы с действующим финансированием не могут брать плату за подачу. Со стипендией вы не платите и за обучение, и за другие обязательные расходы.'],
+      ['Программы без стипендий', 'Некоторые программы из каталога стипендий больше не дают. Проверьте это на сайте программы, прежде чем готовить документы.'],
+    ],
+    documents: [
+      'Паспорт',
+      'Диплом бакалавра или справка о том, что вы учитесь на последнем курсе',
+      'Выписка с оценками',
+      'Языковой сертификат',
+      'Резюме, часто в формате Europass',
+      'Мотивационное письмо',
+      'Два рекомендательных письма — в большинстве случаев',
+      'Переводы в том виде, который требует программа',
+      'Дополнительные материалы, если программа их просит: например, видео или проект',
+    ],
+    steps: [
+      ['Посмотрите каталог', 'В нём около 200 проектов. Отфильтруйте их по области и отметьте подходящие.'],
+      ['Изучите сайт каждой программы', 'Проверьте, есть ли стипендии для следующего набора, какие нужны документы и когда дедлайн.'],
+      ['Начните с того, что занимает время', 'Языковой экзамен, рекомендации и переводы могут занять несколько недель.'],
+      ['Подайте заявку на сайте программы', 'Чаще всего — с октября по январь, чтобы начать учёбу в следующем учебном году.'],
+      ['Дождитесь отбора', 'Каждый консорциум публикует результаты в свои сроки.'],
+      ['Подпишите студенческое соглашение', 'Вы и консорциум подписываете его при зачислении: в нём описаны права и обязанности обеих сторон.'],
+    ],
+    after: [
+      ['Обязательная мобильность', 'Нужно пройти учебные периоды в тех странах, которые предусмотрены программой.'],
+      ['Другие стипендии', 'Стипендию нельзя совмещать с другим финансированием Европейского союза.'],
+    ],
+    local: {
+      CL: [
+        ['В Чили ничего оформлять не нужно', 'Чилийские организации в отборе не участвуют, и вашему университету не нужно соглашение.'],
+        ['Документы на испанском', 'Одни программы их принимают, другие просят официальный перевод. Апостиль Mineduc бесплатный и может занять до 10 рабочих дней.'],
+        ['Время дедлайна', 'Обычно указано центральноевропейское время. Во время чилийского лета Чили отстаёт на 4 часа.'],
+      ],
+    },
+  },
+};

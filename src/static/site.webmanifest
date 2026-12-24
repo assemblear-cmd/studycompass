@@ -1,8 +1,8 @@
 {
   "name": "StudyCompass",
   "short_name": "StudyCompass",
-  "description": "Becas y grants internacionales para postular desde Chile.",
-  "lang": "es-CL",
+  "description": "Becas y grants para estudiar en el extranjero, vivas donde vivas.",
+  "lang": "es",
   "start_url": "/",
   "display": "browser",
   "background_color": "#ffffff",
