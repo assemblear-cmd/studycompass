@@ -15,3 +15,16 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Not pages: the data of the reminder e-mails and the text files of the summaries.
+/programs.json
+  X-Robots-Tag: noindex
+
+/resumen/*.txt
+  X-Robots-Tag: noindex
+
+/en/summary/*.txt
+  X-Robots-Tag: noindex
+
+/ru/summary/*.txt
+  X-Robots-Tag: noindex

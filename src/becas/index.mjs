@@ -1,7 +1,8 @@
 // Scholarship pages (/becas/{id}/), hubs (/becas/nivel/magister/ …) and the full list (/becas/).
 // The catalogue itself stays in src/data/programs.mjs; this folder holds what the pages add to it.
 //
-// Every language is a folder (es/ for now) that exports { root, ui, programs, hubs }. A programme or
+// Every language is a folder (es/ for now) that exports { root, country, ui, programs, hubs }; `country` is the
+// one its pages are written for (es/: applying from Chile). A programme or
 // a hub gets a page in a language as soon as its text is there; until then the site links to the
 // official page instead, and the language switcher leads to the home page of that language.
 //
@@ -56,6 +57,13 @@ export const reservedIds = ['nivel', 'cobertura', 'destino'];
 
 /** The scholarship section of a language: { root, ui, programs, hubs }, or undefined when it has none. */
 export const becasFor = (t) => byLocale[t.code];
+
+/** The step-by-step page about applying from one country, or undefined: { path, label }. */
+export function localGuide(id, code, t) {
+  const section = becasFor(t);
+  const path = programPath(id, t);
+  return path && section.country === code ? { path, label: section.ui.localGuide } : undefined;
+}
 
 /** Address of a programme's own page, or '' when it has none in this language. */
 export function programPath(id, t) {

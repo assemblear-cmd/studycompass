@@ -24,6 +24,7 @@
 //   catalogue    the catalogue, optionally filtered: catalogue?level=magister&funding=completa
 //   beca:<id>    the page of a programme  hub:<id>, becas  a scholarship hub, the full list
 //                (only in languages that have them, see src/becas/index.mjs)
+//   summary:<id>  the requirements of a programme               account, privacy   those pages
 //   prep, faq    the checklist and the questions on the home page
 //   https://…    an external page (opens in a new tab)
 
@@ -31,6 +32,8 @@ import es from './es.mjs';
 import en from './en.mjs';
 import ru from './ru.mjs';
 import { becasFor, hubPath, programPath } from '../becas/index.mjs';
+import { programs } from '../data/programs.mjs';
+import { accountPath, privacyPath, summaryPath } from '../paths.mjs';
 
 /** Order of the guides in menus. */
 export const guideIds = ['study-abroad', 'admission', 'free', 'scholarships', 'how-to-scholarship', 'internships'];
@@ -76,6 +79,9 @@ export function resolveLink(target, t) {
   if (target === 'guides') return { href: `${t.home}#guias` };
   const becas = target === 'becas' ? becasFor(t)?.root : target.startsWith('beca:') ? programPath(target.slice(5), t) : target.startsWith('hub:') ? hubPath(target.slice(4), t) : '';
   if (becas) return { href: becas };
+  if (target === 'account') return { href: accountPath(t) };
+  if (target === 'privacy') return { href: privacyPath(t) };
+  if (target.startsWith('summary:') && programs.some((p) => p.id === target.slice(8))) return { href: summaryPath(target.slice(8), t) };
   if (target.startsWith('guide:')) return { href: guideFor(t, target.slice(6)).path };
   if (target === 'catalogue' || target.startsWith('catalogue?')) {
     const query = target.slice('catalogue?'.length);

@@ -154,14 +154,22 @@ test('every page has one h1, a canonical address, hreflang links and valid struc
   const { becasFor } = await import('../src/becas/index.mjs');
   const { becasIndexPage, hubPage, programPage } = await import('../src/becas/pages.mjs');
   const es = becasFor(locales[0]);
-  assert.equal(groups.filter((g) => g.paths.length === locales.length).length, 2 + guideIds.length);
-  assert.equal(groups.length, 2 + guideIds.length + 1 + Object.keys(es.programs).length + Object.keys(es.hubs).length);
+  // A summary is listed in the languages without a full scholarship page of the same programme.
+  const { accountPath, privacyPath, summaryIndexed, summaryPath } = await import('../src/paths.mjs');
+  const { summaryPage } = await import('../src/summary/pages.mjs');
+  const full = Object.keys(es.programs);
+  assert.equal(groups.filter((g) => g.paths.length === locales.length).length, 2 + guideIds.length + programs.length - full.length);
+  assert.equal(groups.length, 2 + guideIds.length + 1 + full.length + Object.keys(es.hubs).length + programs.length);
   const addresses = groups.flatMap((g) => g.paths.map((p) => p.path));
   assert.equal(new Set(addresses).size, addresses.length, 'every address is unique');
-  const known = new Set(addresses);
+  for (const t of locales) {
+    for (const path of [accountPath(t), privacyPath(t)]) assert.ok(!addresses.includes(path), `${path} is not for search engines`);
+    for (const { id } of programs) assert.equal(addresses.includes(summaryPath(id, t)), summaryIndexed(id, t), summaryPath(id, t));
+  }
+  const known = new Set([...addresses, ...locales.flatMap((t) => [accountPath(t), privacyPath(t), ...programs.map((p) => summaryPath(p.id, t))])]);
 
   const render = { home: indexPage, open: openPage, becas: becasIndexPage };
-  const byPrefix = { guide: guidePage, beca: programPage, hub: hubPage };
+  const byPrefix = { guide: guidePage, beca: programPage, hub: hubPage, summary: summaryPage };
   const titles = new Set();
   for (const group of groups) {
     assert.match(group.lastmod, /^\d{4}-\d{2}-\d{2}$/);
@@ -208,7 +216,7 @@ test('every page has one h1, a canonical address, hreflang links and valid struc
         assert.ok(types.includes('ItemList') && types.includes('BreadcrumbList'), `${where}: ${types}`);
       }
       // Every internal link leads to a page that exists.
-      for (const [, href] of page.matchAll(/<a [^>]*href="(\/[^"#?]*)[^"]*"/g)) assert.ok(known.has(href), `${where}: link to ${href}`);
+      for (const [, href] of page.matchAll(/<a (?![^>]*download)[^>]*href="(\/[^"#?]*)[^"]*"/g)) assert.ok(known.has(href), `${where}: link to ${href}`);
       // External links never get access to this window.
       for (const [tag] of page.matchAll(/<a [^>]*href="https?:[^>]*>/g)) {
         assert.ok(tag.includes('href="https://') && tag.includes('rel="noopener noreferrer"'), `${where}: ${tag}`);
@@ -305,7 +313,7 @@ test('scholarship pages show every section and an official link that analytics c
     // src/analytics.js counts clicks on .card__link inside [data-card]: here the whole article is the card.
     const article = page.slice(page.indexOf(`<article data-card data-id="${id}" data-country="${p.dest}">`), page.indexOf('</article>'));
     assert.ok(article.startsWith('<article'), `${id}: data-card`);
-    assert.equal([...article.matchAll(/<a class="card__link"[^>]*href="([^"]*)"/g)].filter(([, href]) => href === esc(p.url)).length, 2, `${id}: official link in the facts and in the steps`);
+    assert.equal([...article.matchAll(/<a class="card__link"[^>]*href="([^"]*)"/g)].filter(([, href]) => href === esc(p.local?.CL?.url ?? p.url)).length, 2, `${id}: official link in the facts and in the steps`);
     for (const other of texts.related) assert.ok(page.includes(`href="/becas/${other}/"`), `${id}: related ${other}`);
   }
 });
@@ -315,7 +323,8 @@ test('hubs and the full list link to every programme they name', async () => {
   const { becasIndexPage, hubPage } = await import('../src/becas/pages.mjs');
   const data = await pageData();
   const [es] = locales;
-  const linked = (page, p) => page.includes(`href="${programPath(p.id, es) || esc(p.url)}"`);
+  const { summaryPath } = await import('../src/paths.mjs');
+  const linked = (page, p) => page.includes(`href="${programPath(p.id, es) || summaryPath(p.id, es)}"`);
   for (const id of hubIds) {
     const page = String(hubPage(data, testAssets, es, id));
     const members = programs.filter(hubSets[id].filter);

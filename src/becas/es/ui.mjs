@@ -4,6 +4,7 @@ export default {
   indexLabel: 'Todas las becas',
   hubsLabel: 'Becas por nivel, cobertura y destino',
   crumb: 'Becas',
+  localGuide: 'Guía paso a paso para postular desde Chile',
 
   // Full list, /becas/
   indexTitle: 'Becas para estudiar en el extranjero: lista completa',

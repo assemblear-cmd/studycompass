@@ -1,0 +1,136 @@
+// Mitacs Globalink Research Internship. Format: src/requirements/index.mjs.
+
+export default {
+  checked: '2026-12-24',
+  sources: [
+    ['Mitacs: Globalink Research Internship for students', 'https://www.mitacs.ca/our-programs/globalink-research-internship-students/'],
+    ['Mitacs: eligible universities for 2027', 'https://www.mitacs.ca/gri-2027-eligible-universities/'],
+    ['Fulbright Canada: Mitacs Globalink for US students', 'https://www.fulbright.ca/programs/undergraduate-students/fulbright-canada-mitacs-globalink-program'],
+  ],
+  es: {
+    who: [
+      ['Universidad', 'Estudiar en una universidad de la lista oficial de Mitacs, en uno de los países socios. Si la tuya no está, no puedes postular.'],
+      ['Nacionalidad', 'Depende del país: algunos socios, como Brasil, China o México, también exigen su ciudadanía.'],
+      ['Nivel', 'Pregrado de jornada completa, o programa que une pregrado y máster. No es para estudiantes de posgrado.'],
+      ['Avance en la carrera', 'Estar al menos en segundo año y tener entre uno y tres semestres pendientes en el otoño canadiense de 2027. El detalle varía según el país.'],
+      ['Notas', 'Un promedio mínimo que fija cada país, entre el 60 % y el 90 % para 2027.'],
+      ['Idioma', 'Inglés o francés fluido, según el proyecto. Algunos países piden un examen o certificado.'],
+      ['Edad y disponibilidad', 'Tener 18 años o más y 12 semanas seguidas libres entre el 1 de mayo y el 31 de octubre.'],
+      ['Exclusiones', 'No puedes repetir si ya hiciste esta pasantía. En algunos países solo se aceptan ciertas carreras.'],
+    ],
+    admission: [
+      'No hay una admisión aparte a la universidad canadiense: eliges proyectos del catálogo de Mitacs y el profesor a cargo te selecciona.',
+      'Debes elegir al menos tres proyectos en al menos tres provincias distintas.',
+      'En algunos países, tu universidad o la entidad socia tiene que nominarte antes.',
+    ],
+    documents: [
+      'Formulario en línea en la plataforma de Mitacs',
+      'Currículum',
+      ['Certificado oficial de notas', 'En inglés o francés, o el original con traducción notarial.'],
+      ['Al menos una carta de recomendación firmada y con membrete', 'De un profesor que te haya supervisado. No se acepta la de personal administrativo.'],
+      'Certificado de idioma, si tu país lo exige',
+      ['Pasaporte', 'Si te seleccionan para 2027, con vigencia al menos hasta enero de 2028.'],
+    ],
+    steps: [
+      'Comprueba que tu universidad está en la lista y lee las reglas de tu país.',
+      'Pregunta en tu oficina internacional si hay una nominación o un plazo interno: suele ser anterior al de Mitacs.',
+      'Regístrate en la plataforma, sube los documentos y elige los proyectos. La última convocatoria fue del 5 de agosto al 16 de septiembre de 2026.',
+      'Revisa que tu postulación figure como «Complete» antes del cierre: no hay botón de envío.',
+      'Responde si un profesor te pide una entrevista. Las confirmaciones llegan entre mediados de diciembre y mediados de febrero.',
+      'Tramita la entrada a Canadá y haz la pasantía: 12 semanas, 40 horas semanales, con inicio entre mayo y julio.',
+    ],
+    after: [],
+    local: {
+      CL: [
+        ['Universidades en 2027', 'Pontificia Universidad Católica de Chile, Católica del Maule, Católica del Norte, de La Frontera, de O’Higgins y Diego Portales. No hace falta tener nacionalidad chilena.'],
+        ['Notas', 'Un mínimo de 67 %, que equivale a un promedio cercano a 5,0 en la escala de 1 a 7.'],
+        ['Inglés', 'Nivel B2, con TOEFL o un certificado de tu universidad.'],
+        ['Plazo interno', 'Cada universidad fija el suyo. En 2026, la Diego Portales cerró el 28 de agosto y la de La Frontera, el 7 de septiembre.'],
+      ],
+    },
+  },
+  en: {
+    who: [
+      ['University', 'You study at a university on the official Mitacs list, in one of the partner countries. If yours is not there, you cannot apply.'],
+      ['Nationality', 'It depends on the country: some partners, such as Brazil, China or Mexico, also require their own citizenship.'],
+      ['Level', 'A full-time undergraduate degree, or a combined bachelor’s and master’s. It is not for postgraduate students.'],
+      ['Progress in your degree', 'You are at least in your second year and will have one to three semesters left as of autumn 2027. The details vary by country.'],
+      ['Grades', 'A minimum average set for each country, between 60% and 90% for 2027.'],
+      ['Language', 'Fluent English or French, depending on the project. Some countries ask for a test or certificate.'],
+      ['Age and availability', 'You are 18 or over and free for 12 consecutive weeks between 1 May and 31 October.'],
+      ['Exclusions', 'You cannot repeat the internship if you have already done it. In some countries only certain fields are accepted.'],
+    ],
+    admission: [
+      'There is no separate admission to the Canadian university: you choose projects from the Mitacs catalogue and the professor in charge selects you.',
+      'You must choose at least three projects in at least three different provinces.',
+      'In some countries your university or the partner organisation has to nominate you first.',
+    ],
+    documents: [
+      'Online form on the Mitacs platform',
+      'CV',
+      ['Official transcript', 'In English or French, or the original with a notarised translation.'],
+      ['At least one signed recommendation letter on letterhead', 'From a professor who has supervised you. Letters from administrative staff are not accepted.'],
+      'Language certificate, if your country requires it',
+      ['Passport', 'If you are selected for 2027, valid until at least January 2028.'],
+    ],
+    steps: [
+      'Check that your university is on the list and read the rules for your country.',
+      'Ask your international office about any nomination or internal deadline: it usually falls before the Mitacs one.',
+      'Register on the platform, upload your documents and choose your projects. The last call ran from 5 August to 16 September 2026.',
+      'Make sure your application shows as “Complete” before the deadline: there is no submit button.',
+      'Reply if a professor asks for an interview. Confirmations arrive between mid-December and mid-February.',
+      'Arrange your entry to Canada and do the internship: 12 weeks at 40 hours a week, starting between May and July.',
+    ],
+    after: [],
+    local: {
+      CL: [
+        ['Universities in 2027', 'Pontificia Universidad Católica de Chile, Católica del Maule, Católica del Norte, La Frontera, O’Higgins and Diego Portales. You do not need to be a Chilean national.'],
+        ['Grades', 'A minimum of 67%, which is close to an average of 5.0 on the 1–7 scale.'],
+        ['English', 'Level B2, with TOEFL or a certificate from your university.'],
+        ['Internal deadline', 'Each university sets its own. In 2026 Diego Portales closed on 28 August and La Frontera on 7 September.'],
+      ],
+    },
+  },
+  ru: {
+    who: [
+      ['Университет', 'Вы учитесь в вузе из официального списка Mitacs в одной из стран-партнёров. Если вашего вуза там нет, подать заявку нельзя.'],
+      ['Гражданство', 'Зависит от страны: некоторые партнёры, например Бразилия, Китай или Мексика, требуют ещё и своё гражданство.'],
+      ['Уровень', 'Бакалавриат на полный день или программа, объединяющая бакалавриат и магистратуру. Магистрантам и аспирантам программа не подходит.'],
+      ['Этап учёбы', 'Вы учитесь как минимум на втором курсе, и к осени 2027 года вам останется от одного до трёх семестров. Детали зависят от страны.'],
+      ['Оценки', 'Минимальный средний балл свой для каждой страны: на 2027 год — от 60 до 90 %.'],
+      ['Язык', 'Свободный английский или французский — смотря какой проект. В некоторых странах нужен экзамен или сертификат.'],
+      ['Возраст и время', 'Вам есть 18 лет, и вы свободны 12 недель подряд в период с 1 мая по 31 октября.'],
+      ['Ограничения', 'Пройти стажировку второй раз нельзя. В некоторых странах принимают только определённые специальности.'],
+    ],
+    admission: [
+      'Отдельно поступать в канадский университет не нужно: вы выбираете проекты в каталоге Mitacs, а профессор выбирает вас.',
+      'Нужно выбрать не меньше трёх проектов не меньше чем в трёх разных провинциях.',
+      'В некоторых странах вас сначала должен выдвинуть ваш вуз или организация-партнёр.',
+    ],
+    documents: [
+      'Онлайн-анкета на платформе Mitacs',
+      'Резюме',
+      ['Официальная выписка с оценками', 'На английском или французском либо оригинал с нотариальным переводом.'],
+      ['Хотя бы одно подписанное рекомендательное письмо на бланке', 'От преподавателя, который руководил вашей работой. Письма от административных сотрудников не принимают.'],
+      'Языковой сертификат, если его требует ваша страна',
+      ['Паспорт', 'Если вас отберут на 2027 год — действительный как минимум до января 2028 года.'],
+    ],
+    steps: [
+      'Проверьте, что ваш вуз есть в списке, и прочитайте правила для своей страны.',
+      'Спросите в международном отделе о внутреннем отборе и сроках: обычно они раньше, чем у Mitacs.',
+      'Зарегистрируйтесь на платформе, загрузите документы и выберите проекты. Последний приём шёл с 5 августа по 16 сентября 2026 года.',
+      'До закрытия приёма убедитесь, что у заявки стоит статус «Complete»: кнопки «Отправить» нет.',
+      'Ответьте, если профессор пригласит на собеседование. Подтверждения приходят с середины декабря до середины февраля.',
+      'Оформите въезд в Канаду и пройдите стажировку: 12 недель по 40 часов, начало — с мая по июль.',
+    ],
+    after: [],
+    local: {
+      CL: [
+        ['Вузы на 2027 год', 'Папский католический университет Чили, Католический университет Мауле, Католический университет Севера, университеты Ла-Фронтера, О’Хиггинса и Диего Порталеса. Чилийское гражданство не требуется.'],
+        ['Оценки', 'Минимум 67 % — это примерно средний балл 5,0 по шкале от 1 до 7.'],
+        ['Английский', 'Уровень B2: TOEFL или сертификат вашего вуза.'],
+        ['Внутренний срок', 'Каждый вуз устанавливает свой. В 2026 году университет Диего Порталеса закрыл приём 28 августа, а Ла-Фронтера — 7 сентября.'],
+      ],
+    },
+  },
+};

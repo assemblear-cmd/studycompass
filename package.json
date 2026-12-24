@@ -2,7 +2,7 @@
   "name": "studycompass",
   "version": "1.0.0",
   "private": true,
-  "description": "Landing page de studycompass.cl: becas y grants internacionales para postular desde Chile.",
+  "description": "studycompass.cl: becas y grants para estudiar en el extranjero, para personas de cualquier país.",
   "type": "module",
   "engines": {
     "node": ">=20"

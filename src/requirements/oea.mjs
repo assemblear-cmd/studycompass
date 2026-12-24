@@ -1,0 +1,151 @@
+// OAS Academic Scholarships. Format: src/requirements/index.mjs.
+
+export default {
+  checked: '2026-12-24',
+  sources: [
+    ['OAS: scholarships', 'https://www.oas.org/en/scholarships/'],
+    ['OAS: Academic Scholarship Program 2026 (in Spanish)', 'https://www.oas.org/es/becas/Programa_Becas_Academicas_OEA_2026.asp'],
+    ['OAS: open application forms', 'https://www.oas.org/fms/List.aspx?Lang=Eng&Type=1'],
+    ['OAS: national liaison offices (ONE)', 'https://www.oas.org/en/scholarships/regularprogram/one.asp'],
+    ['OAS: frequently asked questions (PDF)', 'https://www.oas.org/en/scholarships/regularprogram/docs/FAQ_EN.pdf'],
+    ['AGCID: OAS call for Chile, 2025', 'https://www.agcid.gob.cl/index.php/becas/becas-para-chilenos/105-encuentra-tu-beca/1693-infobecach-2/?convid=4854&tipo=1'],
+  ],
+  es: {
+    who: [
+      ['Nacionalidad', 'Ser ciudadano o residente permanente de un Estado miembro de la OEA.'],
+      ['Título', 'Tener ya un primer título universitario al postular. La beca es para maestría, doctorado o investigación de posgrado, por uno o dos años académicos.'],
+      ['Pregrado', 'Solo para ciudadanos o residentes del Caribe de habla inglesa y Surinam, para los dos últimos años de carrera y con otro formulario.'],
+      ['Dónde estudiar', 'En cualquier Estado miembro de la OEA que no sea el país que te patrocina. Con dedicación completa: presencial, en línea o mixto.'],
+      ['Notas e idioma', 'Un promedio superior al mínimo que exige la universidad y dominio del idioma del programa.'],
+      ['Áreas excluidas', 'No financia ciencias médicas ni cursos de idiomas.'],
+      ['Edad y salud', 'No hay límite de edad. Se pide buena salud física y mental para terminar los estudios.'],
+      ['Exclusiones', 'El personal y los consultores de la OEA, las misiones ante ella y sus familiares deben esperar 6 meses desde que dejan el cargo. Si ya tuviste una beca de este programa, debes esperar 2 años.'],
+    ],
+    admission: [
+      'Consigues la admisión por tu cuenta: la OEA no postula por ti.',
+      'Si te preseleccionan, debes estar matriculado o tener una carta de admisión incondicional para estudios que empiecen entre el 1 de enero y el 31 de diciembre del año de la convocatoria.',
+    ],
+    documents: [
+      'Formulario en línea de la OEA',
+      'Copia del diploma de tu último título',
+      'Certificado de notas de tu título más alto',
+      ['Dos cartas de recomendación en el formulario de la OEA', 'De profesores, de preferencia, o de tu empleador. No sirven las de familiares.'],
+      'Documento de identidad oficial o pasaporte',
+      'Currículum de 2 páginas como máximo',
+      'Carta de admisión o comprobante de matrícula',
+    ],
+    steps: [
+      'Pregunta a la Oficina Nacional de Enlace (ONE) de tu país por su plazo y sus requisitos propios. Suele cerrar antes que la OEA.',
+      'Postula a la universidad y consigue la carta de admisión.',
+      'Completa el formulario en línea de una sola vez, porque no se guarda. Los documentos van en un único PDF en blanco y negro de hasta 8 MB. Para 2027 está abierto del 13 de diciembre de 2026 al 2 de abril de 2027.',
+      'Guarda el correo de confirmación. Si no llega en 72 horas, escribe a la OEA.',
+      'Entrega el expediente completo a la ONE dentro de su plazo.',
+      'La ONE preselecciona y un comité de la OEA decide. En 2026 los resultados se previeron para junio.',
+    ],
+    after: [
+      ['Regreso', 'Debes volver al país que te patrocinó y quedarte al menos 24 meses. Si estudias en línea, permaneces en él el mismo tiempo.'],
+      ['Otras becas', 'Puedes combinarla con otra ayuda, pero la OEA no paga lo que esa otra ya cubra en un monto igual o mayor.'],
+    ],
+    local: {
+      CL: [
+        ['Oficina de enlace', 'En Chile es AGCID. Primero completas el formulario de la OEA y luego envías todo por correo electrónico a AGCID.'],
+        ['Requisitos extra', 'Al menos dos años de experiencia laboral y el patrocinio obligatorio de tu institución. Se prefiere a funcionarios públicos y académicos.'],
+        ['Documentos extra', 'Hoja de Registro AGCID firmada y carta de recomendación de tu empleador con firma y timbre.'],
+        ['Cupo', 'Chile puede presentar hasta tres candidaturas. Si llegan más, AGCID hace una preselección.'],
+        ['Plazo', 'AGCID cerró el 28 de marzo en 2025 y el 27 de marzo en 2026. El de 2027 aún no está publicado.'],
+      ],
+    },
+  },
+  en: {
+    who: [
+      ['Nationality', 'You are a citizen or permanent resident of an OAS member state.'],
+      ['Degree', 'You already hold a first university degree when you apply. The award is for a master’s, a PhD or graduate research, for one or two academic years.'],
+      ['Undergraduate study', 'Only for citizens or residents of the English-speaking Caribbean and Suriname, for the last two years of a degree and on a separate form.'],
+      ['Where to study', 'In any OAS member state except the country that sponsors you. Full-time: on campus, online or a mix of both.'],
+      ['Grades and language', 'An average above the university’s minimum and a good command of the language of the programme.'],
+      ['Excluded fields', 'It does not fund medical sciences or language courses.'],
+      ['Age and health', 'There is no age limit. You need to be in good enough physical and mental health to complete your studies.'],
+      ['Exclusions', 'OAS staff and consultants, missions to the OAS and their relatives must wait 6 months after leaving the post. If you have already had an award from this programme, you must wait 2 years.'],
+    ],
+    admission: [
+      'You arrange admission yourself: the OAS does not apply for you.',
+      'If you are preselected, you must be enrolled or hold an unconditional admission letter for studies starting between 1 January and 31 December of the call year.',
+    ],
+    documents: [
+      'OAS online application form',
+      'Copy of your most recent degree certificate',
+      'Transcript for your highest degree',
+      ['Two recommendation letters on the OAS form', 'Preferably from professors, or from your employer. Letters from relatives are not accepted.'],
+      'Official identity document or passport',
+      'CV of up to 2 pages',
+      'Admission letter or proof of enrolment',
+    ],
+    steps: [
+      'Ask the National Liaison Office (ONE) in your country for its deadline and its own requirements. It usually closes before the OAS does.',
+      'Apply to the university and get your admission letter.',
+      'Complete the online form in one sitting, because it cannot be saved. The documents go in a single black-and-white PDF of up to 8 MB. For 2027 it is open from 13 December 2026 to 2 April 2027.',
+      'Keep the confirmation email. If it does not arrive within 72 hours, write to the OAS.',
+      'Submit the full application to the ONE by its own deadline.',
+      'The ONE preselects candidates and an OAS committee decides. In 2026 the results were expected in June.',
+    ],
+    after: [
+      ['Return', 'You must return to the country that sponsored you and stay for at least 24 months. If you study online, you remain there for the same period.'],
+      ['Other scholarships', 'You may combine it with other funding, but the OAS does not pay for anything the other award already covers in an equal or larger amount.'],
+    ],
+    local: {
+      CL: [
+        ['Liaison office', 'In Chile it is AGCID. You complete the OAS form first and then email everything to AGCID.'],
+        ['Extra requirements', 'At least two years of work experience and mandatory sponsorship from your institution. Public servants and academics are preferred.'],
+        ['Extra documents', 'A signed AGCID registration sheet (Hoja de Registro) and a recommendation letter from your employer, signed and stamped.'],
+        ['Quota', 'Chile may put forward up to three candidates. If more apply, AGCID makes a shortlist.'],
+        ['Deadline', 'AGCID closed on 28 March in 2025 and on 27 March in 2026. The 2027 date has not been published yet.'],
+      ],
+    },
+  },
+  ru: {
+    who: [
+      ['Гражданство', 'Вы гражданин или постоянный житель государства — члена ОАГ.'],
+      ['Диплом', 'На момент подачи у вас уже есть первый университетский диплом. Стипендия — на магистратуру, PhD или исследования после бакалавриата, на один или два учебных года.'],
+      ['Бакалавриат', 'Только для граждан и жителей англоязычных стран Карибского бассейна и Суринама: на два последних года обучения и по отдельной анкете.'],
+      ['Где учиться', 'В любом государстве — члене ОАГ, кроме страны, которая вас выдвигает. На полный день: очно, онлайн или в смешанном формате.'],
+      ['Оценки и язык', 'Средний балл выше минимума университета и хорошее владение языком программы.'],
+      ['Что не финансируют', 'Медицинские науки и языковые курсы.'],
+      ['Возраст и здоровье', 'Ограничений по возрасту нет. Здоровье, физическое и психическое, должно позволять закончить учёбу.'],
+      ['Кто не подходит', 'Сотрудники и консультанты ОАГ, представительства при ней и их родственники должны выждать 6 месяцев после ухода с должности. Если вы уже получали стипендию этой программы, нужно подождать 2 года.'],
+    ],
+    admission: [
+      'Вы поступаете сами: ОАГ не подаёт документы за вас.',
+      'После предварительного отбора нужно быть уже зачисленным или иметь безусловное приглашение на учёбу, которая начнётся с 1 января по 31 декабря года конкурса.',
+    ],
+    documents: [
+      'Онлайн-анкета ОАГ',
+      'Копия последнего диплома',
+      'Выписка с оценками к диплому самой высокой степени',
+      ['Два рекомендательных письма на бланке ОАГ', 'Лучше от преподавателей, можно от работодателя. Письма родственников не принимают.'],
+      'Официальное удостоверение личности или паспорт',
+      'Резюме не длиннее 2 страниц',
+      'Приглашение от университета или справка о зачислении',
+    ],
+    steps: [
+      'Узнайте в национальном бюро по связям с ОАГ (ONE) в своей стране срок подачи и местные требования. Обычно оно закрывает приём раньше, чем сама ОАГ.',
+      'Подайте документы в университет и получите приглашение.',
+      'Заполните онлайн-анкету за один раз: она не сохраняется. Документы — одним чёрно-белым PDF до 8 МБ. На 2027 год приём открыт с 13 декабря 2026 года по 2 апреля 2027 года.',
+      'Сохраните письмо с подтверждением. Если оно не пришло за 72 часа, напишите в ОАГ.',
+      'Передайте полный комплект в ONE до срока, который оно установило.',
+      'ONE отбирает кандидатов, а решение принимает комитет ОАГ. В 2026 году результаты ожидались в июне.',
+    ],
+    after: [
+      ['Возвращение', 'Нужно вернуться в страну, которая вас выдвинула, и прожить там не меньше 24 месяцев. Если вы учитесь онлайн, нужно оставаться в ней столько же.'],
+      ['Другие стипендии', 'Совмещать можно, но ОАГ не платит за то, что другая стипендия уже покрывает в равном или большем объёме.'],
+    ],
+    local: {
+      CL: [
+        ['Бюро по связям', 'В Чили это AGCID. Сначала вы заполняете анкету ОАГ, затем отправляете всё в AGCID по электронной почте.'],
+        ['Дополнительные требования', 'Не менее двух лет опыта работы и обязательная поддержка вашей организации. Предпочтение — госслужащим и преподавателям вузов.'],
+        ['Дополнительные документы', 'Подписанная регистрационная форма AGCID (Hoja de Registro) и рекомендация работодателя с подписью и печатью.'],
+        ['Квота', 'Чили может выдвинуть не больше трёх кандидатов. Если заявок больше, AGCID проводит предварительный отбор.'],
+        ['Срок', 'AGCID закрывало приём 28 марта в 2025 году и 27 марта в 2026-м. Дата на 2027 год ещё не опубликована.'],
+      ],
+    },
+  },
+};

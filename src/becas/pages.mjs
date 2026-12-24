@@ -5,14 +5,12 @@ import { inline } from '../lib/rich.mjs';
 import { fill, localize } from '../i18n/index.mjs';
 import { guideFor, resolveLink } from '../guides/index.mjs';
 import {
-  breadcrumbList, document_, faqList, faqPage, footer, guideBlock, head, header, itemUrl, monthStrip, officialLink, pageGroups,
-  programLink, publisher, windowCaption,
+  breadcrumbList, document_, faqList, faqPage, footer, guideBlock, head, header, itemUrl, longDate, monthStrip, officialLink, ogImage, pageGroups,
+  programLink, publisher, trackButton, windowCaption,
 } from '../page.mjs';
+import { summaryPath } from '../paths.mjs';
 import { site } from '../site.mjs';
 import { becasFor, callState, hubIds, hubPath, hubSets, programPath } from './index.mjs';
-
-const longDate = (iso, t) =>
-  new Intl.DateTimeFormat(t.htmlLang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 
 /** Renderer for inline links and bold; a broken link names the page it is on. */
 const richFor = (t, where) => (text) => {
@@ -33,6 +31,9 @@ const crumbs = (trail, t) => html`<nav class="crumbs" aria-label="${t.crumbsLabe
         )}
       </ol>
     </nav>`;
+
+/** These pages are written for one country, so they show its own months, caption and official page. */
+const forCountry = (program, code) => ({ ...program, ...(program.local?.[code] ?? {}) });
 
 const levelsOf = (p, t) => p.levels.map((id) => t.levels[id]).join(' · ');
 
@@ -79,7 +80,7 @@ export function programPage(data, assets, t, id) {
   const section = becasFor(t);
   const { ui } = section;
   const page = section.programs[id];
-  const program = localize(data.programs.find((p) => p.id === id), t);
+  const program = forCountry(localize(data.programs.find((p) => p.id === id), t), section.country);
   const paths = pathsOf(`beca:${id}`, data);
   const path = programPath(id, t);
   const title = page.title ?? fill(ui.title, page);
@@ -109,7 +110,7 @@ export function programPage(data, assets, t, id) {
       description: page.description,
       inLanguage: t.htmlLang,
       mainEntityOfPage: `${site.url}${path}`,
-      image: `${site.url}/og.jpg`,
+      image: `${site.url}${ogImage(t)}`,
       datePublished: page.published,
       dateModified: page.checked,
       author: publisher(),
@@ -129,6 +130,7 @@ export function programPage(data, assets, t, id) {
       <div class="intro intro--guide">
         <h1>${h1}</h1>
         ${page.lead.map((text) => html`<p class="lead">${rich(text)}</p>`)}
+        <p class="actions">${trackButton(program, t)} <a href="${summaryPath(id, t)}">${t.summary.link}</a></p>
       </div>
       <nav class="toc" aria-labelledby="toc-title">
         <h2 id="toc-title">${ui.toc}</h2>
@@ -150,7 +152,7 @@ export function programPage(data, assets, t, id) {
     </article>
     <section class="section prose" id="parecidas" aria-labelledby="related-title">
       <h2 id="related-title">${ui.related}</h2>
-      ${compactList(page.related.map((other) => localize(data.programs.find((p) => p.id === other), t)), t)}
+      ${compactList(page.related.map((other) => forCountry(localize(data.programs.find((p) => p.id === other), t), section.country)), t)}
       <p>${ui.relatedHubs} ${listLinks(hubIds.filter((hub) => hubSets[hub].filter(program)).map((hub) => [section.hubs[hub].label, hubPath(hub, t)]))}.</p>
       <p>${ui.relatedGuide} <a href="${guide.path}">${guide.h1}</a>.</p>
     </section>
@@ -200,7 +202,7 @@ export function hubPage(data, assets, t, id) {
   const programs = data.programs
     .filter(set.filter)
     .sort((a, b) => Boolean(programPath(b.id, t)) - Boolean(programPath(a.id, t)))
-    .map((p) => localize(p, t));
+    .map((p) => forCountry(localize(p, t), section.country));
   const paths = pathsOf(`hub:${id}`, data);
   const count = (text) => fill(text, { n: programs.length });
   const link = richFor(t, `hub "${id}"`);
@@ -261,7 +263,7 @@ export function hubPage(data, assets, t, id) {
 export function becasIndexPage(data, assets, t) {
   const section = becasFor(t);
   const { ui } = section;
-  const programs = data.programs.map((p) => localize(p, t));
+  const programs = data.programs.map((p) => forCountry(localize(p, t), section.country));
   const groups = data.destinations
     .map((dest) => [dest, programs.filter((p) => p.dest === dest)])
     .filter(([, list]) => list.length);

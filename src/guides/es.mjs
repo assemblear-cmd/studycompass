@@ -1,4 +1,4 @@
-// Guías en español (Chile). El formato está descrito en src/guides/index.mjs.
+// Guías en español, para lectores de cualquier país. El formato está descrito en src/guides/index.mjs.
 // Cifras revisadas en diciembre de 2026 contra las fuentes de cada guía (`sources`).
 
 export default {
@@ -8,15 +8,15 @@ export default {
     teaser: 'Niveles, países, costos y calendario: por dónde empezar.',
     title: 'Estudiar en el extranjero: guía para empezar',
     description:
-      'Guía para estudiar en el extranjero desde Chile: qué nivel elegir, cómo comparar países y costos, cómo financiarlo y qué hacer mes a mes antes de partir.',
+      'Guía para estudiar en el extranjero, vivas donde vivas: qué nivel elegir, cómo comparar países y costos, cómo financiarlo y qué hacer mes a mes.',
     h1: 'Estudiar en el extranjero: por dónde empezar',
     lead: [
-      'Estudiar en el extranjero se decide en cuatro pasos: qué quieres estudiar, en qué idioma, cuánto cuesta y quién lo paga. Esta guía ordena esas decisiones para quienes parten desde Chile y enlaza a las guías de detalle: [cómo postular a una universidad](guide:admission), [cómo estudiar gratis](guide:free) y [cómo conseguir una beca](guide:how-to-scholarship).',
+      'Estudiar en el extranjero se decide en cuatro pasos: qué quieres estudiar, en qué idioma, cuánto cuesta y quién lo paga. Esta guía ordena esas decisiones y enlaza a las guías de detalle: [cómo postular a una universidad](guide:admission), [cómo estudiar gratis](guide:free) y [cómo conseguir una beca](guide:how-to-scholarship).',
     ],
     sections: [
       {
         id: 'options',
-        title: 'Qué se puede estudiar fuera de Chile',
+        title: 'Qué se puede estudiar en otro país',
         body: [
           'No todo es irse cuatro años. Estas son las formas más comunes de estudiar en el extranjero, de la más larga a la más corta:',
           {
@@ -24,7 +24,7 @@ export default {
               ['Pregrado completo', 'Una carrera de tres o cuatro años. Es el nivel con menos becas: las ofrecen sobre todo gobiernos como los de Japón, Corea del Sur, Turquía, Hungría y China, y unas pocas universidades. [Ver becas de pregrado](catalogue?level=pregrado).'],
               ['Magíster', 'Uno o dos años. Es donde hay más oferta de becas completas, como [Chevening](beca:chevening), [Erasmus Mundus](beca:erasmus-mundus) o [Fulbright](beca:fulbright). [Ver becas de magíster](catalogue?level=magister).'],
               ['Doctorado', 'De tres a cinco años. En muchos países se cursa con sueldo o con beca, de modo que no pagas arancel. [Ver becas de doctorado](catalogue?level=doctorado).'],
-              ['Intercambio', 'Uno o dos semestres en una universidad con la que la tuya tiene convenio. Sigues matriculado en Chile y los ramos se convalidan.'],
+              ['Intercambio', 'Uno o dos semestres en una universidad con la que la tuya tiene convenio. Sigues matriculado en la tuya y los ramos se convalidan.'],
               ['Pasantías y estadías de investigación', 'De unas semanas a seis meses en un laboratorio o grupo de investigación. Hay programas que pagan pasaje y mantención: revisa la guía de [pasantías en universidades](guide:internships).'],
               ['Cursos de idioma', 'Rara vez tienen beca propia, pero varias becas de gobierno incluyen un año de idioma antes de la carrera.'],
             ],
@@ -42,7 +42,7 @@ export default {
               ['Costo total', 'Suma arancel y costo de vida. Un país sin arancel puede salir más caro que otro con beca completa si la ciudad es cara.'],
               ['Requisitos de admisión', 'Revisa si tu licencia de enseñanza media o tu título dan acceso directo. En algunos países, como Alemania, puede hacer falta un año preparatorio.'],
               ['Visa y trabajo', 'Cada país fija cuánto dinero debes demostrar y cuántas horas puedes trabajar mientras estudias. Consulta siempre el sitio oficial de migración o de la embajada.'],
-              ['Lo que viene después', 'Algunos países dan un permiso para buscar trabajo al titularte. Varias becas, en cambio, exigen volver a Chile por un tiempo.'],
+              ['Lo que viene después', 'Algunos países dan un permiso para buscar trabajo al titularte. Varias becas, en cambio, exigen volver a tu país por un tiempo.'],
               ['El programa, no solo el ranking', 'Mira el plan de estudios, los profesores y las líneas de investigación del departamento. Un ranking general dice poco sobre una carrera concreta.'],
             ],
           },
@@ -69,7 +69,7 @@ export default {
         body: [
           {
             list: [
-              ['Becas completas', 'Cubren arancel y mantención. En el [catálogo](catalogue?funding=completa) están las que aceptan postulaciones desde Chile, con los meses en que suele abrir cada una.'],
+              ['Becas completas', 'Cubren arancel y mantención. En el [catálogo](catalogue?funding=completa) están las que lo hacen, con los países que admite cada una y los meses en que suele abrir.'],
               ['Universidades públicas sin arancel', 'Pagas solo tu mantención. Mira [dónde estudiar gratis](guide:free).'],
               ['Becas de la propia universidad', 'Rebajas de arancel y becas por mérito que se piden al postular. Están explicadas en [becas universitarias](guide:scholarships).'],
               ['Doctorado con sueldo', 'En buena parte de Europa el doctorado es un contrato de trabajo, y en Estados Unidos suele incluir exención de arancel y un estipendio.'],
@@ -186,7 +186,7 @@ export default {
                 ['Reino Unido', 'UCAS, con hasta cinco opciones en un solo formulario.', '15 de octubre para Oxford, Cambridge y medicina; mediados de enero para el resto (13 de enero de 2027 para entrar en 2027).'],
                 ['Estados Unidos', 'Common App o el portal propio de cada universidad.', 'Abre el 1 de agosto. Las rondas anticipadas cierran en noviembre y la regular, a comienzos de enero.'],
                 ['Alemania', 'uni-assist o directamente la universidad, según el caso.', 'Por lo general, hasta el 15 de julio para el semestre de invierno y hasta el 15 de enero para el de verano.'],
-                ['Francia', 'Études en France, la plataforma de Campus France, para quienes residen en Chile.', 'Desde octubre: hasta mediados de diciembre para primer año de licence y hasta comienzos de febrero para los demás niveles.'],
+                ['Francia', 'Études en France, la plataforma de Campus France, si vives en uno de los 75 países donde funciona (Chile entre ellos).', 'Desde octubre: hasta mediados de diciembre para primer año de licence y hasta comienzos de febrero para los demás niveles.'],
                 ['Países Bajos', 'Studielink, más el portal de la universidad.', 'Varía según el programa; los de cupo limitado cierran el 15 de enero.'],
                 ['Suecia', 'University Admissions, una sola postulación para todo el país.', 'Mediados de enero para comenzar en el semestre de otoño.'],
               ],
@@ -333,7 +333,7 @@ export default {
         id: 'scholarships',
         title: 'Becas completas: arancel y mantención',
         body: [
-          'Una beca completa cubre el arancel y entrega una asignación para vivir; muchas suman pasajes, seguro y visa. Estas son las del catálogo que aceptan postulaciones desde Chile:',
+          'Una beca completa cubre el arancel y entrega una asignación para vivir; muchas suman pasajes, seguro y visa. Estas son las del catálogo; la ficha de cada una dice desde qué países se puede postular:',
           { programs: 'full' },
           'Para armar una postulación competitiva, sigue la guía [cómo conseguir una beca](guide:how-to-scholarship).',
         ],
@@ -343,7 +343,7 @@ export default {
         title: 'Doctorado con sueldo o con financiamiento',
         body: [
           'En Alemania, los Países Bajos, los países nórdicos y Suiza, buena parte de los doctorandos tiene un contrato de trabajo con la universidad o con un instituto de investigación. En Estados Unidos, los programas de doctorado suelen incluir exención de arancel y un estipendio a cambio de ayudantías de docencia o de investigación.',
-          'Estas plazas se publican como ofertas de empleo en el sitio de cada universidad. Si prefieres una beca, el catálogo reúne las [becas de doctorado](catalogue?level=doctorado) abiertas a Chile, entre ellas [Becas Chile](beca:becas-chile-doctorado), DAAD y las [Becas de Excelencia del Gobierno Suizo](beca:swiss-excellence).',
+          'Estas plazas se publican como ofertas de empleo en el sitio de cada universidad. Si prefieres una beca, el catálogo reúne las [becas de doctorado](catalogue?level=doctorado), entre ellas DAAD, las [Becas de Excelencia del Gobierno Suizo](beca:swiss-excellence) y, para quienes son de Chile, [Becas Chile](beca:becas-chile-doctorado).',
         ],
       },
       {
@@ -419,7 +419,7 @@ export default {
           {
             list: [
               ['Gobiernos del país de destino', 'Buscan atraer talento y crear vínculos con otros países. Suelen ser completas y se tramitan en línea o por la embajada: [Chevening](beca:chevening) (Reino Unido), DAAD (Alemania), [MEXT](beca:mext) (Japón), [Global Korea Scholarship](beca:gks), Türkiye Bursları, [Stipendium Hungaricum](beca:stipendium-hungaricum) o las [Becas del Gobierno Chino](beca:csc).'],
-              ['Tu propio país', 'En Chile, [Becas Chile](beca:becas-chile-doctorado) de ANID financia doctorados en universidades de cualquier país, a cambio de volver y retribuir.'],
+              ['Tu propio país', 'Muchos Estados pagan a sus ciudadanos estudios en el exterior. En Chile, por ejemplo, [Becas Chile](beca:becas-chile-doctorado) de ANID financia doctorados en universidades de cualquier país, a cambio de volver y retribuir.'],
               ['Las propias universidades', 'Tienen becas emblemáticas, como Gates Cambridge, Knight-Hennessy en Stanford o Lester B. Pearson en Toronto, y además rebajas de arancel y becas por mérito que se asignan al postular a la carrera.'],
               ['Organismos internacionales', 'La Comisión Europea financia [Erasmus Mundus](beca:erasmus-mundus) y las acciones Marie Skłodowska-Curie; la [OEA](beca:oea) entrega becas para estudiar en otro país miembro.'],
               ['Fundaciones', 'Fundación Carolina (España), la Fundación Rotaria o la Fundación Alexander von Humboldt, cada una con un foco propio.'],
@@ -474,9 +474,9 @@ export default {
             list: [
               ['En la universidad a la que postulas', 'Busca la sección «Scholarships», «Funding» o «Financial aid». Muchas becas propias no aparecen en ningún otro buscador.'],
               ['En los portales oficiales de cada país', 'Por ejemplo, la [base de datos de becas del DAAD](https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/) para Alemania o Campus France para Francia.'],
-              ['En AGCID y ANID', 'La [Agencia Chilena de Cooperación Internacional para el Desarrollo](https://www.agcid.gob.cl/) difunde becas de otros gobiernos para chilenos, y ANID administra Becas Chile.'],
+              ['En las agencias de tu país', 'Las de cooperación internacional o de ciencia suelen difundir becas de otros gobiernos. En Chile son la [AGCID](https://www.agcid.gob.cl/) y ANID, que administra Becas Chile.'],
               ['En la embajada del país de destino', 'Varias becas de gobierno, como la coreana GKS o las del Gobierno Chino, se tramitan ahí. En MEXT, los papeles se entregan en AGCID y la embajada toma los exámenes.'],
-              ['En el catálogo de StudyCompass', 'Reúne [becas que aceptan postulaciones desde Chile](catalogue), con cobertura, calendario y enlace a la fuente oficial.'],
+              ['En el catálogo de StudyCompass', 'Reúne [becas y grants para personas de todo el mundo](catalogue): eliges tu país y tus estudios y ves solo las que te sirven, con cobertura, calendario, requisitos y enlace a la fuente oficial.'],
             ],
           },
         ],
@@ -700,12 +700,12 @@ export default {
         id: 'programs',
         title: 'Programas con financiamiento para estudiantes internacionales',
         body: [
-          'Estos programas aceptan postulantes de cualquier país o de universidades chilenas, y cubren buena parte de los gastos. Los montos corresponden a las convocatorias de 2026 y 2027:',
+          'Estos programas aceptan postulantes de cualquier país o de universidades asociadas, y cubren buena parte de los gastos. Los montos corresponden a las convocatorias de 2026 y 2027:',
           {
             table: {
               head: ['Programa', 'Para quién', 'Qué cubre', 'Cuándo se postula'],
               rows: [
-                ['Mitacs Globalink Research Internship (Canadá)', 'Estudiantes de pregrado de las universidades chilenas asociadas.', '12 semanas, con aportes para pasaje, alojamiento y alimentación.', 'Suele abrir entre agosto y septiembre.'],
+                ['Mitacs Globalink Research Internship (Canadá)', 'Estudiantes de pregrado de las universidades asociadas, que figuran en el sitio de Mitacs.', '12 semanas, con aportes para pasaje, alojamiento y alimentación.', 'Suele abrir entre agosto y septiembre.'],
                 ['CERN Summer Student Programme (Suiza)', 'Estudiantes de pregrado o magíster en física, ingeniería, computación o matemáticas, con al menos tres años cursados. Todas las nacionalidades.', 'De 8 a 13 semanas, con 94 CHF por día, seguro de salud y ayuda para el viaje.', 'Cierra en enero (el 21 de enero para 2027).'],
                 ['Summer@EPFL (Suiza)', 'Estudiantes de pregrado, desde segundo año, o de magíster en computación, telecomunicaciones o ingeniería eléctrica.', 'De dos a tres meses, con 1.800 CHF al mes y los pasajes.', 'Cierra el domingo más cercano al 1 de diciembre.'],
                 ['OIST Research Internship (Japón)', 'Estudiantes de los dos últimos años de pregrado, de magíster o titulados.', 'De cuatro a seis meses, con pasaje, alojamiento y 2.400 JPY por día hábil. Postular cuesta 5.000 JPY.', 'Dos llamados: 15 de abril y 15 de octubre.'],
@@ -724,7 +724,7 @@ export default {
         title: 'Intercambio a través de tu universidad',
         body: [
           'La vía más simple suele estar en tu propia universidad. La oficina de relaciones internacionales administra los convenios bilaterales, que te permiten cursar un semestre fuera, por lo general sin pagar arancel en la universidad de destino.',
-          'Pregunta también por **Erasmus+**: su línea de movilidad internacional de créditos financia estadías de dos a doce meses en Europa para estudiantes de universidades socias de fuera de la Unión Europea, incluidas las chilenas. Se postula en tu propia universidad.',
+          'Pregunta también por **Erasmus+**: su línea de movilidad internacional de créditos financia estadías de dos a doce meses en Europa para estudiantes de universidades socias de fuera de la Unión Europea. Se postula en tu propia universidad.',
           'Canadá ofrece además [ELAP](catalogue?level=intercambio), que financia intercambios de cuatro a seis meses y se tramita entre las dos universidades.',
         ],
       },
@@ -768,9 +768,9 @@ export default {
         ],
       },
       {
-        q: '¿Puedo hacer una pasantía en el extranjero si estudio en Chile?',
+        q: '¿Puedo hacer una pasantía en el extranjero si estudio en América Latina?',
         a: [
-          'Sí. Programas como el CERN Summer Student Programme, OIST o KAUST aceptan estudiantes de cualquier país, y Mitacs Globalink y ELAP trabajan con universidades chilenas.',
+          'Sí. Programas como el CERN Summer Student Programme, OIST o KAUST aceptan estudiantes de cualquier país, y Mitacs Globalink y ELAP trabajan con universidades de América Latina.',
         ],
       },
       {
