@@ -22,7 +22,7 @@ export default {
           {
             list: [
               ['Pregrado completo', 'Una carrera de tres o cuatro años. Es el nivel con menos becas: las ofrecen sobre todo gobiernos como los de Japón, Corea del Sur, Turquía, Hungría y China, y unas pocas universidades. [Ver becas de pregrado](catalogue?level=pregrado).'],
-              ['Magíster', 'Uno o dos años. Es donde hay más oferta de becas completas, como Chevening, Erasmus Mundus o Fulbright. [Ver becas de magíster](catalogue?level=magister).'],
+              ['Magíster', 'Uno o dos años. Es donde hay más oferta de becas completas, como [Chevening](beca:chevening), [Erasmus Mundus](beca:erasmus-mundus) o [Fulbright](beca:fulbright). [Ver becas de magíster](catalogue?level=magister).'],
               ['Doctorado', 'De tres a cinco años. En muchos países se cursa con sueldo o con beca, de modo que no pagas arancel. [Ver becas de doctorado](catalogue?level=doctorado).'],
               ['Intercambio', 'Uno o dos semestres en una universidad con la que la tuya tiene convenio. Sigues matriculado en Chile y los ramos se convalidan.'],
               ['Pasantías y estadías de investigación', 'De unas semanas a seis meses en un laboratorio o grupo de investigación. Hay programas que pagan pasaje y mantención: revisa la guía de [pasantías en universidades](guide:internships).'],
@@ -343,7 +343,7 @@ export default {
         title: 'Doctorado con sueldo o con financiamiento',
         body: [
           'En Alemania, los Países Bajos, los países nórdicos y Suiza, buena parte de los doctorandos tiene un contrato de trabajo con la universidad o con un instituto de investigación. En Estados Unidos, los programas de doctorado suelen incluir exención de arancel y un estipendio a cambio de ayudantías de docencia o de investigación.',
-          'Estas plazas se publican como ofertas de empleo en el sitio de cada universidad. Si prefieres una beca, el catálogo reúne las [becas de doctorado](catalogue?level=doctorado) abiertas a Chile, entre ellas Becas Chile, DAAD y las Becas de Excelencia del Gobierno Suizo.',
+          'Estas plazas se publican como ofertas de empleo en el sitio de cada universidad. Si prefieres una beca, el catálogo reúne las [becas de doctorado](catalogue?level=doctorado) abiertas a Chile, entre ellas [Becas Chile](beca:becas-chile-doctorado), DAAD y las [Becas de Excelencia del Gobierno Suizo](beca:swiss-excellence).',
         ],
       },
       {
@@ -370,7 +370,7 @@ export default {
       {
         q: '¿Se puede estudiar gratis en inglés?',
         a: [
-          'Sí, por dos vías. Alemania ofrece muchos magísteres en inglés en universidades públicas que no cobran arancel. La otra vía son las becas completas para programas en inglés, como Chevening, Erasmus Mundus o Gates Cambridge.',
+          'Sí, por dos vías. Alemania ofrece muchos magísteres en inglés en universidades públicas que no cobran arancel. La otra vía son las becas completas para programas en inglés, como [Chevening](beca:chevening), [Erasmus Mundus](beca:erasmus-mundus) o Gates Cambridge.',
         ],
       },
       {
@@ -418,10 +418,10 @@ export default {
         body: [
           {
             list: [
-              ['Gobiernos del país de destino', 'Buscan atraer talento y crear vínculos con otros países. Suelen ser completas y se tramitan en línea o por la embajada: Chevening (Reino Unido), DAAD (Alemania), MEXT (Japón), Global Korea Scholarship, Türkiye Bursları, Stipendium Hungaricum o las Becas del Gobierno Chino.'],
-              ['Tu propio país', 'En Chile, Becas Chile de ANID financia doctorados en universidades de cualquier país, a cambio de volver y retribuir.'],
+              ['Gobiernos del país de destino', 'Buscan atraer talento y crear vínculos con otros países. Suelen ser completas y se tramitan en línea o por la embajada: [Chevening](beca:chevening) (Reino Unido), DAAD (Alemania), [MEXT](beca:mext) (Japón), [Global Korea Scholarship](beca:gks), Türkiye Bursları, [Stipendium Hungaricum](beca:stipendium-hungaricum) o las [Becas del Gobierno Chino](beca:csc).'],
+              ['Tu propio país', 'En Chile, [Becas Chile](beca:becas-chile-doctorado) de ANID financia doctorados en universidades de cualquier país, a cambio de volver y retribuir.'],
               ['Las propias universidades', 'Tienen becas emblemáticas, como Gates Cambridge, Knight-Hennessy en Stanford o Lester B. Pearson en Toronto, y además rebajas de arancel y becas por mérito que se asignan al postular a la carrera.'],
-              ['Organismos internacionales', 'La Comisión Europea financia Erasmus Mundus y las acciones Marie Skłodowska-Curie; la OEA entrega becas para estudiar en otro país miembro.'],
+              ['Organismos internacionales', 'La Comisión Europea financia [Erasmus Mundus](beca:erasmus-mundus) y las acciones Marie Skłodowska-Curie; la [OEA](beca:oea) entrega becas para estudiar en otro país miembro.'],
               ['Fundaciones', 'Fundación Carolina (España), la Fundación Rotaria o la Fundación Alexander von Humboldt, cada una con un foco propio.'],
             ],
           },
@@ -475,7 +475,7 @@ export default {
               ['En la universidad a la que postulas', 'Busca la sección «Scholarships», «Funding» o «Financial aid». Muchas becas propias no aparecen en ningún otro buscador.'],
               ['En los portales oficiales de cada país', 'Por ejemplo, la [base de datos de becas del DAAD](https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/) para Alemania o Campus France para Francia.'],
               ['En AGCID y ANID', 'La [Agencia Chilena de Cooperación Internacional para el Desarrollo](https://www.agcid.gob.cl/) difunde becas de otros gobiernos para chilenos, y ANID administra Becas Chile.'],
-              ['En la embajada del país de destino', 'Varias becas de gobierno, como MEXT o las del Gobierno Chino, se tramitan ahí.'],
+              ['En la embajada del país de destino', 'Varias becas de gobierno, como la coreana GKS o las del Gobierno Chino, se tramitan ahí. En MEXT, los papeles se entregan en AGCID y la embajada toma los exámenes.'],
               ['En el catálogo de StudyCompass', 'Reúne [becas que aceptan postulaciones desde Chile](catalogue), con cobertura, calendario y enlace a la fuente oficial.'],
             ],
           },
@@ -493,7 +493,7 @@ export default {
               'Límite de edad en varias becas de gobierno, como MEXT, GKS o Türkiye Bursları.',
               'Experiencia laboral en las becas orientadas a liderazgo.',
               'Carta de aceptación o postulación en curso a la universidad.',
-              'Compromiso de volver a tu país, en becas como Chevening, Fulbright o Becas Chile.',
+              'Compromiso de volver a tu país, en becas como Chevening, [Fulbright](beca:fulbright) o Becas Chile.',
             ],
           },
           'Cómo cumplirlos y armar la postulación está en [cómo conseguir una beca](guide:how-to-scholarship).',
@@ -555,7 +555,7 @@ export default {
               ['Mérito académico', 'Notas, ranking de egreso, publicaciones o premios. Es el piso, no lo que decide.'],
               ['Un proyecto coherente', 'Qué quieres estudiar, por qué en ese programa y para qué. Las tres respuestas deben calzar entre sí y con tu trayectoria.'],
               ['Impacto', 'Qué harás con lo aprendido. Las becas de gobierno quieren saber qué aportarás a tu país o a tu área.'],
-              ['Ajuste con la beca', 'Cada programa tiene objetivos propios: liderazgo en Chevening, investigación en DAAD, estudios de paz en Rotary. Tu postulación debe hablarle a ese objetivo.'],
+              ['Ajuste con la beca', 'Cada programa tiene objetivos propios: liderazgo en [Chevening](beca:chevening), investigación en DAAD, estudios de paz en Rotary. Tu postulación debe hablarle a ese objetivo.'],
               ['Viabilidad', 'Idioma certificado, admisión encaminada y un plan realista.'],
             ],
           },
@@ -630,7 +630,7 @@ export default {
         id: 'scams',
         title: 'Cuidado con las estafas',
         body: [
-          'Las grandes becas de gobierno no cobran por postular: Chevening, Türkiye Bursları, Stipendium Hungaricum y las becas del Gobierno Suizo son gratuitas. Nadie puede «asegurarte» una beca a cambio de un pago.',
+          'Las grandes becas de gobierno no cobran por postular: [Chevening](beca:chevening), Türkiye Bursları, [Stipendium Hungaricum](beca:stipendium-hungaricum) y las [becas del Gobierno Suizo](beca:swiss-excellence) son gratuitas. Nadie puede «asegurarte» una beca a cambio de un pago.',
           'Postula solo en el sitio oficial de la institución, que encontrarás enlazado en cada ficha del [catálogo](catalogue), y desconfía de correos que piden datos bancarios o un depósito para «liberar» fondos.',
         ],
       },

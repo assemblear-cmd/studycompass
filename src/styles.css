@@ -488,6 +488,31 @@ select {
   font-weight: 600;
 }
 
+/* --- Scholarship pages and hubs ------------------------------------------- */
+
+.hub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1rem;
+}
+.prose > .table {
+  max-width: none;
+}
+.prose > .table--facts {
+  max-width: 52rem;
+}
+.table--facts th {
+  width: 13rem;
+}
+.prose > h3 {
+  margin-top: 2rem;
+  font-size: 1.125rem;
+}
+.prose > .window {
+  max-width: 26rem;
+}
+
 /* On a narrow screen each table row becomes a block and every cell carries its column name. */
 @media (max-width: 47.99rem) {
   .table,
@@ -520,6 +545,12 @@ select {
   .table td::before {
     content: attr(data-label) ': ';
     font-weight: 600;
+  }
+  .table--facts th {
+    width: auto;
+  }
+  .table--facts td::before {
+    content: none;
   }
 }
 

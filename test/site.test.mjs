@@ -127,7 +127,11 @@ test('guide links resolve only to known pages, catalogue filters and https addre
   assert.deepEqual(resolveLink('guide:free', es), { href: guideFor(es, 'free').path });
   assert.deepEqual(resolveLink('catalogue?funding=completa&level=magister', en), { href: '/en/?funding=completa&level=magister#becas' });
   assert.deepEqual(resolveLink('https://example.org/a?b=1', es), { href: 'https://example.org/a?b=1', external: true });
-  for (const target of ['http://example.org/', 'javascript:alert(1)', '//example.org', 'guide:nope', 'catalogue?x=1', 'catalogue?level=A"b', '/abiertas/']) {
+  assert.deepEqual(resolveLink('beca:chevening', es), { href: '/becas/chevening/' });
+  assert.deepEqual(resolveLink('hub:completa', es), { href: '/becas/cobertura/completa/' });
+  assert.deepEqual(resolveLink('becas', es), { href: '/becas/' });
+  assert.throws(() => resolveLink('beca:chevening', en), 'a page without an English version must be refused');
+  for (const target of ['http://example.org/', 'javascript:alert(1)', '//example.org', 'guide:nope', 'beca:nope', 'hub:nope', 'beca:__proto__', 'catalogue?x=1', 'catalogue?level=A"b', '/abiertas/']) {
     assert.throws(() => resolveLink(target, es), `${target} must be refused`);
   }
 });
@@ -146,28 +150,39 @@ test('every page has one h1, a canonical address, hreflang links and valid struc
   const { site } = await import('../src/site.mjs');
   const data = await pageData();
   const groups = pageGroups(data);
-  assert.equal(groups.length, 2 + guideIds.length);
-  assert.equal(new Set(groups.flatMap((g) => g.paths.map((p) => p.path))).size, groups.length * locales.length, 'every address is unique');
+  // Home, open calls and guides exist in every language; scholarship pages and hubs, in the languages that have them.
+  const { becasFor } = await import('../src/becas/index.mjs');
+  const { becasIndexPage, hubPage, programPage } = await import('../src/becas/pages.mjs');
+  const es = becasFor(locales[0]);
+  assert.equal(groups.filter((g) => g.paths.length === locales.length).length, 2 + guideIds.length);
+  assert.equal(groups.length, 2 + guideIds.length + 1 + Object.keys(es.programs).length + Object.keys(es.hubs).length);
+  const addresses = groups.flatMap((g) => g.paths.map((p) => p.path));
+  assert.equal(new Set(addresses).size, addresses.length, 'every address is unique');
+  const known = new Set(addresses);
 
-  const render = { home: indexPage, open: openPage };
+  const render = { home: indexPage, open: openPage, becas: becasIndexPage };
+  const byPrefix = { guide: guidePage, beca: programPage, hub: hubPage };
   const titles = new Set();
   for (const group of groups) {
     assert.match(group.lastmod, /^\d{4}-\d{2}-\d{2}$/);
-    for (const t of locales) {
-      const path = group.paths.find((p) => p.code === t.code).path;
-      const page = group.key.startsWith('guide:')
-        ? guidePage(data, testAssets, t, group.key.slice(6))
-        : render[group.key](data, testAssets, t);
+    for (const { code, path } of group.paths) {
+      const t = locales.find((l) => l.code === code);
+      const [prefix, id] = group.key.split(':');
+      const page = String(id ? byPrefix[prefix](data, testAssets, t, id) : render[prefix](data, testAssets, t));
       const where = `${t.code} ${group.key}`;
 
       assert.ok(!page.includes('undefined'), `${where}: a text is missing`);
       assert.equal(count(page, '<h1'), 1, `${where}: one h1`);
       assert.ok(page.includes(`<html lang="${t.htmlLang}">`), `${where}: lang`);
       assert.ok(page.includes(`<link rel="canonical" href="${site.url}${path}">`), `${where}: canonical`);
-      for (const p of group.paths) {
-        assert.ok(page.includes(`<link rel="alternate" hreflang="${p.code}" href="${site.url}${p.path}">`), `${where}: hreflang ${p.code}`);
+      if (group.paths.length > 1) {
+        for (const p of group.paths) {
+          assert.ok(page.includes(`<link rel="alternate" hreflang="${p.code}" href="${site.url}${p.path}">`), `${where}: hreflang ${p.code}`);
+        }
+        assert.ok(page.includes(`<link rel="alternate" hreflang="x-default" href="${site.url}${group.paths[0].path}">`), `${where}: x-default`);
+      } else {
+        assert.ok(!page.includes('<link rel="alternate" hreflang='), `${where}: no hreflang without a translation`);
       }
-      assert.ok(page.includes(`<link rel="alternate" hreflang="x-default" href="${site.url}${group.paths[0].path}">`), `${where}: x-default`);
       assert.ok(!page.includes('name="robots"'), `${where}: indexable`);
 
       const title = page.match(/<title>(.*?)<\/title>/)[1];
@@ -183,10 +198,17 @@ test('every page has one h1, a canonical address, hreflang links and valid struc
         assert.equal(blocks[1].itemListElement.at(-1).item, `${site.url}${path}`);
         assert.ok(blocks[2].mainEntity.every((q) => q.name && q.acceptedAnswer.text && !/\]\(|\*\*/.test(q.acceptedAnswer.text)), `${where}: plain FAQ answers`);
         assert.ok(page.includes('<meta property="og:type" content="article">'));
-        // Every internal link of a guide leads to a page that exists.
-        const known = new Set(groups.flatMap((g) => g.paths.map((p) => p.path)));
-        for (const [, href] of page.matchAll(/<a [^>]*href="(\/[^"#?]*)[^"]*"/g)) assert.ok(known.has(href), `${where}: link to ${href}`);
       }
+      if (prefix === 'beca') {
+        assert.deepEqual(blocks.map((b) => b['@type']), ['Article', 'BreadcrumbList', 'FAQPage'], where);
+        assert.equal(blocks[1].itemListElement.at(-1).item, `${site.url}${path}`);
+      }
+      if (prefix === 'hub') {
+        const types = blocks.map((b) => b['@type']);
+        assert.ok(types.includes('ItemList') && types.includes('BreadcrumbList'), `${where}: ${types}`);
+      }
+      // Every internal link leads to a page that exists.
+      for (const [, href] of page.matchAll(/<a [^>]*href="(\/[^"#?]*)[^"]*"/g)) assert.ok(known.has(href), `${where}: link to ${href}`);
       // External links never get access to this window.
       for (const [tag] of page.matchAll(/<a [^>]*href="https?:[^>]*>/g)) {
         assert.ok(tag.includes('href="https://') && tag.includes('rel="noopener noreferrer"'), `${where}: ${tag}`);
@@ -235,7 +257,7 @@ test('the IndexNow request lists the pages of this site and nothing else', async
     const all = indexNowRequest();
     assert.equal(all.host, 'studycompass.cl');
     assert.equal(all.keyLocation, 'https://studycompass.cl/test-key-0123456789.txt');
-    assert.equal(all.urlList.length, pageGroups(data).length * locales.length);
+    assert.equal(all.urlList.length, pageGroups(data).flatMap((g) => g.paths).length);
     assert.ok(all.urlList.every((url) => url.startsWith(`${site.url}/`)));
     assert.deepEqual(indexNowRequest(['/ru/', '/en/open/']).urlList, [`${site.url}/ru/`, `${site.url}/en/open/`]);
     for (const path of ['https://example.org/', '/nope/', '//example.org/', '/ru']) {
@@ -244,4 +266,73 @@ test('the IndexNow request lists the pages of this site and nothing else', async
   } finally {
     site.indexNowKey = before;
   }
+});
+
+// --- Scholarship pages and hubs ----------------------------------------------
+
+test('scholarship pages and hubs are complete, and no id clashes with a hub address', async () => {
+  const { becasErrors, becasFor, reservedIds } = await import('../src/becas/index.mjs');
+  const { guideIds } = await import('../src/guides/index.mjs');
+  assert.deepEqual(becasErrors(locales, programs, guideIds), []);
+  assert.equal(Object.keys(becasFor(locales[0]).programs).length, 10);
+  for (const id of reservedIds) {
+    const clash = becasErrors(locales, [...programs, { ...programs[0], id }], guideIds);
+    assert.ok(clash.some((e) => e.includes(`programme "${id}"`)), id);
+  }
+});
+
+test('the state of a call follows its dates, both ends included', async () => {
+  const { callState } = await import('../src/becas/index.mjs');
+  const call = { opens: '2026-12-15', closes: '2027-02-01' };
+  assert.equal(callState(call, '2026-12-14'), 'soon');
+  assert.equal(callState(call, '2026-12-15'), 'open');
+  assert.equal(callState(call, '2027-02-01'), 'open');
+  assert.equal(callState(call, '2027-02-02'), 'closed');
+  assert.equal(callState({ state: 'soon' }, '2027-01-01'), 'soon');
+  assert.equal(callState({ state: 'closed' }, '2027-01-01'), 'closed');
+});
+
+test('scholarship pages show every section and an official link that analytics can count', async () => {
+  const { becasFor } = await import('../src/becas/index.mjs');
+  const { programPage } = await import('../src/becas/pages.mjs');
+  const data = await pageData();
+  const [es] = locales;
+  for (const [id, texts] of Object.entries(becasFor(es).programs)) {
+    const page = String(programPage(data, testAssets, es, id));
+    const p = programs.find((x) => x.id === id);
+    const sections = [...page.matchAll(/<section [^>]*id="([^"]*)"/g)].map((m) => m[1]);
+    assert.deepEqual(sections.slice(0, 11), ['ficha', 'convocatoria', 'requisitos', 'cobertura', 'como-postular', 'documentos', 'calendario', 'compatibilidad', 'faq', 'parecidas', 'fuentes'], id);
+    // src/analytics.js counts clicks on .card__link inside [data-card]: here the whole article is the card.
+    const article = page.slice(page.indexOf(`<article data-card data-id="${id}" data-country="${p.dest}">`), page.indexOf('</article>'));
+    assert.ok(article.startsWith('<article'), `${id}: data-card`);
+    assert.equal([...article.matchAll(/<a class="card__link"[^>]*href="([^"]*)"/g)].filter(([, href]) => href === esc(p.url)).length, 2, `${id}: official link in the facts and in the steps`);
+    for (const other of texts.related) assert.ok(page.includes(`href="/becas/${other}/"`), `${id}: related ${other}`);
+  }
+});
+
+test('hubs and the full list link to every programme they name', async () => {
+  const { hubIds, hubSets, programPath } = await import('../src/becas/index.mjs');
+  const { becasIndexPage, hubPage } = await import('../src/becas/pages.mjs');
+  const data = await pageData();
+  const [es] = locales;
+  const linked = (page, p) => page.includes(`href="${programPath(p.id, es) || esc(p.url)}"`);
+  for (const id of hubIds) {
+    const page = String(hubPage(data, testAssets, es, id));
+    const members = programs.filter(hubSets[id].filter);
+    for (const p of members) assert.ok(linked(page, p), `${id}: ${p.id}`);
+    const list = [...page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1])).find((b) => b['@type'] === 'ItemList');
+    assert.equal(list.itemListElement.length, members.length, `${id}: ItemList`);
+  }
+  const all = String(becasIndexPage(data, testAssets, es));
+  for (const p of programs) assert.ok(linked(all, p), `full list: ${p.id}`);
+});
+
+test('only languages with a scholarship section link to it', async () => {
+  const { indexPage, openPage } = await import('../src/page.mjs');
+  const { hubIds, hubPath } = await import('../src/becas/index.mjs');
+  const data = await pageData();
+  for (const page of [indexPage, openPage].map((render) => String(render(data, testAssets, locales[0])))) {
+    for (const path of ['/becas/', '/becas/chevening/', ...hubIds.map((id) => hubPath(id, locales[0]))]) assert.ok(page.includes(`href="${path}"`), path);
+  }
+  for (const t of locales.slice(1)) assert.ok(!String(indexPage(data, testAssets, t)).includes('href="/becas/'), t.code);
 });

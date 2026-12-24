@@ -475,7 +475,7 @@ export default {
               ['At the university you are applying to', 'Look for the “Scholarships”, “Funding” or “Financial aid” section. Many in-house awards do not appear in any other search tool.'],
               ['On each country’s official portal', 'For example, the [DAAD scholarship database](https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/) for Germany or Campus France for France.'],
               ['At your own country’s agencies', 'In Chile, [AGCID](https://www.agcid.gob.cl/), the Chilean international cooperation agency, publishes other governments’ scholarships for Chileans, and ANID runs Becas Chile.'],
-              ['At the embassy of the destination country', 'Several government scholarships, such as MEXT or the Chinese Government Scholarship, are handled there.'],
+              ['At the embassy of the destination country', 'Several government scholarships, such as Korea’s GKS or the Chinese Government Scholarship, are handled there. For MEXT, you hand in the papers at AGCID and sit the exams at the embassy.'],
               ['In the StudyCompass catalogue', 'It gathers [scholarships open to applicants from Chile](catalogue), with coverage, calendar and a link to the official source.'],
             ],
           },

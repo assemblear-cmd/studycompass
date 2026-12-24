@@ -171,7 +171,7 @@ export default {
       q: '¿Necesito un certificado de idioma?',
       a: [
         'Casi siempre. Los programas en inglés piden IELTS o TOEFL, con puntajes mínimos que fija la beca o la universidad.',
-        'Algunos gobiernos, como los de Japón, Corea del Sur y Turquía, incluyen un año de idioma antes de los estudios.',
+        'Algunos gobiernos incluyen un año de idioma antes de los estudios: Corea del Sur y Turquía en todos los niveles, y Japón en pregrado.',
       ],
     },
     {
