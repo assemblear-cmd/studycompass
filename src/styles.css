@@ -762,6 +762,18 @@ input:not([type='checkbox']) {
   }
 }
 
+/* Between a tablet and a wide screen: tighter gaps keep the header in one row where it fits. */
+@media (min-width: 48rem) and (max-width: 71.99rem) {
+  .site-header {
+    column-gap: 1rem;
+  }
+  .site-header nav ul {
+    column-gap: 0.85rem;
+  }
+  .site-header .langs {
+    margin-left: auto;
+  }
+}
 @media (min-width: 48rem) {
   .grid--2 {
     grid-template-columns: repeat(2, 1fr);
