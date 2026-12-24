@@ -106,7 +106,7 @@ export default {
     { q: '¿Necesito tener la carta de aceptación?', a: ['Sí, al momento de postular. Puede estar condicionada solo al idioma, al financiamiento o a terminar un magíster.'] },
     { q: '¿Hay límite de edad?', a: ['Las bases de 2026 no lo incluyen entre los requisitos.'] },
     { q: '¿Cuánto paga al mes?', a: ['Depende del país: en 2026, entre US$1.268 en Argentina y US$2.010 en Japón, más el arancel y las asignaciones.'] },
-    { q: '¿Qué otras becas de doctorado hay?', a: ['El concurso ANID–DAAD para Alemania y Fulbright BIO para Estados Unidos suelen abrir en el segundo semestre. El resto está en [becas de doctorado](hub:doctorado).'] },
+    { q: '¿Qué otras becas de doctorado hay?', a: ['El [concurso ANID–DAAD](beca:daad) para Alemania y Fulbright BIO para Estados Unidos suelen abrir en el segundo semestre. El resto está en [becas de doctorado](hub:doctorado).'] },
   ],
   related: ['fulbright', 'swiss-excellence', 'oea', 'stipendium-hungaricum'],
   guide: 'admission',
