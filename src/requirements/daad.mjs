@@ -52,7 +52,7 @@ export default {
       CL: [
         ['Plazo desde Chile', 'La convocatoria de 2026 cerró el 6 de agosto. El resultado llega en febrero de 2027 y la beca empieza en octubre.'],
         ['Concurso DAAD / Becas Chile', 'Es otra convocatoria, junto con ANID: en 2026 recibió postulaciones del 3 de septiembre al 1 de octubre. Se postula en los dos portales, el del DAAD y el de ANID.'],
-        ['Requisitos del concurso conjunto', 'Nacionalidad chilena, licenciatura de al menos 8 semestres o título profesional de al menos 10, y estar en el 30 % mejor de tu generación.'],
+        ['Requisitos del concurso conjunto', 'Nacionalidad chilena, licenciatura de al menos 8 semestres o título profesional de al menos 10, y un promedio de 5,0 o estar en el 30 % superior de tu generación. Lo explicamos en su propia página: Becas Chile ANID–DAAD.'],
         ['Consultas', 'Responde el Centro de Información del DAAD en Santiago.'],
       ],
     },
@@ -101,7 +101,7 @@ export default {
       CL: [
         ['Deadline from Chile', 'The 2026 call closed on 6 August. The result comes in February 2027 and funding starts in October.'],
         ['DAAD / Becas Chile call', 'This is a separate call run with ANID: in 2026 it took applications from 3 September to 1 October. You apply on both portals, the DAAD’s and ANID’s.'],
-        ['Requirements of the joint call', 'Chilean nationality, a licenciatura of at least 8 semesters or a professional degree of at least 10, and a place in the top 30% of your year.'],
+        ['Requirements of the joint call', 'Chilean nationality, a licenciatura of at least 8 semesters or a professional degree of at least 10, and an average of 5.0 or a place in the top 30% of your year. It has its own page here: Becas Chile ANID–DAAD.'],
         ['Questions', 'The DAAD Information Centre in Santiago answers them.'],
       ],
     },
@@ -150,7 +150,7 @@ export default {
       CL: [
         ['Дедлайн для Чили', 'Приём заявок 2026 года закончился 6 августа. Результат будет в феврале 2027 года, стипендия начнётся в октябре.'],
         ['Конкурс DAAD / Becas Chile', 'Это отдельный конкурс вместе с ANID: в 2026 году заявки принимали с 3 сентября по 1 октября. Подавать нужно на двух порталах — DAAD и ANID.'],
-        ['Условия совместного конкурса', 'Гражданство Чили, licenciatura от 8 семестров или профессиональный диплом от 10 семестров и место среди лучших 30 % выпуска.'],
+        ['Условия совместного конкурса', 'Гражданство Чили, licenciatura от 8 семестров или профессиональный диплом от 10 семестров и средний балл 5,0 либо место в верхних 30 % выпуска. У него есть своя страница: Becas Chile ANID–DAAD.'],
         ['Вопросы', 'На них отвечает Информационный центр DAAD в Сантьяго.'],
       ],
     },

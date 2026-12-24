@@ -49,6 +49,8 @@ export const hubSets = {
   pregrado: { filter: (p) => p.levels.includes('pregrado'), query: 'level=pregrado' },
   investigacion: { filter: (p) => p.levels.includes('investigacion'), query: 'level=investigacion' },
   canada: { filter: (p) => p.dest === 'ca', query: 'country=ca' },
+  espana: { filter: (p) => p.dest === 'es', query: 'country=es' },
+  alemania: { filter: (p) => p.dest === 'de', query: 'country=de' },
 };
 export const hubIds = Object.keys(hubSets);
 

@@ -725,7 +725,7 @@ export default {
         body: [
           'The simplest route is often at your own university. The international office manages bilateral agreements that let you spend a semester abroad, as a rule without paying tuition at the host university.',
           'Ask about **Erasmus+** too: its International Credit Mobility strand funds stays of two to twelve months in Europe for students of partner universities outside the European Union. You apply at your own university.',
-          'Canada also offers [ELAP](catalogue?level=intercambio), which funds exchanges of four to six months and is arranged between the two universities.',
+          'Canada also offers [ELAP](catalogue?level=intercambio), which funds exchanges of one term, or up to six months for postgraduates, and is arranged between the two universities.',
         ],
       },
       {
